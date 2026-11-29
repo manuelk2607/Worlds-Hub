@@ -122,6 +122,10 @@ role can manage the issuer's directory.
   the deletion route. Revoke the temporary role and sessions and remove the
   three pilot secrets from the Worker and GitHub. Remove only approved
   fixtures. Keep the D1 schema and receipt guard enabled.
+- With the receipt guard enabled, the hourly task still purges completed
+  jobs after the 24-hour delivery window once their delivery queue is empty.
+  This cleanup requires no administrator session. It retains the digest
+  needed to reject late receipts and leaves incomplete jobs untouched.
 - If the pilot expires with an unfinished job, compare the target's
   provider existence with its D1 job and pending deliveries before any
   wider activation. If the provider already removed the target, reconcile

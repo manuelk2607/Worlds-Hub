@@ -46,6 +46,13 @@ Sonderrechte angelegt. Offen sind seine E-Mail-Bestätigung und ein freier
 Alias für das getrennte Admin-Testkonto. Das bestehende Konto blieb
 unverändert. Es sind keine Lösch-Secrets hinterlegt.
 
+Die stündliche Bereinigung entfernt abgeschlossene Löschaufträge auch nach
+Schließung der Route und Widerruf des Admin-Zugangs. Sie wartet das
+24-Stunden-Zustellfenster und eine leere Zustellwarteschlange für das
+betroffene Konto ab. Offene Aufträge und der pseudonyme Schutz vor
+verspäteten Migrationsnachweisen bleiben erhalten. 96 Tests, Typprüfung,
+Lint, Build und Artefaktprüfung bestanden.
+
 ## Übernahme bestehender Profile finden
 
 Die vier Hub-Detailseiten erklären den verfügbaren Übernahmeweg in DE/EN

@@ -166,14 +166,16 @@ export default {
    const expired=await pruneProjectRevocationDeliveries(db,now);
    if(expired)console.warn('Unconfirmed project sign-outs expired',expired);
   }
-  if(projects&&oidcIssuer===identity.baseUrl){
+  if(identity&&oidcIssuer===identity.baseUrl){
    const deletion=identity.deletion;
    if(deletion){
     try{await processAccountDeletion(deletion,now);}
     catch{console.warn('Identity deletion job needs a retry');}
-    await pruneCompletedAccountDeletions(deletion,now);
    }
-   await deliverProjectRevocations(projects,identity.deviceSignOutPilot?.subject);
+   if(projects)await deliverProjectRevocations(projects,identity.deviceSignOutPilot?.subject);
+   if(env.MIGRATION_RECEIPT_ERASURE_ENABLED==='true'){
+    await pruneCompletedAccountDeletions({db,issuer:oidcIssuer,pilot:deletion?.pilot},now);
+   }
   }
   if(env.IT_WORLDS_MIGRATION_TASK&&env.SITE_ORIGIN===DEFAULT_ORIGIN&&event.scheduledTime!==undefined&&
     new Date(event.scheduledTime).getUTCHours()===3&&migrationConfig(env,DEFAULT_ORIGIN,oidcIssuer,db)?.keys['it-worlds']){

@@ -9,6 +9,7 @@ import {cookieHeader,provider} from './helpers.ts';
 import {projects} from '../src/projects.ts';
 import {account,loggedOut} from '../src/pages.ts';
 import {hash} from '../packages/auth/store.ts';
+import {sessionEventMaxDelay} from '../packages/auth/session-revocation.ts';
 import {route,t,type MessageKey} from '../src/i18n/core.ts';
 const {default:worker}=await import(pathToFileURL(resolve('dist/server/index.js')).href);
 const origin='https://worlds-hub.maki26.workers.dev';
@@ -334,6 +335,35 @@ test('device locale initializes a missing profile preference without overwriting
 });
 
 test('scheduled auth cleanup bounds D1 writes and preserves valid sessions',async()=>{const {db,binding}=await sqliteD1();try{db.exec(await readFile('migrations/0002_identity_rate_limits.sql','utf8'));const now=Date.now();const insert=db.prepare('INSERT INTO auth_transactions (id,payload,expires) VALUES (?,?,?)');for(let i=0;i<501;i++)insert.run('old-'+i,'{}',now-1000);insert.run('valid','{}',now+60000);await worker.scheduled({}, {AUTH_DB:binding});assert.equal(db.prepare('SELECT count(*) AS count FROM auth_transactions WHERE expires < ?').get(now)?.count,1);assert.ok(db.prepare('SELECT id FROM auth_transactions WHERE id = ?').get('valid'));}finally{db.close();}});
+
+test('scheduled deletion cleanup still purges completed jobs after the action is disabled',async t=>{
+ const {db,binding}=await sqliteD1();
+ t.after(()=>db.close());
+ for(const migration of ['0002_identity_rate_limits','0003_user_preferences','0004_migration_receipts',
+  '0005_hub_session_revocations','0006_project_session_revocation_delivery','0007_identity_deletion','0008_identity_receipt_erasure']){
+  db.exec(await readFile(`migrations/${migration}.sql`,'utf8'));
+ }
+ const issuer='https://managed.example/auth',now=Date.now();
+ const old=now-sessionEventMaxDelay-60_000;
+ const insert=db.prepare('INSERT INTO identity_deletion_jobs VALUES (?,?,?,?,?)');
+ insert.run(issuer,'complete',old,old,old);
+ insert.run(issuer,'recent',now-1000,now-1000,now-1000);
+ insert.run(issuer,'open',old,old,null);
+ insert.run(issuer,'awaiting-delivery',old,old,old);
+ insert.run('https://foreign.example/auth','foreign',old,old,old);
+ db.prepare('INSERT INTO erased_identity_receipts VALUES (?)').run('a'.repeat(64));
+ db.prepare('INSERT INTO project_session_revocation_delivery VALUES (?,?,?,?,?,?,?)')
+  .run('https://project.example/event',issuer,'awaiting-delivery','queued',old,now+60_000,now);
+ const env={AUTH_DB:binding,SITE_ORIGIN:origin,AUTH_ENABLED:'true',OIDC_ISSUER:issuer,OIDC_CLIENT_ID:'hub',
+  OIDC_ID_TOKEN_ALG:'EdDSA',IDENTITY_ENABLED:'true',IDENTITY_AUTH_URL:issuer,IDENTITY_COOKIE_SECRET:'test-only-cookie-secret-of-32-characters',
+  IDENTITY_ACCOUNT_DELETION_ENABLED:'false'};
+ await worker.scheduled({},env);
+ assert.ok(db.prepare('SELECT 1 FROM identity_deletion_jobs WHERE subject=?').get('complete'));
+ await worker.scheduled({}, {...env,MIGRATION_RECEIPT_ERASURE_ENABLED:'true'});
+ assert.deepEqual(db.prepare('SELECT subject FROM identity_deletion_jobs ORDER BY subject').all().map(row=>row.subject),
+  ['awaiting-delivery','foreign','open','recent']);
+ assert.equal(db.prepare('SELECT count(*) AS total FROM erased_identity_receipts').get()?.total,1);
+});
 
 test('the existing production schedule calls the private IT-Worlds receipt task once daily',async t=>{
  const {db,binding}=await sqliteD1();

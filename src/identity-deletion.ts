@@ -141,7 +141,7 @@ export async function processAccountDeletion(config: IdentityDeletion, now = Dat
   return true;
 }
 
-export async function pruneCompletedAccountDeletions(config: IdentityDeletion, now: number) {
+export async function pruneCompletedAccountDeletions(config: Pick<IdentityDeletion, 'db' | 'issuer' | 'pilot'>, now: number) {
   const target = config.pilot?.subject ?? null;
   await config.db.prepare(`DELETE FROM identity_deletion_jobs WHERE rowid IN (
     SELECT job.rowid FROM identity_deletion_jobs job
