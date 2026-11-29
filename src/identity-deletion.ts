@@ -7,16 +7,20 @@ import { projects } from './projects.ts';
 
 export interface IdentityDeletionEnv extends ReceiptErasureEnv {
   IDENTITY_ACCOUNT_DELETION_ENABLED?: string;
+  IDENTITY_ACCOUNT_DELETION_PILOT?: string;
   IDENTITY_DELETION_ISSUER?: string;
   IDENTITY_DELETION_ADMIN_SUBJECT?: string;
   IDENTITY_DELETION_ADMIN_SESSION?: string;
 }
+
+interface DeletionPilot { subject: string; expiresAt: number }
 
 export interface IdentityDeletion {
   issuer: string;
   db: D1Database;
   projects: ProjectSessionEvents;
   adminSubject: string;
+  pilot?: DeletionPilot;
   remove(subject: string): Promise<void>;
 }
 
@@ -30,6 +34,20 @@ type AdminApi = {
 const validSubject = (id: string) => /^[A-Za-z0-9_-]{1,256}$/.test(id);
 const quiet = resolveNeonAuthLogging({ logLevel: 'silent' });
 
+export function parseDeletionPilot(raw: string | undefined, now = Date.now()): DeletionPilot | undefined {
+  if (!raw) return;
+  try {
+    const { subject, expiresAt } = JSON.parse(raw) as Partial<DeletionPilot>;
+    if (typeof subject === 'string' && validSubject(subject) && typeof expiresAt === 'number' &&
+      Number.isSafeInteger(expiresAt) && expiresAt > now && expiresAt <= now + 90 * 60_000) return { subject, expiresAt };
+  } catch { return; }
+}
+
+export function deletionAllows(config: Pick<IdentityDeletion, 'adminSubject' | 'pilot'>, subject: string, now = Date.now()) {
+  return validSubject(subject) && subject !== config.adminSubject &&
+    (!config.pilot || (config.pilot.subject === subject && config.pilot.expiresAt > now));
+}
+
 function providerSessionCookie(value: string | undefined) {
   if (!value || value.length > 1536) return;
   try {
@@ -41,11 +59,15 @@ function providerSessionCookie(value: string | undefined) {
 
 export function identityDeletionConfig(
   env: IdentityDeletionEnv, issuer: string, cookieSecret: string,
-  db: D1Database, recipients: ProjectSessionEvents | undefined,
+  db: D1Database, recipients: ProjectSessionEvents | undefined, now = Date.now(),
 ): IdentityDeletion | undefined {
   const adminSubject = env.IDENTITY_DELETION_ADMIN_SUBJECT;
   const adminSession = providerSessionCookie(env.IDENTITY_DELETION_ADMIN_SESSION);
-  if (env.IDENTITY_ACCOUNT_DELETION_ENABLED !== 'true' || env.MIGRATION_RECEIPT_ERASURE_ENABLED !== 'true' ||
+  const mode = env.IDENTITY_ACCOUNT_DELETION_ENABLED;
+  const pilot = parseDeletionPilot(env.IDENTITY_ACCOUNT_DELETION_PILOT, now);
+  // A stale pilot setting must never broaden access to the full directory.
+  if ((mode === 'pilot' ? !pilot || pilot.subject === adminSubject : mode !== 'true' || env.IDENTITY_ACCOUNT_DELETION_PILOT !== undefined) ||
+      env.MIGRATION_RECEIPT_ERASURE_ENABLED !== 'true' ||
       env.IDENTITY_DELETION_ISSUER !== issuer ||
       !adminSubject || !validSubject(adminSubject) || !adminSession ||
       recipients?.identityIssuer !== issuer || recipients.db !== db) return;
@@ -53,9 +75,9 @@ export function identityDeletionConfig(
   if (recipients.audiences.length !== expected.length ||
       !expected.every(audience => recipients.audiences.includes(audience) && recipients.recipients?.has(audience))) return;
   return {
-    issuer, db, projects: recipients, adminSubject,
+    issuer, db, projects: recipients, adminSubject, pilot,
     async remove(subject) {
-      if (!validSubject(subject) || subject === adminSubject) throw new Error('Invalid deletion target');
+      if (!deletionAllows({ adminSubject, pilot }, subject)) throw new Error('Invalid deletion target');
       const admin = createAuthServer({
         baseUrl: issuer, cookieSecret, sessionDataTtl: 1, log: quiet,
         context: () => ({
@@ -81,6 +103,7 @@ export function identityDeletionConfig(
         return users.length === 1;
       };
       if (!(await exists())) return;
+      if (!deletionAllows({ adminSubject, pilot }, subject)) throw new Error('Invalid deletion target');
       const result = await api.removeUser({ userId: subject });
       if (result.error || await exists()) throw new Error('Provider deletion was not confirmed');
     },
@@ -88,19 +111,21 @@ export function identityDeletionConfig(
 }
 
 export async function requestAccountDeletion(config: IdentityDeletion, subject: string, now = Date.now()) {
-  if (!validSubject(subject) || subject === config.adminSubject) throw new Error('Invalid deletion target');
+  if (!deletionAllows(config, subject, now)) throw new Error('Invalid deletion target');
   await config.db.prepare(`INSERT INTO identity_deletion_jobs (issuer,subject,requested_at,next_attempt)
     VALUES (?,?,?,?) ON CONFLICT(issuer,subject) DO NOTHING`).bind(config.issuer,subject,now,now).run();
 }
 
 export async function processAccountDeletion(config: IdentityDeletion, now = Date.now(), subject?: string) {
+  const target = subject ?? config.pilot?.subject;
+  if (target !== undefined && !deletionAllows(config, target, now)) return false;
   // Keep the lock long enough for an in-flight SDK request. A lost response is
   // recovered by verifying provider absence before a subsequent removal.
   const job = await config.db.prepare(`UPDATE identity_deletion_jobs SET next_attempt=?
     WHERE issuer=? AND subject=(SELECT subject FROM identity_deletion_jobs
       WHERE issuer=? AND removed_at IS NULL AND next_attempt<=? AND (? IS NULL OR subject=?)
       ORDER BY requested_at LIMIT 1)
-    RETURNING subject`).bind(now + 10 * 60_000,config.issuer,config.issuer,now,subject??null,subject??null).first<{subject:string}>();
+    RETURNING subject`).bind(now + 10 * 60_000,config.issuer,config.issuer,now,target??null,target??null).first<{subject:string}>();
   if (!job) return false;
   await config.remove(job.subject);
   const finishedAt = Math.max(now,Date.now());
@@ -117,10 +142,12 @@ export async function processAccountDeletion(config: IdentityDeletion, now = Dat
 }
 
 export async function pruneCompletedAccountDeletions(config: IdentityDeletion, now: number) {
+  const target = config.pilot?.subject ?? null;
   await config.db.prepare(`DELETE FROM identity_deletion_jobs WHERE rowid IN (
     SELECT job.rowid FROM identity_deletion_jobs job
     WHERE job.issuer=? AND job.removed_at<?
+      AND (? IS NULL OR job.subject=?)
       AND NOT EXISTS (SELECT 1 FROM project_session_revocation_delivery pending
         WHERE pending.identity_issuer=job.issuer AND pending.subject=job.subject)
-    ORDER BY removed_at LIMIT 100)`).bind(config.issuer,now-sessionEventMaxDelay).run();
+    ORDER BY removed_at LIMIT 100)`).bind(config.issuer,now-sessionEventMaxDelay,target,target).run();
 }

@@ -54,6 +54,7 @@ const jsonStart=await fetch(origin+'/auth/login',{method:'POST',headers:{origin,
 const identityMutation=await fetch(origin+'/api/identity/sign-out',{method:'POST',headers:{origin,'content-type':'application/json'},body:'{}',redirect:'manual'});assert.equal(identityMutation.status,403);
 const expectPilot=process.env.EXPECT_DEVICE_SIGN_OUT_PILOT==='true';
 const expectProduction=process.env.EXPECT_DEVICE_SIGN_OUT_PRODUCTION==='true';
+const expectDeletionPilot=process.env.EXPECT_ACCOUNT_DELETION_PILOT==='true';
 let accountCsrfCookie='';
 for(const language of ['de','en']){
  const settings=await fetch(origin+'/identity/account?ui_locales='+language,{redirect:'manual'});
@@ -67,6 +68,8 @@ for(const language of ['de','en']){
  assert.match(body,/data-identity-form="change-password"/);
  assert.equal(body.includes('data-i18n="identity.passwordChangeWorldsNote"'),expectProduction);
  assert.match(body,/data-identity-export/);
+ if(expectDeletionPilot)assert.match(body,/data-identity-deletion-pilot hidden/);
+ else assert.doesNotMatch(body,/data-identity-action="delete-account"/);
  if(expectPilot||expectProduction){
   assert.match(body,expectPilot?/data-identity-device-sign-out="pilot"[^>]+hidden/:/data-identity-device-sign-out="projects"[^>]+disabled/);
   accountCsrfCookie=settings.headers.getSetCookie().find(value=>value.startsWith('__Host-worlds-identity-csrf='))?.split(';')[0]??'';
@@ -89,6 +92,11 @@ const deviceSignOut=await fetch(origin+'/api/identity/revoke-sessions',{
  }:{})},body:'{}',
 });
 assert.equal(deviceSignOut.status,expectPilot||expectProduction?401:404);
+const deletion=await fetch(origin+'/api/identity/delete-account',{
+ method:'POST',headers:{origin,'content-type':'application/json'},body:'{}',
+});
+assert.equal(deletion.status,expectDeletionPilot?403:404);
+assert.equal(deletion.headers.get('cache-control'),'no-store');
 if(expectProduction){
  const passwordChange=await fetch(origin+'/api/identity/change-password',{
   method:'POST',headers:{origin,'content-type':'application/json',cookie:accountCsrfCookie,

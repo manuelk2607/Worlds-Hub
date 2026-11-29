@@ -7,12 +7,21 @@ import {basename,join} from 'node:path';
 import ts from 'typescript';
 import {sessionEventContentType,sessionEventPublicKey,sessionRevocationPath} from '../packages/auth/session-revocation.ts';
 import {parseDeviceSignOutPilot} from '../src/identity.ts';
+import {parseDeletionPilot} from '../src/identity-deletion.ts';
 import {pilotSessionServices,productionSessionServices} from '../src/project-session-events.ts';
 
 const args=process.argv.slice(2);
-assert.ok(args.every(arg=>arg==='--dry-run'||arg==='--production')&&new Set(args).size===args.length,'Unknown sign-out deployment argument');
+assert.ok(args.every(arg=>['--dry-run','--production','--deletion-pilot'].includes(arg))&&new Set(args).size===args.length,'Unknown deployment argument');
 const dryRun=args.includes('--dry-run');
 const production=args.includes('--production');
+const deletionPilotEnabled=args.includes('--deletion-pilot');
+const deletionPilot=deletionPilotEnabled?parseDeletionPilot(process.env.IDENTITY_ACCOUNT_DELETION_PILOT):undefined;
+const deletionAdmin=deletionPilotEnabled?process.env.IDENTITY_DELETION_ADMIN_SUBJECT:undefined;
+const deletionSession=deletionPilotEnabled?process.env.IDENTITY_DELETION_ADMIN_SESSION:undefined;
+if(deletionPilotEnabled){
+  assert.ok(production&&deletionPilot&&deletionAdmin&&/^[A-Za-z0-9_-]{1,256}$/.test(deletionAdmin)&&
+    deletionPilot.subject!==deletionAdmin&&deletionSession,'Deletion pilot requires the four production recipients and separate test identities');
+}
 if(!dryRun){
   assert.equal(process.env.GITHUB_REPOSITORY,'manuelk2607/Worlds-Hub');
   assert.equal(process.env.GITHUB_REF,'refs/heads/main');
@@ -51,10 +60,18 @@ try{
   writeFileSync(file,JSON.stringify({
     ...(production?{}:{IDENTITY_DEVICE_SIGN_OUT_PILOT:JSON.stringify(pilot)}),
     WORLDS_SESSION_EVENT_PRIVATE_JWK:rawKey,
+    ...(deletionPilot?{
+      IDENTITY_ACCOUNT_DELETION_PILOT:JSON.stringify(deletionPilot),
+      IDENTITY_DELETION_ADMIN_SUBJECT:deletionAdmin,
+      IDENTITY_DELETION_ADMIN_SESSION:deletionSession,
+    }:{}),
   }),{mode:0o600});
   const result=spawnSync(process.execPath,[
     'node_modules/wrangler/bin/wrangler.js','deploy','--config',configFile,'--name','worlds-hub',
-    '--var',`IDENTITY_DEVICE_SIGN_OUT_ENABLED:${production?'true':'pilot'}`,'--secrets-file',file,
+    '--var',`IDENTITY_DEVICE_SIGN_OUT_ENABLED:${production?'true':'pilot'}`,
+    '--var',`IDENTITY_ACCOUNT_DELETION_ENABLED:${deletionPilot?'pilot':'false'}`,
+    ...(deletionPilot?['--var',`IDENTITY_DELETION_ISSUER:${config.config.vars.OIDC_ISSUER}`,'--var','MIGRATION_RECEIPT_ERASURE_ENABLED:true']:[]),
+    '--secrets-file',file,
     ...(dryRun?['--dry-run']:[]),
   ],{stdio:'inherit'});
   if(result.error)throw result.error;

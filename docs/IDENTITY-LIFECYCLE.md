@@ -10,7 +10,7 @@ project IDs. The items below do not authorize a production cutover.
 | Password bounds | Native QA rejects 129 characters with `PASSWORD_TOO_LONG`; no account created. Hub rejects oversized credentials before forwarding them; accepts existing eight-character logins unchanged | Verified in deployed `504ec19`; new passwords require 12 characters, maximum 128. Both browsers passed locally with simulated responses; CI and live checks passed |
 | Password reset | Actual signed QA delivery and native reset passed: one-use token, stable subject, old password denied, both old sessions revoked, unrelated account preserved | Browser/BFF acceptance passed locally against the real QA provider (Chromium DE, WebKit EN, 320 px). Project session revocation remains open. After QA restoration, the same reset-revocation option was enabled in the primary pilot; all other settings are unchanged |
 | Self-deletion | The Hub flow passed against the real managed QA issuer on 2026-11-27. Wrong password and invalid CSRF were rejected. The correct password removed the synthetic target and its two native sessions. The control session survived. Local SQLite and four signed local receivers confirmed Hub cleanup and project-event delivery. Chromium DE and WebKit EN passed with simulated responses. Production D1 migrations 0007 and 0008 passed with both new tables empty and the public route still returning 404. | Approved runtime removal access and delivery from the deployed deletion path |
-| Cross-project logout | Native SDK `revokeSessions()` revoked both sessions of an ordinary test account while preserving the control. The Hub can revoke its own sessions and fence old callbacks. Four adapters verify signed OIDC backchannel tokens and reject replay | Supported invalidation of every project BFF and complete browser acceptance. Actual backchannel delivery remains open |
+| Cross-project logout | Native SDK `revokeSessions()` revoked both sessions of an ordinary test account while preserving the control. The Hub fences old callbacks and four adapters verify signed revocation events. In production, the owner confirmed being signed out of all four worlds after reloading each project. | The account-deletion endpoint still needs its own production delivery check |
 
 ## Provider configuration limits
 
@@ -98,6 +98,35 @@ revocation migrations and two reachable test workers.
   the two temporary GitHub secrets. Confirm that the sign-out route is
   gated again. The D1 schema and committed revocations survive the Worker
   version change.
+
+### Expiring live account-deletion pilot
+
+A normal Hub deployment keeps account deletion disabled. A separately
+authorized dispatch on `main` can select `deploy=true` and
+`account_deletion_pilot=true`. Use the existing production issuer and four
+production recipients with D1 migrations 0007 and 0008 already applied.
+First record fresh provider and D1 recovery points, the current Worker
+version and the synthetic fixtures. The temporary administrator's provider
+role can manage the issuer's directory.
+
+- Set `IDENTITY_ACCOUNT_DELETION_PILOT` to the synthetic target subject
+  and absolute `expiresAt` in Unix milliseconds, at most 90 minutes ahead.
+  Set `IDENTITY_DELETION_ADMIN_SUBJECT` and
+  `IDENTITY_DELETION_ADMIN_SESSION` for a distinct temporary test
+  administrator. Supply these as secrets only.
+- Confirm that an anonymous visitor and another authenticated identity
+  cannot access the action. Submit only for the verified synthetic target
+  after reviewing its account and confirming with its current password.
+  Verify provider absence, Hub cleanup and all four delivery acknowledgements.
+- Close the pilot with an ordinary deployment and confirm HTTP 404 from
+  the deletion route. Revoke the temporary role and sessions and remove the
+  three pilot secrets from the Worker and GitHub. Remove only approved
+  fixtures. Keep the D1 schema and receipt guard enabled.
+- If the pilot expires with an unfinished job, compare the target's
+  provider existence with its D1 job and pending deliveries before any
+  wider activation. If the provider already removed the target, reconcile
+  cleanup under the same separately approved target scope. Never restore
+  an older Worker that could accept that identity's migration receipts.
 
 The native SDK Admin namespace supports targeted session revocation and user
 removal in the actual isolated QA branch; see `NATIVE-ADMIN-QA.md`. Its temporary

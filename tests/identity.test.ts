@@ -97,6 +97,43 @@ test('self-deletion requires explicit confirmation and fresh password proof for 
  assert.doesNotMatch(identityPage('/identity/account','',f.csrf.value,f.config).body,/delete-account/);
 });
 
+test('only the verified deletion pilot identity can discover or submit the action',async t=>{
+ const f=await fixture();
+ t.after(()=>f.db.close());
+ const subject=fixtureUser.id;
+ const pilot={subject,expiresAt:Date.now()+60_000};
+ const config={...f.config,deletion:{
+  issuer:baseUrl,db:f.binding,adminSubject:'fixture-admin',pilot,
+  projects:{} as NonNullable<IdentityConfig['deletion']>['projects'],
+  async remove(){assert.fail('Unexpected removal');},
+ }};
+ let account=subject,activeSession=subject;
+ t.mock.method(globalThis,'fetch',async(input:RequestInfo|URL)=>{
+  assert.equal(new URL(String(input)).pathname,'/worlds/auth/get-session');
+  return Response.json({user:{...fixtureUser,id:account},session:{userId:activeSession}});
+ });
+ const settings=async(settingsConfig:IdentityConfig)=>{
+  const response=await identityProxy(new Request(origin+'/api/identity/get-session',{headers:f.headers}),settingsConfig);
+  return await response.json() as {deletionAllowed?:boolean};
+ };
+ assert.equal((await settings(config)).deletionAllowed,true);
+ for(const locale of ['de','en'] as const){
+  const page=identityPage('/identity/account','',f.csrf.value,config,locale);
+  assert.match(page.body,/data-identity-deletion-pilot hidden/);
+  assert.doesNotMatch(page.body,new RegExp(subject));
+ }
+ activeSession='mismatched-session';
+ assert.equal((await settings(config)).deletionAllowed,undefined);
+ account=activeSession='other-account';
+ assert.equal((await settings(config)).deletionAllowed,undefined);
+ const request=()=>f.request('delete-account',{confirmed:true,password:'fixture-current-password'});
+ assert.equal((await identityProxy(request(),config)).status,404);
+ account=activeSession=subject;
+ const expired={...config,deletion:{...config.deletion,pilot:{subject,expiresAt:Date.now()}}};
+ assert.equal((await settings(expired)).deletionAllowed,undefined);
+ assert.equal((await identityProxy(request(),expired)).status,404);
+});
+
 test('signing out all devices uses only the verified account and fences in-flight Hub callbacks',async t=>{
  const f=await fixture();
  f.db.exec(await readFile('migrations/0005_hub_session_revocations.sql','utf8'));

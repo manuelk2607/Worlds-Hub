@@ -5,7 +5,7 @@ import {requestLocale,t} from './i18n/core.ts';
 import {readMigrationStatus,type MigrationConfig} from './migration-receipts.ts';
 import {passwordPolicyError} from './identity-policy.ts';
 import {revokeHubSessions} from './hub-session-revocation.ts';
-import {identityDeletionConfig,processAccountDeletion,requestAccountDeletion,type IdentityDeletion,type IdentityDeletionEnv} from './identity-deletion.ts';
+import {deletionAllows,identityDeletionConfig,processAccountDeletion,requestAccountDeletion,type IdentityDeletion,type IdentityDeletionEnv} from './identity-deletion.ts';
 import {bindPilotSessionRecipients,deliverProjectRevocations,pilotSessionOrigin,pilotSessionServices,productionProjectSessionEventConfig,projectSessionEventConfig,type ProjectSessionEventEnv,type ProjectSessionEvents} from './project-session-events.ts';
 export interface IdentityClient { clientId:string; name:string; redirects:string[]; resource:string }
 export interface DeviceSignOutPilot { subject:string; expiresAt:number }
@@ -164,7 +164,7 @@ export async function identityProxy(request:Request,config:IdentityConfig,migrat
   }
   if(path==='delete-account'&&account&&config.deletion){
     const deletion=config.deletion;
-    if(account.id===deletion.adminSubject)return json({error:'NOT_FOUND'},404);
+    if(!deletionAllows(deletion,account.id))return json({error:'NOT_FOUND'},404);
     try{
       const proof=await requestProvider(request,config,'verify-password',{password:data?.password},true);
       const result=await proof.json() as {status?:unknown;code?:unknown}|null;
@@ -251,5 +251,7 @@ export async function identityProxy(request:Request,config:IdentityConfig,migrat
   const pilot=config.deviceSignOutPilot;
   if(path==='get-session'&&response.ok&&config.deviceSignOutEnabled&&pilot&&pilot.expiresAt>Date.now()&&
     user?.emailVerified===true&&user.id===pilot.subject&&session?.userId===pilot.subject)result.deviceSignOutAllowed=true;
+  if(path==='get-session'&&response.ok&&config.deletion?.pilot&&user?.emailVerified===true&&
+    typeof user.id==='string'&&session?.userId===user.id&&deletionAllows(config.deletion,user.id))result.deletionAllowed=true;
   return new Response(JSON.stringify(result),{status:response.status,headers});
 }

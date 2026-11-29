@@ -13,13 +13,14 @@ if(identityRoot){
  const rawQuery=resetPage?'':location.search.slice(1),oauth=!resetPage&&params.has('client_id');
  const forms=[...root.querySelectorAll<HTMLFormElement>('[data-identity-form]')];
  const deviceSignOut=root.querySelector<HTMLButtonElement>('[data-identity-device-sign-out]');
+ const pilotDeletion=root.querySelector<HTMLButtonElement>('[data-identity-deletion-pilot]');
  const resetSignOutOption=root.querySelector<HTMLLabelElement>('[data-reset-sign-out-option]');
  const resetSignOutChoice=root.querySelector<HTMLInputElement>('[data-reset-sign-out-choice]');
  let busy=false,freshSignInRequired=false,resetSaved=false,currentUser:{id:string;name?:string;email:string;emailVerified:boolean}|undefined;
  function show(mode:string){forms.forEach(form=>{form.hidden=form.dataset.identityForm!==mode;});root.querySelectorAll<HTMLButtonElement>('.identity-tabs button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.identityAction===mode)));clearStatus(message);}
  async function api(path:string,body?:Record<string,unknown>){
   const response=await fetch('/api/identity/'+path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json','x-worlds-identity-csrf':csrf}:{},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(20000)});
-  const data=await response.json() as {message?:string;error?:string;code?:string;url?:string;status?:boolean;pending?:boolean;hubSessionsRevoked?:boolean;projectSessionsEnded?:boolean;deviceSignOutAllowed?:boolean;session?:{createdAt?:string};user?:{id:string;name?:string;email:string;emailVerified:boolean}};
+  const data=await response.json() as {message?:string;error?:string;code?:string;url?:string;status?:boolean;pending?:boolean;hubSessionsRevoked?:boolean;projectSessionsEnded?:boolean;deviceSignOutAllowed?:boolean;deletionAllowed?:boolean;session?:{createdAt?:string};user?:{id:string;name?:string;email:string;emailVerified:boolean}};
   if(!response.ok)throw new Error(data.code??data.error??String(response.status));return data;
  }
  function navigate(url:string){const target=new URL(url,location.origin);if(target.protocol!=='https:')throw new Error('UNSAFE_REDIRECT');location.assign(target.href);}
@@ -32,6 +33,7 @@ if(identityRoot){
   const active=!!currentUser?.emailVerified&&!freshSignInRequired;
   root.dataset.verified=String(active);
   if(deviceSignOut?.dataset.identityDeviceSignOut==='pilot')deviceSignOut.hidden=!active||data.deviceSignOutAllowed!==true;
+  if(pilotDeletion)pilotDeletion.hidden=!active||data.deletionAllowed!==true;
   const panel=root.querySelector<HTMLElement>('[data-identity-session]');
   if(panel)panel.hidden=!currentUser||resetPage||freshSignInRequired;
   const anonymous=root.querySelector<HTMLElement>('[data-identity-anonymous]');
@@ -41,6 +43,7 @@ if(identityRoot){
  function pending(value:boolean){busy=value;root.setAttribute('aria-busy',String(value));root.querySelectorAll<HTMLButtonElement>('button').forEach(button=>button.disabled=value||(button.matches('[data-identity-continue],[data-identity-verified-action]')&&root.dataset.verified!=='true'));}
  function showSignedOut(){
   currentUser=undefined;root.dataset.verified='false';
+  if(pilotDeletion)pilotDeletion.hidden=true;
   const sessionPanel=root.querySelector<HTMLElement>('[data-identity-session]');
   const anonymous=root.querySelector<HTMLElement>('[data-identity-anonymous]');
   if(sessionPanel)sessionPanel.hidden=true;

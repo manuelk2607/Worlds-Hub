@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-11-27 (Europe/Helsinki)
+Stand: 2026-11-29 (Europe/Stockholm)
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
@@ -16,6 +16,19 @@ Die zentrale Kontolöschung ist mit echtem Neon-QA-Anmeldedienst und vier
 lokalen Projekt-Empfängern abgenommen. Die vorbereitenden D1-Migrationen
 sind produktiv. Für die Freischaltung fehlt der genehmigte Löschzugang
 zum Anmeldedienst und die gezielte Produktionsabnahme.
+
+## Befristeter Löschtest für genau ein Testkonto
+
+Der Hub kann einen Löschtest auf ein verifiziertes synthetisches Konto und
+höchstens 90 Minuten begrenzen. Anfragen und Hintergrundaufträge prüfen
+das Ziel und den Ablaufzeitpunkt. Das getrennte Administratorkonto ist
+ausgeschlossen. Normale Deployments halten die öffentliche Löschroute
+geschlossen. 95 Tests, Typprüfung, Lint, Build, beide Deployment-Trockenläufe
+und 62 Kombinationen der GitHub-Workflow-Eingaben bestanden. Chromium DE
+bei 1440 px und WebKit EN bei 320 px prüften die Schaltfläche mit
+simulierten anonymen, Kontroll- und Zielkonten. Die produktive Abnahme
+erfordert eine separate Freigabe für die temporären Testkonten und den
+Neon-Admin-Zugang. [Ablauf und Rücknahme](docs/IDENTITY-LIFECYCLE.md#expiring-live-account-deletion-pilot)
 
 ## Übernahme bestehender Profile finden
 

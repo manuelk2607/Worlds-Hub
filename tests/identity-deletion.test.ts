@@ -57,6 +57,28 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   assert.ok(config);
 
   const now = Date.now();
+  const pilotEnv = { ...env, IDENTITY_ACCOUNT_DELETION_ENABLED: 'pilot' };
+  for (const badPilot of [undefined, '{', ...[
+    { subject: owner, expiresAt: now }, { subject: owner, expiresAt: now + 90 * 60_000 + 1 },
+    { subject: admin, expiresAt: now + 60_000 },
+  ].map(pilot => JSON.stringify(pilot))]) {
+    assert.equal(identityDeletionConfig({ ...pilotEnv, IDENTITY_ACCOUNT_DELETION_PILOT: badPilot }, issuer, cookieSecret, binding, projectConfig, now), undefined);
+  }
+  const expiresAt = now + 60_000;
+  const pilotSecret = JSON.stringify({ subject: owner, expiresAt });
+  assert.equal(identityDeletionConfig({ ...env, IDENTITY_ACCOUNT_DELETION_PILOT: pilotSecret }, issuer, cookieSecret, binding, projectConfig, now), undefined);
+  const pilotConfig = identityDeletionConfig({ ...pilotEnv, IDENTITY_ACCOUNT_DELETION_PILOT: pilotSecret }, issuer, cookieSecret, binding, projectConfig, now)!;
+  assert.deepEqual(pilotConfig.pilot, { subject: owner, expiresAt });
+  await assert.rejects(requestAccountDeletion(pilotConfig, control, now), /Invalid deletion target/);
+  await assert.rejects(pilotConfig.remove(control), /Invalid deletion target/);
+  await requestAccountDeletion(config, control, now - 1);
+  assert.equal(await processAccountDeletion(pilotConfig, now), false);
+  await requestAccountDeletion(pilotConfig, owner, now);
+  assert.equal(await processAccountDeletion(pilotConfig, expiresAt), false);
+  assert.deepEqual(db.prepare('SELECT subject,next_attempt FROM identity_deletion_jobs ORDER BY next_attempt').all().map(({subject,next_attempt})=>[subject,next_attempt]), [
+    [control, now - 1], [owner, now],
+  ]);
+  db.prepare('DELETE FROM identity_deletion_jobs WHERE subject=?').run(control);
   const users = new Set([admin, owner, control]);
   const removals: string[] = [];
   let providerRole = 'user';

@@ -34,7 +34,7 @@ export function identityPage(path:string,rawQuery:string,csrf:string,config:Pick
   'identity.savePassword'):'';
  const signOutLabel=signOutScope==='pilot'?'identity.signOutPilotDevices':signOutScope==='projects'?'identity.signOutWorldsDevices':'identity.signOutDevices';
  const deviceSignOut=config.deviceSignOutEnabled?`<button data-identity-device-sign-out="${signOutScope}" data-identity-verified-action disabled${signOutScope==='pilot'?' hidden':''}>${tr(locale,signOutLabel)}</button>`:'';
- const deletionAction=accountPage&&config.deletion?`<button data-identity-action="delete-account" data-identity-verified-action disabled>${tr(locale,'identity.deleteAccount')}</button>`:'';
+ const deletionAction=accountPage&&config.deletion?`<button data-identity-action="delete-account" data-identity-verified-action disabled${config.deletion.pilot?' data-identity-deletion-pilot hidden':''}>${tr(locale,'identity.deleteAccount')}</button>`:'';
  const deletionForm=deletionAction?form('delete-account','identity.deleteAccount',
   `<p>${tr(locale,'identity.deleteAccountNote')}</p>`+
   input('identity.currentPassword','password','password','current-password',`maxlength="${PASSWORD_MAX_LENGTH}" required`),
