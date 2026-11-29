@@ -30,6 +30,13 @@ simulierten anonymen, Kontroll- und Zielkonten. Die produktive Abnahme
 erfordert eine separate Freigabe für die temporären Testkonten und den
 Neon-Admin-Zugang. [Ablauf und Rücknahme](docs/IDENTITY-LIFECYCLE.md#expiring-live-account-deletion-pilot)
 
+`3374faf` läuft als Worker `51f52f5b-aa15-4f4d-854e-77ecdf3efa04`.
+[GitHub Actions](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46308401236)
+bestätigte 95 Tests, Audit, Deployment und Live-Prüfung. Die öffentliche
+Löschroute liefert HTTP 404 mit `no-store`. Die Kontoseite mit
+projektübergreifender Abmeldung ist erreichbar. Der Löschtest wurde
+produktiverseits noch nicht aktiviert.
+
 ## Übernahme bestehender Profile finden
 
 Die vier Hub-Detailseiten erklären den verfügbaren Übernahmeweg in DE/EN
