@@ -41,10 +41,11 @@ Die einmalige Produktionsabnahme ist freigegeben. Vor der ersten
 Testregistrierung wurden D1-Bookmark
 `000002b4-00000000-00005132-9f9c633d5d6f5fc857ca09371e49e72f`
 und der Neon-Wiederherstellungspunkt `2026-11-29T20:48:45.683Z`
-(`0/28BDCF0`, sechs Stunden Verlauf) erfasst. Das neue Zielkonto ist ohne
-Sonderrechte angelegt. Offen sind seine E-Mail-Bestätigung und ein freier
-Alias für das getrennte Admin-Testkonto. Das bestehende Konto blieb
-unverändert. Es sind keine Lösch-Secrets hinterlegt.
+(`0/28BDCF0`, sechs Stunden Verlauf) erfasst. Das neue Zielkonto ist
+ohne Sonderrechte angelegt. Die E-Mail-Bestätigung und eine direkte
+Testanmeldung sind verifiziert. Offen ist ein freier Alias für das
+getrennte Admin-Testkonto. Das bestehende Konto blieb unverändert.
+Es sind keine Lösch-Secrets hinterlegt.
 
 Die stündliche Bereinigung entfernt abgeschlossene Löschaufträge auch nach
 Schließung der Route und Widerruf des Admin-Zugangs. Sie wartet das
@@ -52,6 +53,10 @@ Schließung der Route und Widerruf des Admin-Zugangs. Sie wartet das
 betroffene Konto ab. Offene Aufträge und der pseudonyme Schutz vor
 verspäteten Migrationsnachweisen bleiben erhalten. 96 Tests, Typprüfung,
 Lint, Build und Artefaktprüfung bestanden.
+`c09a663` läuft als Worker `a2244a68-794c-4794-a207-3718c4a505e5`.
+[GitHub Actions](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46309286107)
+bestätigte 96 Tests, Deployment und geschlossene Löschroute. Die Bereinigung
+ist lokal mit simulierten D1-Zeilen verifiziert.
 
 ## Übernahme bestehender Profile finden
 
