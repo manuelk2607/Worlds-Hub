@@ -25,6 +25,12 @@ bleibt als JSON-Feld erhalten. Der Export enthält nur Nachweise zum
 bestätigten Konto und seinem Anmeldedienst. Interne Referenzen, andere
 Konten und Sitzungsschlüssel bleiben ausgeschlossen. 96 Tests,
 Typprüfung, Lint, Build und Artefaktprüfung bestanden.
+`b09eaeb` läuft als Worker `af60aa00-3a2e-4526-8098-c094d51a0eb8`.
+[GitHub Actions](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46728199516)
+bestätigte Tests, Audit, Veröffentlichung und Produktions-Smoke-Test.
+Live geprüft sind der Datenschutzhinweis in DE/EN, die Schutzheader und die
+Abweisung einer Exportanfrage ohne CSRF-Nachweis. Den Inhalt einer
+angemeldeten Exportanfrage prüft der lokale SQLite-Test.
 
 ## Hinweis zur gemeinsamen Anmeldung
 
