@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-11-29 (Europe/Stockholm)
+Stand: 2026-12-01 (Europe/Stockholm)
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
@@ -41,11 +41,14 @@ Die einmalige Produktionsabnahme ist freigegeben. Vor der ersten
 Testregistrierung wurden D1-Bookmark
 `000002b4-00000000-00005132-9f9c633d5d6f5fc857ca09371e49e72f`
 und der Neon-Wiederherstellungspunkt `2026-11-29T20:48:45.683Z`
-(`0/28BDCF0`, sechs Stunden Verlauf) erfasst. Das neue Zielkonto ist
-ohne Sonderrechte angelegt. Die E-Mail-Bestätigung und eine direkte
-Testanmeldung sind verifiziert. Offen ist ein freier Alias für das
-getrennte Admin-Testkonto. Das bestehende Konto blieb unverändert.
-Es sind keine Lösch-Secrets hinterlegt.
+(`0/28BDCF0`, sechs Stunden Verlauf) erfasst. Der Neon-Punkt ist
+inzwischen abgelaufen. Vor Aktivierung beide Wiederherstellungspunkte
+erneut erfassen. Das Zielkonto ist bestätigt und eine direkte
+Testanmeldung war erfolgreich. Der Nutzer hat das getrennte Testkonto
+selbst angelegt und bestätigt. Die Anmeldung mit dem dafür vorbereiteten
+Einmalpasswort lieferte am 01.12. HTTP 401. Dieses Konto hat keine
+Admin-Rolle. Der Löschtest wartet auf den Passwortwechsel; es sind keine
+Lösch-Secrets hinterlegt.
 
 Die stündliche Bereinigung entfernt abgeschlossene Löschaufträge auch nach
 Schließung der Route und Widerruf des Admin-Zugangs. Sie wartet das
