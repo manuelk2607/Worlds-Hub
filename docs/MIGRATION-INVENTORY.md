@@ -117,10 +117,10 @@ Eigentumsnachweis vorliegt; niemand erhält dadurch fremde Inhalte oder Rechte.
    sobald sie das Altprofil über seine bisherige Anmeldung nachweisen können.
    Fehlt dieser Weg, bleibt die Übernahme bis zum unabhängigen Nachweis gesperrt.
    Vor einer betreibergeführten Einzelübernahme Sicherung und Rücknahme prüfen.
-4. **Erledigt: QA-Löschabnahme und additive D1-Migrationen.** Die lokale
-   Hub-Instanz löschte ein synthetisches Konto im bestehenden QA-Zweig.
-   Für die produktive Aktion sind ein freigegebener Löschzugang und die
-   gezielte Abnahme am veröffentlichten Worker nötig.
+4. **Erledigt: D1-Migrationen und befristete Löschabnahme in QA und Produktion.**
+   Beide Tests löschten jeweils ein synthetisches Konto. Im Produktivtest
+   bestätigten alle vier Projekt-Empfänger die Zustellung. Für den
+   Regelbetrieb fehlt ein freigegebener, dauerhaft verfügbarer Löschzugang.
 
 
 ## Rücknahmequellen geprüft am 08.11.2026

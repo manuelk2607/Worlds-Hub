@@ -1,16 +1,16 @@
 # Central account lifecycle acceptance
 
-Status: 2026-11-09. Keep the working Managed Better Auth identity and existing
+Status: 2026-12-01. Keep the working Managed Better Auth identity and existing
 project IDs. The items below do not authorize a production cutover.
 
 | Capability | Evidence | Remaining acceptance |
 | --- | --- | --- |
-| Registration, email verification, Hub login | User-confirmed OTP, real Hub and Slop pilot callbacks; Hub sign-in after Slop returned directly to the greeting without another password, code or consent | Slop QA ownership/link and local logout/automatic SSO return passed for the owner-reviewed existing profile; production accounts and other relying parties remain open |
+| Registration, email verification, Hub login | User-confirmed OTP and real production callbacks for Hub and all four worlds. The owner confirmed access to the four linked project profiles. | Account migrations still awaiting ownership proof are tracked in the [migration inventory](MIGRATION-INVENTORY.md). |
 | Password change | Native QA API preserves the subject, rejects the old password and revokes a second session. The Hub reuses the project sign-out queue after a successful change. Signed delivery, retry, and fresh sign-in UI were tested locally. | Authenticated end-to-end verification against all four production receivers |
 | Password bounds | Native QA rejects 129 characters with `PASSWORD_TOO_LONG`; no account created. Hub rejects oversized credentials before forwarding them; accepts existing eight-character logins unchanged | Verified in deployed `504ec19`; new passwords require 12 characters, maximum 128. Both browsers passed locally with simulated responses; CI and live checks passed |
 | Password reset | Actual signed QA delivery and native reset passed: one-use token, stable subject, old password denied, both old sessions revoked, unrelated account preserved | Browser/BFF acceptance passed locally against the real QA provider (Chromium DE, WebKit EN, 320 px). Project session revocation remains open. After QA restoration, the same reset-revocation option was enabled in the primary pilot; all other settings are unchanged |
-| Self-deletion | The Hub flow passed against the real managed QA issuer on 2026-11-27. Wrong password and invalid CSRF were rejected. The correct password removed the synthetic target and its two native sessions. The control session survived. Local SQLite and four signed local receivers confirmed Hub cleanup and project-event delivery. Chromium DE and WebKit EN passed with simulated responses. Production D1 migrations 0007 and 0008 passed with both new tables empty and the public route still returning 404. | Approved runtime removal access and delivery from the deployed deletion path |
-| Cross-project logout | Native SDK `revokeSessions()` revoked both sessions of an ordinary test account while preserving the control. The Hub fences old callbacks and four adapters verify signed revocation events. In production, the owner confirmed being signed out of all four worlds after reloading each project. | The account-deletion endpoint still needs its own production delivery check |
+| Self-deletion | The QA test passed on 2026-11-27. The scoped production pilot passed on 2026-12-01 against the real issuer and four project receivers. It rejected the other account, missing CSRF proof, and a wrong password. Successful deletion ended both target sessions and preserved the control session. The synthetic target had no project data. The pilot closed and its credentials were removed. | General availability requires an approved, maintainable provider deletion capability. |
+| Cross-project logout | Native SDK `revokeSessions()` revoked both sessions of an ordinary test account while preserving the control. The owner confirmed sign-out in all four production worlds after reload. The scoped deletion pilot also confirmed delivery to all four production receivers. | Authenticated four-world end-to-end testing for password change and reset remains tracked separately. |
 
 ## Provider configuration limits
 
@@ -133,12 +133,17 @@ role can manage the issuer's directory.
   an older Worker that could accept that identity's migration receipts.
 
 The native SDK Admin namespace supports targeted session revocation and user
-removal in the actual isolated QA branch; see `NATIVE-ADMIN-QA.md`. Its temporary
-administrator could manage all identities in that branch, so a runtime gateway
-needs separately reviewed credentials and strict ownership checks. All three
-new fixtures and their sessions were removed; the original 13 QA accounts and
-sessions are unchanged. No runtime administrator or credential has been created
-or installed. Existing personal credentials are not reused for this purpose.
+removal in the isolated QA branch. The three fixtures were removed and the
+original 13 QA accounts and sessions were preserved. See [QA evidence](NATIVE-ADMIN-QA.md).
+
+On 2026-12-01 the distinct temporary production administrator was used for the
+single approved target. Its role was removed, both fixtures and their sessions
+were cleared, and all three temporary secrets were removed from both GitHub and
+the Worker. Public deletion returns HTTP 404 with `no-store`; the receipt
+guard remains active. A standing runtime credential requires separate approval
+because the provider admin role can manage the directory.
+[Pilot CI and deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46603970839)
+[Closure CI and deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46604164431)
 
 The currently documented OAuth client management fields do not include
 `backchannel_logout_uri` or `post_logout_redirect_uris`. The QA instance's

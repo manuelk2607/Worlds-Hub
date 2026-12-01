@@ -12,54 +12,51 @@ Der lesende Produktionsabgleich vom 27.11. bestätigt vier Übernahmen bei
 verfügbar. Beim offenen Music-Worlds-Gastprofil mit acht Beiträgen und acht
 passwortlosen Slop-Profilen fehlt ein unabhängiger Eigentumsnachweis.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
-Die zentrale Kontolöschung ist mit echtem Neon-QA-Anmeldedienst und vier
-lokalen Projekt-Empfängern abgenommen. Die vorbereitenden D1-Migrationen
-sind produktiv. Für die Freischaltung fehlt der genehmigte Löschzugang
-zum Anmeldedienst und die gezielte Produktionsabnahme.
+Der befristete produktive Kontolöschtest vom 01.12. bestand mit dem echten
+Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
+ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer
+und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
 
 ## Befristeter Löschtest für genau ein Testkonto
 
 Der Hub kann einen Löschtest auf ein verifiziertes synthetisches Konto und
 höchstens 90 Minuten begrenzen. Anfragen und Hintergrundaufträge prüfen
 das Ziel und den Ablaufzeitpunkt. Das getrennte Administratorkonto ist
-ausgeschlossen. Normale Deployments halten die öffentliche Löschroute
-geschlossen. 95 Tests, Typprüfung, Lint, Build, beide Deployment-Trockenläufe
-und 62 Kombinationen der GitHub-Workflow-Eingaben bestanden. Chromium DE
-bei 1440 px und WebKit EN bei 320 px prüften die Schaltfläche mit
-simulierten anonymen, Kontroll- und Zielkonten. Die produktive Abnahme
-erfordert eine separate Freigabe für die temporären Testkonten und den
-Neon-Admin-Zugang. [Ablauf und Rücknahme](docs/IDENTITY-LIFECYCLE.md#expiring-live-account-deletion-pilot)
+ausgeschlossen. Chromium DE bei 1440 px und WebKit EN bei 320 px prüften
+die Schaltfläche lokal mit simulierten anonymen, Kontroll- und Zielkonten.
+[Ablauf und Rücknahme](docs/IDENTITY-LIFECYCLE.md#expiring-live-account-deletion-pilot)
 
-`3374faf` läuft als Worker `51f52f5b-aa15-4f4d-854e-77ecdf3efa04`.
-[GitHub Actions](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46308401236)
-bestätigte 95 Tests, Audit, Deployment und Live-Prüfung. Die öffentliche
-Löschroute liefert HTTP 404 mit `no-store`. Die Kontoseite mit
-projektübergreifender Abmeldung ist erreichbar. Der Löschtest wurde
-produktiverseits noch nicht aktiviert.
+Vor der Aktivierung am 01.12. wurden D1-Bookmark
+`000002dc-00000026-00005134-847fef594abd36dc753f77230e24ef6a`
+und der Neon-Wiederherstellungspunkt `2026-12-01T08:04:58.244Z`
+(`0/2907518`, sechs Stunden Verlauf) festgehalten. Für eine erneute
+Produktionsänderung sind frische Wiederherstellungspunkte nötig.
 
-Die einmalige Produktionsabnahme ist freigegeben. Vor der ersten
-Testregistrierung wurden D1-Bookmark
-`000002b4-00000000-00005132-9f9c633d5d6f5fc857ca09371e49e72f`
-und der Neon-Wiederherstellungspunkt `2026-11-29T20:48:45.683Z`
-(`0/28BDCF0`, sechs Stunden Verlauf) erfasst. Der Neon-Punkt ist
-inzwischen abgelaufen. Vor Aktivierung beide Wiederherstellungspunkte
-erneut erfassen. Das Zielkonto ist bestätigt und eine direkte
-Testanmeldung war erfolgreich. Der Nutzer hat das getrennte Testkonto
-selbst angelegt und bestätigt. Die Anmeldung mit dem dafür vorbereiteten
-Einmalpasswort lieferte am 01.12. HTTP 401. Dieses Konto hat keine
-Admin-Rolle. Der Löschtest wartet auf den Passwortwechsel; es sind keine
-Lösch-Secrets hinterlegt.
+Der Lauf auf `6def6b9` mit dem Code aus `c09a663` bestand mit 96 Tests,
+Typprüfung, Lint, Build, Audit und Live-Prüfung. Die produktive Löschroute
+wies das Kontrollkonto, fehlenden CSRF-Nachweis und ein falsches Passwort
+ab. Mit dem richtigen Passwort wurde das synthetische Zielkonto gelöscht.
+Alle vier produktiven Empfänger bestätigten die Zustellung. Die zweite
+Zielsitzung endete, die Kontrollsitzung blieb gültig. Das Zielkonto hatte
+keine Projektprofile oder Projektdaten. [Aktivierung und CI](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46603970839)
+
+Die anschließende [Rücknahme](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46604164431)
+schloss die Löschroute. Beide Testkonten samt Sitzungen, die temporäre
+Admin-Rolle und die drei Test-Secrets in GitHub und Cloudflare sind
+entfernt. Das bestehende zentrale Konto und die vier bestätigten
+Migrationsnachweise blieben erhalten. Die zuletzt geprüfte
+Cloudflare-Version `5a6833e8` lief mit 100 Prozent Traffic. Der
+Produktions-Smoke-Test nach Entfernen der Secrets bestand einschließlich
+geschlossener Löschroute, OIDC-Anmeldestart, CSRF, DE/EN-Routen und SEO.
 
 Die stündliche Bereinigung entfernt abgeschlossene Löschaufträge auch nach
 Schließung der Route und Widerruf des Admin-Zugangs. Sie wartet das
 24-Stunden-Zustellfenster und eine leere Zustellwarteschlange für das
 betroffene Konto ab. Offene Aufträge und der pseudonyme Schutz vor
-verspäteten Migrationsnachweisen bleiben erhalten. 96 Tests, Typprüfung,
-Lint, Build und Artefaktprüfung bestanden.
-`c09a663` läuft als Worker `a2244a68-794c-4794-a207-3718c4a505e5`.
-[GitHub Actions](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46309286107)
-bestätigte 96 Tests, Deployment und geschlossene Löschroute. Die Bereinigung
-ist lokal mit simulierten D1-Zeilen verifiziert.
+verspäteten Migrationsnachweisen bleiben erhalten. Die Bereinigung ist
+lokal mit simulierten D1-Zeilen verifiziert. Direkt nach dem produktiven
+Test war der abgeschlossene Auftrag vorhanden und seine Zustellwarteschlange
+leer.
 
 ## Übernahme bestehender Profile finden
 
