@@ -164,7 +164,7 @@
   "privacy.authBody": "Neon Auth manages central sign-in, your display name, your email address and its verification status. The Hub stores no passwords or Hugging Face tokens. Protected cookies keep you signed in. The Hub session expires within 30 minutes. Identity service and project sessions have their own lifetimes. The Hub stores sign-in transactions, sessions and temporary abuse-prevention counters and regularly clears expired records. The counters store a hash of the IP address calculated with a secret key.",
   "privacy.linksTitle": "Linked project accounts",
   "privacy.linksBody": "When a world confirms a link to an existing account, the Hub stores your central account ID, the world, a pseudonymous profile reference, the status and when the receipt was recorded. Each world manages its own posts, learning progress, game saves and permissions.",
-  "privacy.exportBody": "In your account settings, you can download your central profile, saved language and project linking statuses.",
+  "privacy.exportBody": "In your account settings, you can download your central profile, saved language and the recorded status and date of each project link.",
   "privacy.hostingTitle": "Hosting and external websites",
   "privacy.hostingBody": "Necessary connection data is sent to the hosting provider when you visit. Project links are ordinary links; project content is not embedded here.",
   "notFound.title": "Page not found | Worlds Hub",

@@ -48,6 +48,19 @@ export async function readMigrationStatus(config:MigrationConfig,subject:string)
   return Object.fromEntries(results.map(row=>[row.project,row.state])) as MigrationStatus;
 }
 
+export async function readMigrationExport(config:MigrationConfig,subject:string) {
+  const {results}=await config.db.prepare(`SELECT project, state, recorded_at FROM migration_receipts
+    WHERE identity_issuer = ? AND subject = ? ORDER BY project`)
+    .bind(config.identityIssuer,subject).all<{project:ProjectId;state:ReceiptState;recorded_at:number}>();
+  const migrations=Object.fromEntries(results.map(row=>[row.project,row.state])) as MigrationStatus;
+  const migrationReceipts=results.map(row=>({
+    project:row.project,
+    status:row.state,
+    recordedAt:new Date(row.recorded_at).toISOString(),
+  }));
+  return {migrations,migrationReceipts};
+}
+
 export async function receiveMigrationReceipt(request:Request,config:MigrationConfig) {
   const url=new URL(request.url);
   const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{'cache-control':'no-store'}});

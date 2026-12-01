@@ -2,7 +2,7 @@ import { handleAuthProxyRequest, NEON_AUTH_SESSION_COOKIE_NAME, NEON_AUTH_SESSIO
 import { boundedBody, cookie, readCookie, sameOrigin, SESSION_COOKIE, token } from '../packages/auth/oidc.ts';
 import { D1AuthStore, hash } from '../packages/auth/store.ts';
 import {requestLocale,t} from './i18n/core.ts';
-import {readMigrationStatus,type MigrationConfig} from './migration-receipts.ts';
+import {readMigrationExport,type MigrationConfig} from './migration-receipts.ts';
 import {passwordPolicyError} from './identity-policy.ts';
 import {revokeHubSessions} from './hub-session-revocation.ts';
 import {deletionAllows,identityDeletionConfig,processAccountDeletion,requestAccountDeletion,type IdentityDeletion,type IdentityDeletionEnv} from './identity-deletion.ts';
@@ -205,9 +205,9 @@ export async function identityProxy(request:Request,config:IdentityConfig,migrat
     try{
       const preference=await config.db.prepare('SELECT locale FROM user_preferences WHERE issuer = ? AND subject = ?')
         .bind(config.baseUrl,account.id).first<{locale:string}>();
-      const migrations=migration?.identityIssuer===config.baseUrl?await readMigrationStatus(migration,account.id):undefined;
+      const migrations=migration?.identityIssuer===config.baseUrl?await readMigrationExport(migration,account.id):undefined;
       const response=json({exportedAt:new Date().toISOString(),identity:{issuer:config.baseUrl,...account},
-        preferences:{locale:preference?.locale??null},...(migrations?{migrations}:{})});
+        preferences:{locale:preference?.locale??null},...migrations});
       response.headers.set('Content-Disposition','attachment; filename="worlds-identity.json"');
       return response;
     }catch{return json({error:'IDENTITY_UNAVAILABLE'},503);}

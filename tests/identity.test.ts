@@ -408,7 +408,7 @@ test('a verified password change fences older callbacks and queues signed revoca
  assert.ok(await store.getSession('new'));
 });
 
-test('identity export contains only the authenticated profile, preference and migration states',async t=>{
+test('identity export includes own migration states and timestamps without internal references',async t=>{
  const f=await fixture();
  f.db.exec(await readFile('migrations/0003_user_preferences.sql','utf8'));
  f.db.exec(await readFile('migrations/0004_migration_receipts.sql','utf8'));
@@ -416,8 +416,11 @@ test('identity export contains only the authenticated profile, preference and mi
  insert.run(baseUrl,fixtureUser.id,'en',1);
  insert.run(baseUrl,'other-user','de',1);
  const receipt=f.db.prepare('INSERT INTO migration_receipts VALUES (?,?,?,?,?,?,?)');
- receipt.run('slop-urself',baseUrl,fixtureUser.id,'a'.repeat(64),1,'confirmed',1);
+ const linkedAt=Date.UTC(2026,10,27,9,15);
+ receipt.run('slop-urself',baseUrl,fixtureUser.id,'a'.repeat(64),1,'confirmed',linkedAt);
+ receipt.run('music-worlds',baseUrl,fixtureUser.id,'d'.repeat(64),2,'revoked',linkedAt+1000);
  receipt.run('it-worlds',baseUrl,'other-user','b'.repeat(64),1,'revoked',1);
+ receipt.run('sprachwelten','https://other.example/auth',fixtureUser.id,'c'.repeat(64),1,'confirmed',1);
  const migration={origin,identityIssuer:baseUrl,db:f.binding,keys:{},erasureEnabled:false};
  let signedIn=false;
  t.mock.method(globalThis,'fetch',async(input:RequestInfo|URL)=>{
@@ -431,12 +434,17 @@ test('identity export contains only the authenticated profile, preference and mi
   const response=await identityProxy(f.request('export',{userId:'other-user'}),f.config,migration);
   assert.equal(response.status,200);
   assert.match(response.headers.get('content-disposition')!,/attachment/);
-  const data=await response.json() as {identity:unknown;preferences:unknown;migrations:unknown;exportedAt:string};
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  const data=await response.json() as {identity:unknown;preferences:unknown;migrations:unknown;migrationReceipts:unknown;exportedAt:string};
   assert.deepEqual(data.identity,{issuer:baseUrl,...fixtureUser});
   assert.deepEqual(data.preferences,{locale:'en'});
-  assert.deepEqual(data.migrations,{'slop-urself':'confirmed'});
+  assert.deepEqual(data.migrations,{'music-worlds':'revoked','slop-urself':'confirmed'});
+  assert.deepEqual(data.migrationReceipts,[
+   {project:'music-worlds',status:'revoked',recordedAt:'2026-11-27T09:15:01.000Z'},
+   {project:'slop-urself',status:'confirmed',recordedAt:'2026-11-27T09:15:00.000Z'},
+  ]);
   assert.ok(Number.isFinite(Date.parse(data.exportedAt)));
-  assert.doesNotMatch(JSON.stringify(data),/provider-session-secret|other-user|a{64}|account_ref|revision/);
+  assert.doesNotMatch(JSON.stringify(data),/provider-session-secret|other-user|other\.example|[a-d]{64}|account_ref|revision/);
  }finally{f.db.close();}
 });
 

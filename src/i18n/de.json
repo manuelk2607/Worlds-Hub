@@ -164,7 +164,7 @@
   "privacy.authBody": "Neon Auth verwaltet deine zentrale Anmeldung, deinen Anzeigenamen, deine E-Mail-Adresse und ihren Bestätigungsstatus. Im Hub werden keine Passwörter oder Hugging-Face-Tokens gespeichert. Geschützte Cookies halten die Anmeldung aufrecht. Die eigene Hub-Sitzung läuft spätestens nach 30 Minuten ab. Sitzungen beim Anmeldedienst und in den Projekten haben eigene Laufzeiten. Der Hub speichert Anmeldevorgänge, Sitzungen und befristete Missbrauchsschutz-Zähler und bereinigt sie regelmäßig. Für die Zähler speichert er einen mit einem geheimen Schlüssel berechneten Hash der IP-Adresse.",
   "privacy.linksTitle": "Verknüpfte Projektkonten",
   "privacy.linksBody": "Wenn eine Welt die Verknüpfung eines bisherigen Kontos bestätigt, speichert der Hub deine zentrale Konto-ID, die Welt, eine pseudonyme Profilreferenz, den Status und den Zeitpunkt des Nachweises. Beiträge, Lernfortschritte, Spielstände und Projektberechtigungen werden in der jeweiligen Welt verwaltet.",
-  "privacy.exportBody": "In der Kontoverwaltung kannst du dein zentrales Profil, deine gespeicherte Sprache und die Verknüpfungsstatus herunterladen.",
+  "privacy.exportBody": "In der Kontoverwaltung kannst du dein zentrales Profil, deine gespeicherte Sprache und den erfassten Status jeder Projektverknüpfung mit Datum herunterladen.",
   "privacy.hostingTitle": "Hosting und externe Seiten",
   "privacy.hostingBody": "Beim Aufruf werden technisch erforderliche Verbindungsdaten an den Hostingdienst übermittelt. Die Projektlinks sind normale Verweise; Inhalte der Projekte werden hier nicht eingebettet.",
   "notFound.title": "Seite nicht gefunden | Worlds Hub",

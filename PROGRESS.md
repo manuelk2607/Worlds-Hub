@@ -17,6 +17,15 @@ Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
 ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer
 und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
 
+## Datum der Projektverknüpfungen im Kontodatenexport
+
+Der Hub-Download enthält zu eigenen Projektverknüpfungen Projekt, Status
+und den Zeitpunkt der Erfassung im ISO-Format. Die bisherige Statusliste
+bleibt als JSON-Feld erhalten. Der Export enthält nur Nachweise zum
+bestätigten Konto und seinem Anmeldedienst. Interne Referenzen, andere
+Konten und Sitzungsschlüssel bleiben ausgeschlossen. 96 Tests,
+Typprüfung, Lint, Build und Artefaktprüfung bestanden.
+
 ## Hinweis zur gemeinsamen Anmeldung
 
 Der Kontohinweis auf der DE/EN-Startseite beschreibt die bereits aktive
@@ -25,6 +34,9 @@ und Hinweise zur Übernahme bestehender Profile bleiben erreichbar.
 96 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
 Chromium bei 1440 px und WebKit bei 320 px bestätigten beide Sprachen,
 den Sprachwechsel, den passenden Kontolink und alle vier Kacheln.
+`7e16a8f` wurde als Worker `14d6d619-f97c-4916-ae64-9c32477928f3`
+veröffentlicht. Die [GitHub-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46725914470)
+und der Live-Abruf von Hinweis, Kontolink und vier Kacheln in DE/EN waren erfolgreich.
 
 ## Befristeter Löschtest für genau ein Testkonto
 
@@ -259,8 +271,9 @@ URL-Präfix-Property. Auf der Live-Startseite fehlt der Google-Tag.
 Property-Bestätigung und Indexierungsstatus sind noch offen.
 Der direkte Zugriff in Search Console wurde am 26.11. geprüft. Das
 angemeldete Google-Konto kann IT-Worlds öffnen. Für den Hub meldet Google
-fehlenden Zugriff. Der nächste Schritt ist die Bestätigung der Hub-Property
-per HTML-Tag oder eine Freigabe durch einen vorhandenen Property-Inhaber.
+fehlenden Zugriff. Die Bestätigung per HTML-Tag und Sitemap-Einreichung
+sind freigegeben. Der geöffnete Arbeitsbrowser benötigt die persönliche
+Google-Anmeldung, bevor die Property eingerichtet werden kann.
 Erster Upload aus `1a71e7e` als Worker `39382b6c-db56-4e35-884d-64cf151be218`.
 Der unmittelbare GitHub-Livecheck las noch die vorige `robots.txt`.
 Nach dem Upload bestätigte der direkte Abruf die neuen Regeln und 14
