@@ -17,6 +17,15 @@ Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
 ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer
 und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
 
+## Hinweis zur gemeinsamen Anmeldung
+
+Der Kontohinweis auf der DE/EN-Startseite beschreibt die bereits aktive
+Anmeldung in allen vier Welten und führt zum Hub-Konto. Die Projektlinks
+und Hinweise zur Übernahme bestehender Profile bleiben erreichbar.
+96 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
+Chromium bei 1440 px und WebKit bei 320 px bestätigten beide Sprachen,
+den Sprachwechsel, den passenden Kontolink und alle vier Kacheln.
+
 ## Befristeter Löschtest für genau ein Testkonto
 
 Der Hub kann einen Löschtest auf ein verifiziertes synthetisches Konto und
