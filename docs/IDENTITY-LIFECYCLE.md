@@ -166,11 +166,13 @@ Close the pilot with a standard deployment and check that the route returns
 404. Remove its target and Neon bindings from the Worker and its temporary
 repository secrets, or revoke the key immediately if the check fails.
 
-An ambiguous response leaves the existing job pending. Before enabling this
-mode for the public, verify the project-scoped key and deletion on an approved
-synthetic target. Check both the provider response and how it reports that same target
-after a successful deletion so retries after an interrupted request can safely
-finish Hub cleanup. The standard deployment currently keeps the route closed.
+The Hub saves its pseudonymous receipt marker as soon as the provider confirms
+removal. If later Hub cleanup fails, the job resumes from that marker and does
+not call the provider again. A timeout or storage failure before the marker is
+saved can still leave the provider outcome ambiguous. Before enabling this mode
+for the public, verify the project-scoped key and deletion on an approved
+synthetic target. Check how the provider reports that same target on a retry
+after a successful deletion. The standard deployment keeps the route closed.
 [Neon branch Auth management](https://neon.com/docs/auth/guides/manage-auth-api) ·
 [Neon user deletion](https://neon.com/docs/reference/api/auth/delete-branch-neon-auth-user)
 

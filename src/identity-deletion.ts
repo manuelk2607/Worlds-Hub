@@ -165,15 +165,20 @@ export async function processAccountDeletion(config: IdentityDeletion, now = Dat
       ORDER BY requested_at LIMIT 1)
     RETURNING subject`).bind(now + 10 * 60_000,config.issuer,config.issuer,now,target??null,target??null).first<{subject:string}>();
   if (!job) return false;
-  await config.remove(job.subject);
-  const finishedAt = Math.max(now,Date.now());
   const erasedDigest = await receiptErasureDigest(config.issuer,job.subject);
+  const providerRemoved = await config.db.prepare('SELECT 1 FROM erased_identity_receipts WHERE subject_digest=?')
+    .bind(erasedDigest).first();
+  if (!providerRemoved) {
+    await config.remove(job.subject);
+    // Keep confirmed provider removal even if local cleanup needs another attempt.
+    await config.db.prepare('INSERT OR IGNORE INTO erased_identity_receipts(subject_digest) VALUES (?)').bind(erasedDigest).run();
+  }
+  const finishedAt = Math.max(now,Date.now());
   await config.db.batch([
     config.db.prepare(`UPDATE identity_deletion_jobs SET removed_at=?
       WHERE issuer=? AND subject=? AND removed_at IS NULL`).bind(finishedAt,config.issuer,job.subject),
     ...revokeHubSessionStatements(config.db,config.issuer,job.subject,finishedAt,config.projects),
     config.db.prepare('DELETE FROM user_preferences WHERE issuer=? AND subject=?').bind(config.issuer,job.subject),
-    config.db.prepare('INSERT OR IGNORE INTO erased_identity_receipts(subject_digest) VALUES (?)').bind(erasedDigest),
     config.db.prepare('DELETE FROM migration_receipts WHERE identity_issuer=? AND subject=?').bind(config.issuer,job.subject),
   ]);
   return true;

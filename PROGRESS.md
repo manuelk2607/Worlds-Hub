@@ -53,6 +53,15 @@ Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
 ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer
 und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
 
+Nach bestätigter Provider-Löschung speichert der Hub den pseudonymen
+Nachweis vor der lokalen Bereinigung. Der Regressionstest simuliert einen
+Fehler bei der Bereinigung und einen anschließend nicht verfügbaren
+Provider. Der nächste Versuch beendet die Bereinigung und erstellt alle
+vier Widerrufsaufträge ohne erneuten Provider-Aufruf. 97 Tests, Typprüfung,
+Lint, Build, Artefakt- und Abhängigkeitsprüfung bestanden. Der neue Ablauf
+verwendet das bestehende D1-Schema. Unklare Provider-Antworten vor dem
+Speichern des Nachweises bleiben bis zur Prüfung offen.
+
 Der Hub unterstützt die Neon-Verwaltungs-API als Alternative zur befristeten
 Admin-Sitzung. Der lokale Test prüft die Bindung an Projektzweig, Aussteller
 und Testkonto sowie die Ablehnung uneindeutiger Antworten. 97 Tests,

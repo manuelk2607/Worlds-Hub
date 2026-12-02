@@ -176,6 +176,7 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   assert.equal(await processAccountDeletion(config, now, control), false);
   await assert.rejects(processAccountDeletion(config, now), /administration is unavailable/);
   assert.deepEqual(removals, []);
+  assert.equal(db.prepare('SELECT COUNT(*) AS total FROM erased_identity_receipts').get()?.total, 0);
   assert.equal(await processAccountDeletion(config, now + 1, owner), false);
 
   providerRole = 'admin';
@@ -187,9 +188,12 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   assert.ok(db.prepare('SELECT 1 FROM auth_sessions WHERE subject=?').get(owner));
   assert.equal(db.prepare('SELECT removed_at FROM identity_deletion_jobs').get()?.removed_at, null);
   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM project_session_revocation_delivery').get()?.total, 0);
-  assert.equal(db.prepare('SELECT COUNT(*) AS total FROM erased_identity_receipts').get()?.total, 0);
+  assert.equal(db.prepare('SELECT subject_digest FROM erased_identity_receipts').get()?.subject_digest,
+    await receiptErasureDigest(issuer, owner));
 
   db.exec('DROP TRIGGER simulate_store_failure');
+  // The provider may be unavailable when the Hub retries its local cleanup.
+  providerRole = 'user';
   const finalAttempt = retry + 10 * 60_000;
   assert.equal(await processAccountDeletion(config, finalAttempt, owner), true);
   assert.equal(await processAccountDeletion(config, finalAttempt, owner), false);
