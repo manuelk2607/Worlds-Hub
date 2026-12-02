@@ -80,7 +80,7 @@
   "detail.open": "Open {name}",
   "detail.existingTitle": "Your existing account",
   "detail.openAccount": "Open your {name} account",
-  "projects.music-worlds.transfer": "Open your music profile in the browser where your existing guest profile is active, then sign in with Worlds. If the option to link your profile appears, review and confirm the link. Keep your guest session active until then so your contributions can stay with your profile.",
+  "projects.music-worlds.transfer": "Sign in through Worlds Hub. Your linked music profile opens with its existing contributions and game progress.",
   "projects.sprachwelten.transfer": "Sign in with Worlds and choose ‘I already have a Sprachwelten account’. Sign in to your existing account, review both accounts and confirm the link. Your contributions, roles and learning progress stay with your existing profile.",
   "projects.it-worlds.transfer": "Sign in with Worlds, then select ‘Use an existing IT-Worlds account’ and sign in there too. Confirm your Worlds sign-in again, choose ‘Review accounts’ and confirm the link. Your learning progress stays with your existing profile.",
   "projects.slop-urself.transfer": "Sign in with Worlds. If your existing game profile is open in this browser, you can link a protected profile using its current password. A profile without a password needs verified approval for the transfer. AI generation still requires your personal Hugging Face connection.",

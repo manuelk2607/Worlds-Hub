@@ -16,6 +16,16 @@ Produktiv bestätigt sind die Datenbankbestände, der Music-Katalog und der
 Slop-Anmeldestart. Dafür war kein Worker-Upload erforderlich.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
 
+Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
+Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
+Gastsitzung und separater Worlds-Sitzung bestand in bestehender QA. Live
+bestätigt sind der gesperrte Gastweg, die Worlds-Anmelderoute und der
+anonyme Zugriffsschutz. `6afa2ae` läuft als Worker
+`5e34ad1c-aa11-4d1c-991e-064358ac60de`.
+[Music-Worlds-Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/46888919480)
+Die Hub-Detailseiten weisen in DE und EN auf den jetzt geltenden Weg hin.
+97 Hub-Tests, Typprüfung, Lint und Build bestanden.
+
 Am 02.12. lagen alle fünf Neon-Projekte unter einer CU-Stunde in der neuen
 Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
 [Kostenstand](docs/COSTS.md) enthält den gemessenen Projektverbrauch und

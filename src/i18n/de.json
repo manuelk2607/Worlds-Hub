@@ -80,7 +80,7 @@
   "detail.open": "{name} öffnen",
   "detail.existingTitle": "Dein bestehendes Konto",
   "detail.openAccount": "Zum Konto bei {name}",
-  "projects.music-worlds.transfer": "Öffne dein Musikprofil in dem Browser, in dem dein bisheriges Gastprofil aktiv ist, und melde dich dort mit Worlds an. Wenn dir die Übernahme angeboten wird, prüfe und bestätige die Verknüpfung. Lass die Gastsitzung bis dahin bestehen, damit deine Beiträge zugeordnet werden können.",
+  "projects.music-worlds.transfer": "Melde dich über Worlds Hub an. Dein bereits verknüpftes Musikprofil öffnet sich mit seinen bisherigen Beiträgen und Spielständen.",
   "projects.sprachwelten.transfer": "Melde dich mit Worlds an und wähle „Ich habe bereits ein Sprachwelten-Konto“. Melde dich mit deinem bisherigen Konto an, prüfe beide Konten und bestätige die Verbindung. So bleiben deine Beiträge, Rollen und Lernstände bei deinem bisherigen Profil.",
   "projects.it-worlds.transfer": "Melde dich mit Worlds und unter „Bisheriges IT-Worlds-Konto verwenden“ mit deinem bisherigen Konto an. Bestätige die Worlds-Anmeldung erneut, wähle „Konten prüfen“ und bestätige die Zuordnung. Dein Lernfortschritt bleibt im bisherigen Profil.",
   "projects.slop-urself.transfer": "Melde dich mit Worlds an. Wenn du dein bisheriges Spielprofil in diesem Browser geöffnet hast, kannst du ein geschütztes Profil mit seinem bisherigen Passwort verknüpfen. Für ein passwortloses Profil ist eine bestätigte Freigabe der Übernahme nötig. Für die KI-Generierung bleibt deine persönliche Hugging-Face-Verbindung erforderlich.",
