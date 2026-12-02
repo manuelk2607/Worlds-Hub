@@ -23,8 +23,11 @@ und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
 Der Hub unterstützt die Neon-Verwaltungs-API als Alternative zur befristeten
 Admin-Sitzung. Der lokale Test prüft die Bindung an Projektzweig, Aussteller
 und Testkonto sowie die Ablehnung uneindeutiger Antworten. 97 Tests,
-Typprüfung, Lint, Build und Artefaktprüfung bestanden. Für diese Anbindung
-wurde noch kein Schlüssel erstellt. Die öffentliche Löschroute bleibt geschlossen.
+Typprüfung, Lint, Build und Artefaktprüfung bestanden. Neon bestätigte lesend
+den Produktionszweig und den dazugehörigen Aussteller. [GitHub Actions für
+`5dd384b`](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46838771262)
+bestand inklusive Abhängigkeitsprüfung. Der Schlüssel und die produktive
+Aktivierung stehen aus.
 
 ## Datum der Projektverknüpfungen im Kontodatenexport
 
@@ -283,7 +286,9 @@ gesperrt. Alle 90 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden
 Der Search-Console-Tag ist in beiden Sprachen mit einem Testwert geprüft.
 Die [Anleitung](docs/OPERATIONS.md#seo-und-search-console) nennt die genaue
 URL-Präfix-Property. Auf der Live-Startseite fehlt der Google-Tag.
-Property-Bestätigung und Indexierungsstatus sind noch offen.
+Property-Bestätigung und Indexierungsstatus sind noch offen. Am 02.12. war
+Google angemeldet. In Search Console war eine andere Projekt-Property
+ausgewählt. Die automatische Freigabeprüfung blockierte das Property-Menü.
 Der direkte Zugriff in Search Console wurde am 26.11. geprüft. Das
 angemeldete Google-Konto kann IT-Worlds öffnen. Für den Hub meldet Google
 fehlenden Zugriff. Die Bestätigung per HTML-Tag und Sitemap-Einreichung
