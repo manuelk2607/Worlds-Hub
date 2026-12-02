@@ -15,6 +15,12 @@ Autorenzuordnung. Slop Urself behält die vollständige Spiel- und Videohistorie
 Produktiv bestätigt sind die Datenbankbestände, der Music-Katalog und der
 Slop-Anmeldestart. Dafür war kein Worker-Upload erforderlich.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
+
+Am 02.12. lagen alle fünf Neon-Projekte unter einer CU-Stunde in der neuen
+Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
+[Kostenstand](docs/COSTS.md) enthält den gemessenen Projektverbrauch und
+kennzeichnet die älteren Cloudflare- und GitHub-Abrechnungswerte.
+
 Der befristete produktive Kontolöschtest vom 01.12. bestand mit dem echten
 Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
 ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer

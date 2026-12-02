@@ -1,6 +1,6 @@
 # Kostenloser Betrieb und Grenzen
 
-Stand 25.11.2026. Die veröffentlichten Kontingente und der unten aufgeführte
+Stand 02.12.2026. Die veröffentlichten Kontingente und der unten aufgeführte
 Neon-Verbrauch sind aktuell geprüft. Für Cloudflare und GitHub liegen hier
 die historischen Ablesungen aus der Einrichtung vor.
 
@@ -19,23 +19,24 @@ die historischen Ablesungen aus der Einrichtung vor.
   Läufe mit dem Kontingent des Kontoinhabers. Standardrunner für
   öffentliche Repositories sind kostenlos.
 
-## Neon-Verbrauch vom 1. bis zum 25. November
+## Neon-Verbrauch am 2. Dezember
 
-Projektwerte aus der Neon-API für die laufende Periode bis 01.12.2026 UTC.
-Die Zeilen erfassen den gemeldeten Verbrauch auf Projektebene.
+Projektwerte aus der Neon-API für die laufende Periode vom 01.12.2026 bis
+01.01.2027 UTC. Die Tabelle rundet die Messwerte auf zwei Nachkommastellen.
 
 | Projekt | Rechenverbrauch | Datentransfer |
 |---|---:|---:|
-| Worlds Hub | 2,75 CU-Stunden | 21,4 MiB |
-| Music-Worlds | 2,73 CU-Stunden | 34,6 MiB |
-| Sprachwelten | 2,90 CU-Stunden | 11,2 MiB |
-| IT-Worlds | 1,59 CU-Stunden | 2,2 MiB |
-| Slop Urself | 12,39 CU-Stunden | 8,9 MiB |
+| Worlds Hub | 0,26 CU-Stunden | 1,95 MiB |
+| Music-Worlds | 0,39 CU-Stunden | 4,94 MiB |
+| Sprachwelten | 0,08 CU-Stunden | < 0,01 MiB |
+| IT-Worlds | 0,08 CU-Stunden | < 0,01 MiB |
+| Slop Urself | 0,93 CU-Stunden | 0,01 MiB |
 
 Music-Worlds hat den bestätigten projektinternen Deckel von 100 CU-Stunden,
 1 GiB Transfer und 512 MiB logischer Daten. Die früheren 2 CU-Stunden
 hatten die Datenbank angehalten. Alle fünf Compute-Werte liegen im
-Neon-Free-Kontingent. Die aktuellen Cloudflare- und GitHub-Rechnungswerte
+Neon-Free-Kontingent. Die Neon-API hat den Tarif am 02.12. erneut als Free
+bestätigt. Die aktuellen Cloudflare- und GitHub-Rechnungswerte
 wurden hier nicht erhoben.
 
 ## Aktuell dokumentierte Freikontingente
