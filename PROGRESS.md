@@ -1,16 +1,19 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-01 (Europe/Stockholm)
+Stand: 2026-12-02 (Europe/Stockholm)
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
 geliefert. Die getrennten Projektzuordnungen erhalten lokale IDs und
 Berechtigungen.
 
-Der lesende Produktionsabgleich vom 27.11. bestätigt vier Übernahmen bei
-20 Altprofilen. Für sieben der 16 offenen Profile ist die Selbstübernahme
-verfügbar. Beim offenen Music-Worlds-Gastprofil mit acht Beiträgen und acht
-passwortlosen Slop-Profilen fehlt ein unabhängiger Eigentumsnachweis.
+Vier von ursprünglich 20 Altprofilen sind verknüpft. Sieben können ihre
+Inhaber weiterhin selbst übernehmen. Neun Altprofile ohne nachweisbaren
+Übernahmeweg wurden am 02.12. nach Sicherung und lokaler Rücknahmeprüfung
+entfernt. Music-Worlds behält alle 16 Beiträge, davon acht mit gelöster
+Autorenzuordnung. Slop Urself behält die vollständige Spiel- und Videohistorie.
+Produktiv bestätigt sind die Datenbankbestände, der Music-Katalog und der
+Slop-Anmeldestart. Dafür war kein Worker-Upload erforderlich.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
 Der befristete produktive Kontolöschtest vom 01.12. bestand mit dem echten
 Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute

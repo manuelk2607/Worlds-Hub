@@ -1,5 +1,37 @@
 # Kontenübernahme: tatsächlicher Bestand und Freigabegrenzen
 
+## Freigegebene Bereinigung am 02.12.2026
+
+| Projekt | Verknüpfte Altprofile | Selbst übernehmbar | Entfernt |
+| --- | ---: | ---: | ---: |
+| Music-Worlds | 1 | 0 | 1 |
+| Sprachwelten | 1 | 2 | 0 |
+| IT-Worlds | 1 | 1 | 0 |
+| Slop Urself | 1 | 4 | 8 |
+
+Das Music-Gastprofil hatte keine aktive Gastsitzung, frühere Zuordnung oder
+gespeicherte Quellautor-Referenz. Acht Beiträge bleiben unverändert und
+erhielten einen leeren Autorverweis. Insgesamt sind weiterhin 16 Beiträge
+vorhanden. Der öffentliche Katalog war nach der Bereinigung erreichbar.
+Die acht passwortlosen Slop-Profile hatten weder eine gespeicherte Freigabe
+noch eine Worlds-Sitzung oder jüngere Spielaktivität. Alle 15 Spieler- und
+vier Video-Historienzeilen bleiben erhalten. Die Prüfungen in den jeweiligen
+Transaktionen verglichen die betroffenen Inhaltszeilen vor und nach der
+Löschung. Ein unabhängiger lesender Produktionsabruf bestätigte das Ergebnis.
+
+| Projekt | Sicherungszweig ohne Compute | WAL vor der Bereinigung |
+| --- | --- | --- |
+| Music-Worlds | `br-snowy-flower-b98kx419` | `0/23F8D68` |
+| Slop Urself | `br-twilight-brook-b12eodwv` | `0/422B998` |
+
+Beide Sicherungszweige laufen am 09.12.2026 um 00:00 UTC ab. Lokale
+PostgreSQL-Tests prüften die Sperre bei aktiver Sitzung oder jüngerer
+Spielaktivität und die Wiederherstellung der einzelnen Profilzeilen mit
+denselben IDs. Bei Music wird dazu die ursprüngliche Autorenzuordnung aus
+dem Sicherungszweig für die bestehenden Beiträge wiederhergestellt. Bei Slop
+genügt das Wiederherstellen der entfernten Profilzeilen. Die übrigen
+Produktionsdaten werden bei einer solchen Rücknahme nicht zurückgesetzt.
+
 ## Produktiver Abgleich vom 27.11.2026
 
 Lesende Summenabfragen auf allen vier Produktionszweigen bestätigen vier
