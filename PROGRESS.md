@@ -37,6 +37,11 @@ beschreiben die tatsächlichen Schritte auf Deutsch und Englisch. Die
 produktive Slop-Konfiguration bestätigte Worlds-Übergang, persönliche
 Hugging-Face-Pflicht und aktive Generierungssperre. Keine Änderung am
 Slop-Worker oder an seinen Profildaten.
+`316edc6` läuft als Hub-Worker `30a662bb-8633-4083-b6b9-d6d330d24d76`.
+Der [GitHub-Lauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46890260630)
+bestand inklusive Typprüfung, Lint, Tests, Build und Abhängigkeitsprüfung.
+Der unabhängige Live-Abruf bestätigte beide Übersetzungen, die passenden
+Slop-Links und den Google-Bestätigungstag auf beiden Startseiten.
 
 Am 02.12. lagen alle fünf Neon-Projekte unter einer CU-Stunde in der neuen
 Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
