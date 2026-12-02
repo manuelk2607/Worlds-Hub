@@ -156,9 +156,19 @@ It rejects redirects, unconfirmed removal, and combinations of the two kinds of
 credential. Both modes retain the existing target, CSRF, password proof and
 project receiver checks.
 
+After the separate authorization for this key and target, use the existing
+`account_deletion_pilot` workflow input with `use_neon_deletion_key=true` and
+`deploy=true`. Provide `IDENTITY_ACCOUNT_DELETION_PILOT` and
+`IDENTITY_DELETION_NEON_KEY` as repository secrets. Deployment verifies the
+key against the pinned production branch before uploading the Worker. Do not
+leave temporary administrator secrets in the Worker when changing providers.
+Close the pilot with a standard deployment and check that the route returns
+404. Remove its target and Neon bindings from the Worker and its temporary
+repository secrets, or revoke the key immediately if the check fails.
+
 An ambiguous response leaves the existing job pending. Before enabling this
-mode, verify the project-scoped key and deletion on an approved synthetic
-target. Check both the provider response and how it reports that same target
+mode for the public, verify the project-scoped key and deletion on an approved
+synthetic target. Check both the provider response and how it reports that same target
 after a successful deletion so retries after an interrupted request can safely
 finish Hub cleanup. The standard deployment currently keeps the route closed.
 [Neon branch Auth management](https://neon.com/docs/auth/guides/manage-auth-api) ·

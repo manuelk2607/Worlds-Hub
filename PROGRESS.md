@@ -28,6 +28,12 @@ den Produktionszweig und den dazugehörigen Aussteller. [GitHub Actions für
 `5dd384b`](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46838771262)
 bestand inklusive Abhängigkeitsprüfung. Der Schlüssel und die produktive
 Aktivierung stehen aus.
+Der Veröffentlichungsablauf unterstützt die Neon-Anbindung zunächst nur für
+ein Testkonto mit Ablaufzeit. Der Worker-Upload prüft den festgelegten
+Neon-Zweig mit dem Schlüssel. 97 Tests und drei lokale Wrangler-Dry-Runs
+bestanden. Die beiden Testmodi erhielten ausschließlich ihre eigenen
+Zugangsdaten, das Standard-Deployment keinen Löschzugang. Unvollständige
+und gemischte Einstellungen wurden abgewiesen. Es wurde nichts veröffentlicht.
 
 ## Datum der Projektverknüpfungen im Kontodatenexport
 

@@ -60,26 +60,32 @@ function providerSessionCookie(value: string | undefined) {
   } catch { return; }
 }
 
-function managementDeletion(env: IdentityDeletionEnv, issuer: string) {
+export function neonDeletionClient(env: IdentityDeletionEnv, issuer: string) {
   const { IDENTITY_DELETION_NEON_KEY: key, IDENTITY_DELETION_NEON_PROJECT: project,
     IDENTITY_DELETION_NEON_BRANCH: branch } = env;
   if (!key || !/^[\x21-\x7e]{16,512}$/.test(key) || !project || !/^[a-z0-9-]{1,63}$/.test(project) ||
       !branch || !/^br-[a-z0-9-]{1,60}$/.test(branch)) return;
   const endpoint = `https://console.neon.tech/api/v2/projects/${project}/branches/${branch}/auth`;
   const headers = { authorization: `Bearer ${key}`, accept: 'application/json' };
-  return async (subject: string, stillAllowed: () => boolean) => {
+  async function verifyIntegration() {
     const config = await fetch(endpoint, { headers, redirect: 'error', signal: AbortSignal.timeout(8000) });
     if (!config.ok) throw new Error('Deletion administration is unavailable');
     const integration = await config.json() as { auth_provider?: string; branch_id?: string; base_url?: string } | null;
     if (integration?.auth_provider !== 'better_auth' || integration.branch_id !== branch || integration.base_url !== issuer) {
       throw new Error('Deletion issuer does not match the Neon branch');
     }
-    if (!stillAllowed()) throw new Error('Invalid deletion target');
-    const result = await fetch(`${endpoint}/users/${subject}`, {
-      method: 'DELETE', headers, redirect: 'error', signal: AbortSignal.timeout(8000),
-    });
-    // A generic 404 does not establish that the account is absent.
-    if (result.status !== 200 && result.status !== 204) throw new Error('Provider deletion was not confirmed');
+  }
+  return {
+    verifyIntegration,
+    async remove(subject: string, stillAllowed: () => boolean) {
+      await verifyIntegration();
+      if (!validSubject(subject) || !stillAllowed()) throw new Error('Invalid deletion target');
+      const result = await fetch(`${endpoint}/users/${subject}`, {
+        method: 'DELETE', headers, redirect: 'error', signal: AbortSignal.timeout(8000),
+      });
+      // A generic 404 does not establish that the account is absent.
+      if (result.status !== 200 && result.status !== 204) throw new Error('Provider deletion was not confirmed');
+    },
   };
 }
 
@@ -93,13 +99,13 @@ export function identityDeletionConfig(
   const pilot = parseDeletionPilot(env.IDENTITY_ACCOUNT_DELETION_PILOT, now);
   const hasManagementConfig = [env.IDENTITY_DELETION_NEON_KEY, env.IDENTITY_DELETION_NEON_PROJECT,
     env.IDENTITY_DELETION_NEON_BRANCH].some(value => value !== undefined);
-  const removeWithManagement = managementDeletion(env, issuer);
+  const neon = neonDeletionClient(env, issuer);
   // A stale pilot setting must never broaden access to the full directory.
   if ((mode === 'pilot' ? !pilot || pilot.subject === adminSubject : mode !== 'true' || env.IDENTITY_ACCOUNT_DELETION_PILOT !== undefined) ||
       env.MIGRATION_RECEIPT_ERASURE_ENABLED !== 'true' ||
       env.IDENTITY_DELETION_ISSUER !== issuer ||
       (hasManagementConfig
-        ? !removeWithManagement || adminSubject !== undefined || env.IDENTITY_DELETION_ADMIN_SESSION !== undefined
+        ? !neon || adminSubject !== undefined || env.IDENTITY_DELETION_ADMIN_SESSION !== undefined
         : !adminSubject || !validSubject(adminSubject) || !adminSession) ||
       recipients?.identityIssuer !== issuer || recipients.db !== db) return;
   const expected = projects.flatMap(project => project.url ? [new URL(project.url).origin + sessionRevocationPath] : []);
@@ -110,7 +116,7 @@ export function identityDeletionConfig(
     async remove(subject) {
       const stillAllowed = () => deletionAllows({ adminSubject, pilot }, subject);
       if (!stillAllowed()) throw new Error('Invalid deletion target');
-      if (removeWithManagement) return removeWithManagement(subject, stillAllowed);
+      if (neon) return neon.remove(subject, stillAllowed);
       const admin = createAuthServer({
         baseUrl: issuer, cookieSecret, sessionDataTtl: 1, log: quiet,
         context: () => ({
