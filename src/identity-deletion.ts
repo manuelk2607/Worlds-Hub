@@ -11,6 +11,9 @@ export interface IdentityDeletionEnv extends ReceiptErasureEnv {
   IDENTITY_DELETION_ISSUER?: string;
   IDENTITY_DELETION_ADMIN_SUBJECT?: string;
   IDENTITY_DELETION_ADMIN_SESSION?: string;
+  IDENTITY_DELETION_NEON_KEY?: string;
+  IDENTITY_DELETION_NEON_PROJECT?: string;
+  IDENTITY_DELETION_NEON_BRANCH?: string;
 }
 
 interface DeletionPilot { subject: string; expiresAt: number }
@@ -19,7 +22,7 @@ export interface IdentityDeletion {
   issuer: string;
   db: D1Database;
   projects: ProjectSessionEvents;
-  adminSubject: string;
+  adminSubject?: string;
   pilot?: DeletionPilot;
   remove(subject: string): Promise<void>;
 }
@@ -57,6 +60,29 @@ function providerSessionCookie(value: string | undefined) {
   } catch { return; }
 }
 
+function managementDeletion(env: IdentityDeletionEnv, issuer: string) {
+  const { IDENTITY_DELETION_NEON_KEY: key, IDENTITY_DELETION_NEON_PROJECT: project,
+    IDENTITY_DELETION_NEON_BRANCH: branch } = env;
+  if (!key || !/^[\x21-\x7e]{16,512}$/.test(key) || !project || !/^[a-z0-9-]{1,63}$/.test(project) ||
+      !branch || !/^br-[a-z0-9-]{1,60}$/.test(branch)) return;
+  const endpoint = `https://console.neon.tech/api/v2/projects/${project}/branches/${branch}/auth`;
+  const headers = { authorization: `Bearer ${key}`, accept: 'application/json' };
+  return async (subject: string, stillAllowed: () => boolean) => {
+    const config = await fetch(endpoint, { headers, redirect: 'error', signal: AbortSignal.timeout(8000) });
+    if (!config.ok) throw new Error('Deletion administration is unavailable');
+    const integration = await config.json() as { auth_provider?: string; branch_id?: string; base_url?: string } | null;
+    if (integration?.auth_provider !== 'better_auth' || integration.branch_id !== branch || integration.base_url !== issuer) {
+      throw new Error('Deletion issuer does not match the Neon branch');
+    }
+    if (!stillAllowed()) throw new Error('Invalid deletion target');
+    const result = await fetch(`${endpoint}/users/${subject}`, {
+      method: 'DELETE', headers, redirect: 'error', signal: AbortSignal.timeout(8000),
+    });
+    // A generic 404 does not establish that the account is absent.
+    if (result.status !== 200 && result.status !== 204) throw new Error('Provider deletion was not confirmed');
+  };
+}
+
 export function identityDeletionConfig(
   env: IdentityDeletionEnv, issuer: string, cookieSecret: string,
   db: D1Database, recipients: ProjectSessionEvents | undefined, now = Date.now(),
@@ -65,11 +91,16 @@ export function identityDeletionConfig(
   const adminSession = providerSessionCookie(env.IDENTITY_DELETION_ADMIN_SESSION);
   const mode = env.IDENTITY_ACCOUNT_DELETION_ENABLED;
   const pilot = parseDeletionPilot(env.IDENTITY_ACCOUNT_DELETION_PILOT, now);
+  const hasManagementConfig = [env.IDENTITY_DELETION_NEON_KEY, env.IDENTITY_DELETION_NEON_PROJECT,
+    env.IDENTITY_DELETION_NEON_BRANCH].some(value => value !== undefined);
+  const removeWithManagement = managementDeletion(env, issuer);
   // A stale pilot setting must never broaden access to the full directory.
   if ((mode === 'pilot' ? !pilot || pilot.subject === adminSubject : mode !== 'true' || env.IDENTITY_ACCOUNT_DELETION_PILOT !== undefined) ||
       env.MIGRATION_RECEIPT_ERASURE_ENABLED !== 'true' ||
       env.IDENTITY_DELETION_ISSUER !== issuer ||
-      !adminSubject || !validSubject(adminSubject) || !adminSession ||
+      (hasManagementConfig
+        ? !removeWithManagement || adminSubject !== undefined || env.IDENTITY_DELETION_ADMIN_SESSION !== undefined
+        : !adminSubject || !validSubject(adminSubject) || !adminSession) ||
       recipients?.identityIssuer !== issuer || recipients.db !== db) return;
   const expected = projects.flatMap(project => project.url ? [new URL(project.url).origin + sessionRevocationPath] : []);
   if (recipients.audiences.length !== expected.length ||
@@ -77,7 +108,9 @@ export function identityDeletionConfig(
   return {
     issuer, db, projects: recipients, adminSubject, pilot,
     async remove(subject) {
-      if (!deletionAllows({ adminSubject, pilot }, subject)) throw new Error('Invalid deletion target');
+      const stillAllowed = () => deletionAllows({ adminSubject, pilot }, subject);
+      if (!stillAllowed()) throw new Error('Invalid deletion target');
+      if (removeWithManagement) return removeWithManagement(subject, stillAllowed);
       const admin = createAuthServer({
         baseUrl: issuer, cookieSecret, sessionDataTtl: 1, log: quiet,
         context: () => ({
@@ -91,7 +124,7 @@ export function identityDeletionConfig(
       const session = await admin.getSession({ query: { disableCookieCache: true, disableRefresh: true } });
       const user = session.data?.user as { id: string; role?: unknown } | undefined;
       if (session.error || user?.id !== adminSubject || session.data?.session?.userId !== adminSubject ||
-          typeof user.role !== 'string' || !user.role.split(',').includes('admin')) {
+          typeof user?.role !== 'string' || !user.role.split(',').includes('admin')) {
         throw new Error('Deletion administration is unavailable');
       }
       const api = admin.admin as AdminApi;
@@ -103,7 +136,7 @@ export function identityDeletionConfig(
         return users.length === 1;
       };
       if (!(await exists())) return;
-      if (!deletionAllows({ adminSubject, pilot }, subject)) throw new Error('Invalid deletion target');
+      if (!stillAllowed()) throw new Error('Invalid deletion target');
       const result = await api.removeUser({ userId: subject });
       if (result.error || await exists()) throw new Error('Provider deletion was not confirmed');
     },
@@ -119,8 +152,7 @@ export async function requestAccountDeletion(config: IdentityDeletion, subject: 
 export async function processAccountDeletion(config: IdentityDeletion, now = Date.now(), subject?: string) {
   const target = subject ?? config.pilot?.subject;
   if (target !== undefined && !deletionAllows(config, target, now)) return false;
-  // Keep the lock long enough for an in-flight SDK request. A lost response is
-  // recovered by verifying provider absence before a subsequent removal.
+  // Keep the lock long enough for an in-flight provider request.
   const job = await config.db.prepare(`UPDATE identity_deletion_jobs SET next_attempt=?
     WHERE issuer=? AND subject=(SELECT subject FROM identity_deletion_jobs
       WHERE issuer=? AND removed_at IS NULL AND next_attempt<=? AND (? IS NULL OR subject=?)

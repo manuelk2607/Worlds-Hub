@@ -20,6 +20,12 @@ Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
 ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer
 und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
 
+Der Hub unterstützt die Neon-Verwaltungs-API als Alternative zur befristeten
+Admin-Sitzung. Der lokale Test prüft die Bindung an Projektzweig, Aussteller
+und Testkonto sowie die Ablehnung uneindeutiger Antworten. 97 Tests,
+Typprüfung, Lint, Build und Artefaktprüfung bestanden. Für diese Anbindung
+wurde noch kein Schlüssel erstellt. Die öffentliche Löschroute bleibt geschlossen.
+
 ## Datum der Projektverknüpfungen im Kontodatenexport
 
 Der Hub-Download enthält zu eigenen Projektverknüpfungen Projekt, Status

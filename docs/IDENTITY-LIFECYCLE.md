@@ -145,6 +145,25 @@ because the provider admin role can manage the directory.
 [Pilot CI and deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46603970839)
 [Closure CI and deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46604164431)
 
+### Standing Neon deletion credential
+
+The Hub can use a project-scoped Neon API key instead of the temporary native
+administrator session. It requires `IDENTITY_DELETION_NEON_KEY` as an encrypted
+Worker secret plus `IDENTITY_DELETION_NEON_PROJECT` and
+`IDENTITY_DELETION_NEON_BRANCH`. The worker confirms the branch and exact
+Managed Better Auth issuer through Neon before sending the bound account ID.
+It rejects redirects, unconfirmed removal, and combinations of the two kinds of
+credential. Both modes retain the existing target, CSRF, password proof and
+project receiver checks.
+
+An ambiguous response leaves the existing job pending. Before enabling this
+mode, verify the project-scoped key and deletion on an approved synthetic
+target. Check both the provider response and how it reports that same target
+after a successful deletion so retries after an interrupted request can safely
+finish Hub cleanup. The standard deployment currently keeps the route closed.
+[Neon branch Auth management](https://neon.com/docs/auth/guides/manage-auth-api) ·
+[Neon user deletion](https://neon.com/docs/reference/api/auth/delete-branch-neon-auth-user)
+
 The currently documented OAuth client management fields do not include
 `backchannel_logout_uri` or `post_logout_redirect_uris`. The QA instance's
 native OpenAPI schema lists those fields for `/oauth2/create-client`, but a

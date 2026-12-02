@@ -18,14 +18,7 @@ const admin = 'admin-fixture';
 const adminCookie = 'test-admin-cookie-fixture.a+b/c=';
 const control = 'control-fixture';
 
-test('deletion confirms the exact target, recovers failed cleanup and fences late Hub writes', async t => {
-  const { db, binding } = await sqliteD1();
-  t.after(() => db.close());
-  for (const file of [
-    '0003_user_preferences.sql', '0004_migration_receipts.sql', '0005_hub_session_revocations.sql',
-    '0006_project_session_revocation_delivery.sql', '0007_identity_deletion.sql', '0008_identity_receipt_erasure.sql',
-  ]) db.exec(await readFile('migrations/' + file, 'utf8'));
-
+async function deletionRecipients(binding: D1Database) {
   const { privateKey } = await generateKeyPair('EdDSA', { extractable: true });
   const clients = productionSessionServices.map(({ service }) => {
     const origin = `https://${service}.maki26.workers.dev`;
@@ -37,6 +30,70 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
       binding, { fetch: async () => new Response(null, { status: 202 }) },
     ])),
   }, hub, issuer, clients, binding)!;
+  return { clients, projectConfig };
+}
+
+test('Neon management deletion verifies the configured branch and only deletes the pilot identity', async t => {
+  const { db, binding } = await sqliteD1();
+  t.after(() => db.close());
+  const { projectConfig } = await deletionRecipients(binding);
+  const now = Date.now();
+  const env = {
+    IDENTITY_ACCOUNT_DELETION_ENABLED: 'pilot',
+    IDENTITY_ACCOUNT_DELETION_PILOT: JSON.stringify({ subject: owner, expiresAt: now + 60_000 }),
+    MIGRATION_RECEIPT_ERASURE_ENABLED: 'true',
+    IDENTITY_DELETION_ISSUER: issuer,
+    IDENTITY_DELETION_NEON_KEY: 'test-neon-management-key',
+    IDENTITY_DELETION_NEON_PROJECT: 'project-fixture',
+    IDENTITY_DELETION_NEON_BRANCH: 'br-fixture',
+  };
+  const configure = (changes: Partial<typeof env> & { IDENTITY_DELETION_ADMIN_SESSION?: string } = {}) =>
+    identityDeletionConfig({ ...env, ...changes }, issuer, '', binding, projectConfig, now);
+  assert.equal(configure({ IDENTITY_DELETION_NEON_KEY: undefined }), undefined);
+  assert.equal(configure({ IDENTITY_DELETION_NEON_BRANCH: 'br-fixture/users' }), undefined);
+  assert.equal(configure({ IDENTITY_DELETION_ADMIN_SESSION: adminCookie }), undefined);
+  assert.equal(configure({ IDENTITY_ACCOUNT_DELETION_ENABLED: 'true' }), undefined);
+  const deletion = configure()!;
+  const calls: string[] = [];
+  let branch = 'br-unrelated';
+  let deleteStatus = 404;
+  const endpoint = 'https://console.neon.tech/api/v2/projects/project-fixture/branches/br-fixture/auth';
+  t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
+    const request = new Request(input, init);
+    assert.equal(request.headers.get('authorization'), `Bearer ${env.IDENTITY_DELETION_NEON_KEY}`);
+    assert.equal(request.redirect, 'error');
+    calls.push(request.method);
+    if (request.method === 'GET') {
+      assert.equal(request.url, endpoint);
+      return Response.json({ auth_provider: 'better_auth', branch_id: branch, base_url: issuer });
+    }
+    assert.equal(request.method, 'DELETE');
+    assert.equal(request.url, `${endpoint}/users/${owner}`);
+    return new Response(null, { status: deleteStatus });
+  });
+  await assert.rejects(deletion.remove(control), /Invalid deletion target/);
+  await assert.rejects(deletion.remove('../control'), /Invalid deletion target/);
+  assert.deepEqual(calls, []);
+  await assert.rejects(deletion.remove(owner), /does not match the Neon branch/);
+  assert.deepEqual(calls, ['GET']);
+  branch = 'br-fixture';
+  await assert.rejects(deletion.remove(owner), /deletion was not confirmed/);
+  deleteStatus = 202;
+  await assert.rejects(deletion.remove(owner), /deletion was not confirmed/);
+  deleteStatus = 204;
+  await deletion.remove(owner);
+  assert.deepEqual(calls, ['GET', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE']);
+});
+
+test('deletion confirms the exact target, recovers failed cleanup and fences late Hub writes', async t => {
+  const { db, binding } = await sqliteD1();
+  t.after(() => db.close());
+  for (const file of [
+    '0003_user_preferences.sql', '0004_migration_receipts.sql', '0005_hub_session_revocations.sql',
+    '0006_project_session_revocation_delivery.sql', '0007_identity_deletion.sql', '0008_identity_receipt_erasure.sql',
+  ]) db.exec(await readFile('migrations/' + file, 'utf8'));
+
+  const { clients, projectConfig } = await deletionRecipients(binding);
   const env = {
     IDENTITY_ACCOUNT_DELETION_ENABLED: 'true',
     MIGRATION_RECEIPT_ERASURE_ENABLED: 'true',
