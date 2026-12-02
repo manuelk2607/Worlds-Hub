@@ -291,8 +291,7 @@ Protokoll- und API-Pfade sowie private Vorschauen bleiben in `robots.txt`
 gesperrt. Alle 90 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
 Der Search-Console-Tag ist in beiden Sprachen mit einem Testwert geprüft.
 Die [Anleitung](docs/OPERATIONS.md#seo-und-search-console) nennt die genaue
-URL-Präfix-Property. Auf der Live-Startseite fehlt der Google-Tag.
-Property-Bestätigung und Indexierungsstatus sind noch offen. Am 02.12. war
+URL-Präfix-Property. Property-Bestätigung und Indexierungsstatus sind noch offen. Am 02.12. war
 Google angemeldet. In Search Console war eine andere Projekt-Property
 ausgewählt. Die automatische Freigabeprüfung blockierte das Property-Menü.
 Der bestehende GitHub-Workflow nimmt den öffentlichen Tag-Wert an und
@@ -300,7 +299,12 @@ prüft ihn nach dem Upload im anonymen HTML-Head von `/` und `/en/`.
 97 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden. Lokale
 Probeläufe bestätigten die optionale Cloudflare-Variable, die Ablehnung eines
 ganzen Tags und den Produktionscheck mit beiden Sprachversionen.
-Der echte Google-Wert ist noch offen und wurde nicht veröffentlicht.
+Der bereitgestellte Tag wurde am 02.12. mit `de60761` als Worker-Version
+`a4850031-303a-441a-ab42-40d77d09abd9` veröffentlicht. Der unabhängige
+Live-Abruf und der [GitHub-Lauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46841507105)
+bestätigten den Tag im HTML-Head von `/` und `/en/`. Das angemeldete
+Sichtfenster zeigt weiterhin eine andere Property. Google-Bestätigung und
+Sitemap-Einreichung sind daher noch nicht belegt.
 Der direkte Zugriff in Search Console wurde am 26.11. geprüft. Das
 angemeldete Google-Konto kann IT-Worlds öffnen. Für den Hub meldet Google
 fehlenden Zugriff. Die Bestätigung per HTML-Tag und Sitemap-Einreichung
