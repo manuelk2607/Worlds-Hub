@@ -16,6 +16,16 @@ Produktiv bestätigt sind die Datenbankbestände, der Music-Katalog und der
 Slop-Anmeldestart. Dafür war kein Worker-Upload erforderlich.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
 
+Für IT-Worlds ist die ausschließliche Worlds-Anmeldung zum Lernstand
+geprüft. Die lokale Anmeldung dient nach Worlds-Anmeldung nur noch der
+Übernahme des verbleibenden Altprofils. Auch ein vorher angeforderter
+Rücksetzlink bleibt nutzbar. Es gibt keine Datenbankmigration. 141 lokale
+Tests, DE/EN-Browserprüfung und Veröffentlichungstrockenlauf bestanden.
+Der [IT-Worlds-Entwurf](https://github.com/manuelk2607/IT-Worlds/pull/1)
+enthält `f9f4988`. Die [GitHub-Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/46956801353)
+bestand. Der produktive Status bietet den alten Anmeldeweg noch an.
+Die Cloudflare-Sitzung ist abgelaufen. Die neue Freigabe steht aus.
+
 Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
 Gastsitzung und separater Worlds-Sitzung bestand in bestehender QA. Live
