@@ -29,6 +29,15 @@ Hub-Worker `09a362c8-f10b-4ee7-a801-d46995bdcfd1`. Live bestätigt sind die
 beiden aktualisierten Kontohinweise und der erhaltene Google-Tag auf beiden
 Startseiten. [Hub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46889525263)
 
+Slop Urself bietet den bisherigen Anmeldeweg für die vier noch offenen
+passwortgeschützten Profile in „Vorhandenes Slop-Profil übernehmen“ an.
+Der Code verlangt für die Verknüpfung die alte Sitzung, das bisherige
+Passwort und eine frisch bestätigte Worlds-Anmeldung. Die Hub-Detailseiten
+beschreiben die tatsächlichen Schritte auf Deutsch und Englisch. Die
+produktive Slop-Konfiguration bestätigte Worlds-Übergang, persönliche
+Hugging-Face-Pflicht und aktive Generierungssperre. Keine Änderung am
+Slop-Worker oder an seinen Profildaten.
+
 Am 02.12. lagen alle fünf Neon-Projekte unter einer CU-Stunde in der neuen
 Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
 [Kostenstand](docs/COSTS.md) enthält den gemessenen Projektverbrauch und
