@@ -61,6 +61,11 @@ vier Widerrufsaufträge ohne erneuten Provider-Aufruf. 97 Tests, Typprüfung,
 Lint, Build, Artefakt- und Abhängigkeitsprüfung bestanden. Der neue Ablauf
 verwendet das bestehende D1-Schema. Unklare Provider-Antworten vor dem
 Speichern des Nachweises bleiben bis zur Prüfung offen.
+Der [Release-Lauf für `ae230b7`](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46951439919)
+und sein Produktions-Smoke-Test meldeten Erfolg. Die verfügbaren
+Job-Protokolle wiesen keine Worker-Versions-ID aus. Der unabhängige
+Live-Abruf bestätigte HTTP 404 für die weiterhin geschlossene Löschroute
+und den Google-Bestätigungstag auf beiden Startseiten.
 
 Der Hub unterstützt die Neon-Verwaltungs-API als Alternative zur befristeten
 Admin-Sitzung. Der lokale Test prüft die Bindung an Projektzweig, Aussteller
