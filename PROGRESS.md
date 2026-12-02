@@ -24,7 +24,10 @@ anonyme Zugriffsschutz. `6afa2ae` läuft als Worker
 `5e34ad1c-aa11-4d1c-991e-064358ac60de`.
 [Music-Worlds-Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/46888919480)
 Die Hub-Detailseiten weisen in DE und EN auf den jetzt geltenden Weg hin.
-97 Hub-Tests, Typprüfung, Lint und Build bestanden.
+97 Hub-Tests, Typprüfung, Lint und Build bestanden. `e562adc` läuft als
+Hub-Worker `09a362c8-f10b-4ee7-a801-d46995bdcfd1`. Live bestätigt sind die
+beiden aktualisierten Kontohinweise und der erhaltene Google-Tag auf beiden
+Startseiten. [Hub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46889525263)
 
 Am 02.12. lagen alle fünf Neon-Projekte unter einer CU-Stunde in der neuen
 Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
