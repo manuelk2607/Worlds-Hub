@@ -14,6 +14,9 @@ const args=process.argv.slice(2);
 assert.ok(args.every(arg=>['--dry-run','--production','--deletion-pilot','--deletion-neon'].includes(arg))&&new Set(args).size===args.length,'Unknown deployment argument');
 const dryRun=args.includes('--dry-run');
 const production=args.includes('--production');
+const googleSiteVerification=process.env.GOOGLE_SITE_VERIFICATION;
+assert.ok(!googleSiteVerification||/^[A-Za-z0-9_+./=-]{1,256}$/.test(googleSiteVerification),
+  'Supply only the content value of the Google verification tag');
 const deletionPilotEnabled=args.includes('--deletion-pilot');
 const deletionNeon=args.includes('--deletion-neon');
 const deletionPilot=deletionPilotEnabled?parseDeletionPilot(process.env.IDENTITY_ACCOUNT_DELETION_PILOT):undefined;
@@ -89,6 +92,7 @@ try{
     'node_modules/wrangler/bin/wrangler.js','deploy','--config',configFile,'--name','worlds-hub',
     '--var',`IDENTITY_DEVICE_SIGN_OUT_ENABLED:${production?'true':'pilot'}`,
     '--var',`IDENTITY_ACCOUNT_DELETION_ENABLED:${deletionPilot?'pilot':'false'}`,
+    ...(googleSiteVerification?['--var',`GOOGLE_SITE_VERIFICATION:${googleSiteVerification}`]:[]),
     ...(deletionPilot?['--var',`IDENTITY_DELETION_ISSUER:${config.config.vars.OIDC_ISSUER}`,'--var','MIGRATION_RECEIPT_ERASURE_ENABLED:true']:[]),
     '--secrets-file',file,
     ...(dryRun?['--dry-run']:[]),

@@ -68,12 +68,14 @@ Private Vorschauen bleiben mit einer leeren Sitemap und `Disallow: /` gesperrt.
 1. In der [Google Search Console](https://search.google.com/search-console)
    die URL-Präfix-Property `https://worlds-hub.maki26.workers.dev/` auswählen
    oder anlegen. Die HTML-Tag-Methode deckt beide Sprachversionen ab.
-2. Den `content`-Wert aus dem von Google erzeugten Tag als
-   `GOOGLE_SITE_VERIFICATION` im Cloudflare-Worker `worlds-hub` hinterlegen.
-   Beide Startseiten geben ihn im serverseitigen HTML-Head aus. Die
-   Worker-Konfiguration erhält die Variable bei Routine-Deployments.
-3. Den Tag im anonym abrufbaren HTML prüfen und in Search Console auf
-   **Bestätigen** klicken. Nach Bestätigung den Wert gesetzt lassen und
+2. `Verify and deploy Worlds Hub` auf `main` mit `deploy=true` ausführen.
+   Als `google_site_verification` nur den `content`-Wert aus dem von Google
+   erzeugten Tag übergeben. Er wird als öffentliche Variable
+   `GOOGLE_SITE_VERIFICATION` im Worker hinterlegt. Bei einem normalen
+   Deployment ist die Eingabe leer und der gesetzte Wert bleibt erhalten.
+3. Der Produktionscheck prüft den Wert im anonym abrufbaren HTML-Head
+   beider Startseiten. Danach in Search Console auf **Bestätigen** klicken.
+   Nach Bestätigung den Wert gesetzt lassen und
    [sitemap.xml](https://worlds-hub.maki26.workers.dev/sitemap.xml) einreichen.
    Ergebnisse zur Indexierung sind erst mit Zugriff auf die Property belegbar.
    [Google-Anleitung zur HTML-Verifizierung](https://support.google.com/webmasters/answer/9008080)

@@ -28,6 +28,10 @@ on:
         description: Use the project-scoped Neon key for the account deletion pilot
         type: boolean
         default: false
+      google_site_verification:
+        description: Optional public content value from the Worlds Hub Search Console HTML tag
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -40,6 +44,7 @@ jobs:
     env:
       WRANGLER_SEND_METRICS: 'false'
       SITE_ORIGIN: https://worlds-hub.maki26.workers.dev
+      GOOGLE_SITE_VERIFICATION: ${{ inputs.google_site_verification }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -56,8 +61,8 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Missing repository secret CLOUDFLARE_API_TOKEN'; exit 1; }
-      - name: Validate sign-out deployment selection
-        if: inputs.deploy || inputs.initialize_identity_secret || inputs.device_sign_out_pilot || inputs.device_sign_out_production || inputs.account_deletion_pilot || inputs.use_neon_deletion_key
+      - name: Validate deployment selection
+        if: inputs.deploy || inputs.initialize_identity_secret || inputs.device_sign_out_pilot || inputs.device_sign_out_production || inputs.account_deletion_pilot || inputs.use_neon_deletion_key || inputs.google_site_verification != ''
         env:
           DEPLOY: ${{ inputs.deploy }}
           INITIALIZE_IDENTITY_SECRET: ${{ inputs.initialize_identity_secret }}

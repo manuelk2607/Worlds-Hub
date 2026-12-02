@@ -295,6 +295,12 @@ URL-Präfix-Property. Auf der Live-Startseite fehlt der Google-Tag.
 Property-Bestätigung und Indexierungsstatus sind noch offen. Am 02.12. war
 Google angemeldet. In Search Console war eine andere Projekt-Property
 ausgewählt. Die automatische Freigabeprüfung blockierte das Property-Menü.
+Der bestehende GitHub-Workflow nimmt den öffentlichen Tag-Wert an und
+prüft ihn nach dem Upload im anonymen HTML-Head von `/` und `/en/`.
+97 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden. Lokale
+Probeläufe bestätigten die optionale Cloudflare-Variable, die Ablehnung eines
+ganzen Tags und den Produktionscheck mit beiden Sprachversionen.
+Der echte Google-Wert ist noch offen und wurde nicht veröffentlicht.
 Der direkte Zugriff in Search Console wurde am 26.11. geprüft. Das
 angemeldete Google-Konto kann IT-Worlds öffnen. Für den Hub meldet Google
 fehlenden Zugriff. Die Bestätigung per HTML-Tag und Sitemap-Einreichung
