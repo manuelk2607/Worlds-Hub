@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-02 (Europe/Stockholm)
+Stand: 2026-12-03 (Europe/Stockholm)
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
@@ -25,6 +25,12 @@ Der [IT-Worlds-Entwurf](https://github.com/manuelk2607/IT-Worlds/pull/1)
 enthält `f9f4988`. Die [GitHub-Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/46956801353)
 bestand. Der produktive Status bietet den alten Anmeldeweg noch an.
 Die Cloudflare-Sitzung ist abgelaufen. Die neue Freigabe steht aus.
+
+Für Sprachwelten liefert die produktive Bestandsabfrage zwei noch zur
+Übernahme berechtigte Altprofile, null aktive Altanmeldungen dieser Profile
+und null noch gültige Sitzungseinträge in der Übergangstabelle.
+Die Abfrage war rein lesend. Vor der Umstellung erneut prüfen. Eine frische
+Altanmeldung soll ausschließlich die Übernahme bestätigen können.
 
 Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
@@ -362,6 +368,9 @@ Live-Abruf und der [GitHub-Lauf](https://github.com/manuelk2607/Worlds-Hub/actio
 bestätigten den Tag im HTML-Head von `/` und `/en/`. Das angemeldete
 Sichtfenster zeigt weiterhin eine andere Property. Google-Bestätigung und
 Sitemap-Einreichung sind daher noch nicht belegt.
+Am 03.12. entsprach der Tag in beiden öffentlichen HTML-Head-Bereichen
+exakt dem erneut übermittelten Wert. Die Sitemap war abrufbar und enthielt
+zehn URLs. Der bestehende Worker benötigt für diesen Tag keinen neuen Upload.
 Der direkte Zugriff in Search Console wurde am 26.11. geprüft. Das
 angemeldete Google-Konto kann IT-Worlds öffnen. Für den Hub meldet Google
 fehlenden Zugriff. Die Bestätigung per HTML-Tag und Sitemap-Einreichung
