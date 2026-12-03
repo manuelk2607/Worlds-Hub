@@ -30,9 +30,13 @@ Der [Sprachwelten-Entwurf](https://github.com/manuelk2607/Sprachwelten/pull/1)
 `e18c631` beschränkt die bisherige Anmeldung auf die Profilübernahme.
 Persönliche Funktionen verlangen eine zugeordnete Worlds-Sitzung. 235 Tests,
 20 DE/EN-Browserfälle auf Desktop und Mobilgeräten, Typprüfung, Lint, Build
-und Veröffentlichungstrockenlauf bestanden. Die
-[GitHub-Prüfung](https://github.com/manuelk2607/Sprachwelten/actions/runs/47006381998)
-ist gestartet. Keine neue Datenbankmigration und noch kein Produktions-Upload.
+und Veröffentlichungstrockenlauf bestanden. Der erste GitHub-Lauf stoppte
+beim Abhängigkeitsaudit. `92aaf09` aktualisiert die vier betroffenen indirekten
+Pakete. Im [neuen GitHub-Lauf](https://github.com/manuelk2607/Sprachwelten/actions/runs/47006982229)
+bestanden der vollständige Audit, die automatisierten Tests, der Build und
+beide Worker-Paketprüfungen. Die Browserläufe waren zuletzt noch offen.
+Die Änderung benötigt keine neue Datenbankmigration. Ein Produktions-Upload
+steht noch aus.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
