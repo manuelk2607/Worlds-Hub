@@ -44,9 +44,11 @@ identities before enabling `IDENTITY_ACCOUNT_DELETION_ENABLED`. The deletion
 transaction stores a domain-separated SHA-256 digest of issuer and subject,
 removes the receipt, and queues project revocations together. The digest is
 pseudonymous and stays in D1 after the job is cleaned up because a project
-may generate a fresh signature for an older queued receipt. Keep receipt
-erasure enabled even when disabling new deletions. After the first deletion,
-any Worker rollback needs to preserve the receipt guard and its D1 data.
+may generate a fresh signature for an older queued receipt. The production
+configuration keeps receipt erasure enabled when new deletions are disabled.
+Any Worker rollback after a deletion must preserve the guard and its D1 data.
+The confirmation is bound to the identity shown in the browser. If a separate
+tab switched accounts, the Hub requests a fresh sign-in before accepting it.
 
 The native `revokeSessions()` method uses the account's existing session.
 In the already expiring Sprachwelten QA branch `br-twilight-river-ba9t32rl`,

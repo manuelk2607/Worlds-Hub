@@ -35,7 +35,7 @@ test('D1 rate buckets are atomic, bounded and contain no raw IP or credentials',
 const fixtureUser={id:'central-1',email:'ada@example.test',name:'Ada',emailVerified:true};
 const providerSession=()=>Response.json({user:fixtureUser,session:{userId:fixtureUser.id,token:'provider-session-secret'}});
 
-test('self-deletion requires explicit confirmation and fresh password proof for the verified session',async t=>{
+test('self-deletion requires confirmation and fresh password proof for the account displayed in the browser',async t=>{
  const f=await fixture();
  t.after(()=>f.db.close());
  for(const file of ['0003_user_preferences.sql','0004_migration_receipts.sql','0005_hub_session_revocations.sql','0006_project_session_revocation_delivery.sql','0007_identity_deletion.sql','0008_identity_receipt_erasure.sql']){
@@ -72,15 +72,22 @@ test('self-deletion requires explicit confirmation and fresh password proof for 
    :Response.json({code:'INVALID_PASSWORD'},{status:400});
  });
  const request=(body:Record<string,unknown>,extra:Record<string,string>={})=>f.request('delete-account',body,extra);
- const confirmed={confirmed:true,password:'fixture-current-password'};
+ const confirmed={confirmed:true,password:'fixture-current-password',expectedSubject:fixtureUser.id};
  assert.equal((await identityProxy(request(confirmed),f.config)).status,404);
  assert.equal((await identityProxy(request(confirmed,{origin:'https://foreign.test'}),config)).status,403);
  assert.equal((await identityProxy(request(confirmed,{'x-worlds-identity-csrf':'wrong'}),config)).status,403);
  assert.equal((await identityProxy(request({...confirmed,userId:'other'}),config)).status,400);
  assert.equal((await identityProxy(request({...confirmed,confirmed:'true'}),config)).status,400);
+ assert.equal((await identityProxy(request({...confirmed,expectedSubject:undefined}),config)).status,400);
  assert.equal(calls,0);
  assert.equal((await identityProxy(request(confirmed),config)).status,401);
  sessionMatches=true;
+ const callsBeforeStaleRequest=calls;
+ const stale=await identityProxy(request({...confirmed,expectedSubject:'previously-displayed-account'}),config);
+ assert.equal(stale.status,401);
+ assert.deepEqual(await stale.json(),{error:'SIGN_IN_REQUIRED'});
+ assert.equal(calls,callsBeforeStaleRequest+1);
+ assert.equal(f.db.prepare('SELECT count(*) AS total FROM identity_deletion_jobs').get()?.total,0);
  const wrong=await identityProxy(request({...confirmed,password:'incorrect'}),config);
  assert.deepEqual(await wrong.json(),{error:'INVALID_PASSWORD'});
  assert.equal(f.db.prepare('SELECT count(*) AS total FROM identity_deletion_jobs').get()?.total,0);
@@ -126,7 +133,7 @@ test('only the verified deletion pilot identity can discover or submit the actio
  assert.equal((await settings(config)).deletionAllowed,undefined);
  account=activeSession='other-account';
  assert.equal((await settings(config)).deletionAllowed,undefined);
- const request=()=>f.request('delete-account',{confirmed:true,password:'fixture-current-password'});
+ const request=()=>f.request('delete-account',{confirmed:true,password:'fixture-current-password',expectedSubject:subject});
  assert.equal((await identityProxy(request(),config)).status,404);
  account=activeSession=subject;
  const expired={...config,deletion:{...config.deletion,pilot:{subject,expiresAt:Date.now()}}};

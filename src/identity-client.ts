@@ -66,14 +66,15 @@ if(identityRoot){
  for(const form of forms)form.addEventListener('submit',async event=>{
   event.preventDefault();if(busy)return;const fields=Object.fromEntries(new FormData(form)) as Record<string,string>;
   const action=form.dataset.identityForm!;
+  const expectedSubject=currentUser?.id;
   const signOutAfterReset=action==='login'&&resetSaved&&resetSignOutChoice?.checked===true;
   if(action==='change-password'&&fields.newPassword!==fields.confirmation){status(message,'error.passwordMismatch');return;}
-  if(action==='delete-account'&&(root.dataset.verified!=='true'||!window.confirm(text('identity.deleteAccountConfirm')))){form.reset();return;}
+  if(action==='delete-account'&&(!expectedSubject||root.dataset.verified!=='true'||!window.confirm(text('identity.deleteAccountConfirm')))){form.reset();return;}
   pending(true);status(message,'status.waiting');
   try{
    const paths:Record<string,string>={login:'sign-in/email',signup:'sign-up/email',verify:'email-otp/verify-email','send-code':'email-otp/send-verification-otp',forgot:'request-password-reset',reset:'reset-password',update:'update-user','change-password':'change-password','delete-account':'delete-account'};const body:Record<string,unknown>={...fields};
    if(action==='change-password')delete body.confirmation;
-   if(action==='delete-account')body.confirmed=true;
+   if(action==='delete-account'){body.confirmed=true;body.expectedSubject=expectedSubject;}
    if(action==='login'&&oauth)body.oauth_query=rawQuery;if(action==='send-code')body.type='email-verification';if(action==='reset'){if(!resetToken)throw new Error('RESET_INCOMPLETE');body.token=resetToken;}
    const data=await api(paths[action],body);form.reset();if(data.url&&action!=='reset'){navigate(data.url);return;}
    if(action==='signup'){show('verify');const verifyEmail=root.querySelector<HTMLInputElement>('[data-identity-form=verify] input[name=email]');if(verifyEmail)verifyEmail.value=fields.email;status(message,'status.signupDone');}

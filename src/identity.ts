@@ -121,7 +121,8 @@ export async function identityProxy(request:Request,config:IdentityConfig,migrat
     const csrf=readCookie(request,CSRF_COOKIE);if(!csrf||request.headers.get('x-worlds-identity-csrf')!==csrf)return json({error:'INVALID_CSRF'},403);
     if(request.headers.get('content-type')?.split(';')[0]!=='application/json')return json({error:'JSON_REQUIRED'},415);
     let raw:string;try{raw=await boundedBody(request,12288);data=JSON.parse(raw) as Record<string,unknown>;if(!data||typeof data!=='object'||Array.isArray(data))throw new Error();}catch{return json({error:'INVALID_BODY'},400);}
-    if(path==='delete-account'&&(data.confirmed!==true||Object.keys(data).some(key=>!['confirmed','password'].includes(key))))return json({error:'INVALID_FIELDS'},400);
+    if(path==='delete-account'&&(data.confirmed!==true||typeof data.expectedSubject!=='string'||!data.expectedSubject||
+      Object.keys(data).some(key=>!['confirmed','password','expectedSubject'].includes(key))))return json({error:'INVALID_FIELDS'},400);
     if(typeof data.oauth_query==='string'){oauthQuery=data.oauth_query;if(!authorizationClient(oauthQuery,config))return json({error:'UNTRUSTED_AUTHORIZATION_REQUEST'},400);}
     if(path.startsWith('oauth2/')&&!oauthQuery)return json({error:'SIGNED_AUTHORIZATION_REQUEST_REQUIRED'},400);
     const fields:Record<string,string[]>={
@@ -165,6 +166,7 @@ export async function identityProxy(request:Request,config:IdentityConfig,migrat
   if(path==='delete-account'&&account&&config.deletion){
     const deletion=config.deletion;
     if(!deletionAllows(deletion,account.id))return json({error:'NOT_FOUND'},404);
+    if(data?.expectedSubject!==account.id)return json({error:'SIGN_IN_REQUIRED'},401);
     try{
       const proof=await requestProvider(request,config,'verify-password',{password:data?.password},true);
       const result=await proof.json() as {status?:unknown;code?:unknown}|null;

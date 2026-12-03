@@ -7,6 +7,13 @@ Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
 geliefert. Die getrennten Projektzuordnungen erhalten lokale IDs und
 Berechtigungen.
 
+Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
+Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
+Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration
+behält den Schutz vor verspäteten Nachweisen bereits gelöschter Konten bei.
+97 Tests, Typprüfung, Lint, Build, Artefaktprüfung und Worker-Trockenlauf
+bestanden. Die öffentliche Löschroute bleibt geschlossen.
+
 Vier von ursprünglich 20 Altprofilen sind verknüpft. Sieben können ihre
 Inhaber weiterhin selbst übernehmen. Neun Altprofile ohne nachweisbaren
 Übernahmeweg wurden am 02.12. nach Sicherung und lokaler Rücknahmeprüfung
@@ -35,8 +42,10 @@ beim Abhängigkeitsaudit. `92aaf09` aktualisiert die vier betroffenen indirekten
 Pakete. Im [neuen GitHub-Lauf](https://github.com/manuelk2607/Sprachwelten/actions/runs/47006982229)
 bestanden der vollständige Audit, die automatisierten Tests, der Build,
 beide Worker-Paketprüfungen sowie 156 allgemeine und 48 Worlds-Browserfälle.
-Die Änderung benötigt keine neue Datenbankmigration. Die Cloudflare-Anmeldung
-ist abgelaufen. Der Produktions-Upload steht noch aus.
+Die Änderung benötigt keine neue Datenbankmigration. Nach erneuter
+Cloudflare-Anmeldung ist die laufende Rücknahmeversion `98dcddf7` bestätigt.
+Der Betreiber möchte den Upload im eigenen Terminal ausführen. Die letzte
+Cloudflare-Abfrage zeigt noch die bisherige Version.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.

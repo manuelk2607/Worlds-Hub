@@ -93,7 +93,7 @@ try{
     '--var',`IDENTITY_DEVICE_SIGN_OUT_ENABLED:${production?'true':'pilot'}`,
     '--var',`IDENTITY_ACCOUNT_DELETION_ENABLED:${deletionPilot?'pilot':'false'}`,
     ...(googleSiteVerification?['--var',`GOOGLE_SITE_VERIFICATION:${googleSiteVerification}`]:[]),
-    ...(deletionPilot?['--var',`IDENTITY_DELETION_ISSUER:${config.config.vars.OIDC_ISSUER}`,'--var','MIGRATION_RECEIPT_ERASURE_ENABLED:true']:[]),
+    ...(deletionPilot?['--var',`IDENTITY_DELETION_ISSUER:${config.config.vars.OIDC_ISSUER}`]:[]),
     '--secrets-file',file,
     ...(dryRun?['--dry-run']:[]),
   ],{stdio:'inherit'});
