@@ -93,6 +93,9 @@ Altsitzungen oder unklarem Prüfergebnis. Sechs gezielte Tests, Typprüfung,
 Lint und der Trockenlauf eines frischen Builds außerhalb von Documents
 bestanden. Das geprüfte Paket ist für den manuellen Upload bereit. Produktiv
 läuft weiterhin die Rücknahmeversion.
+Der [GitHub-Lauf](https://github.com/manuelk2607/Sprachwelten/actions/runs/47215620543)
+für `e19b275` bestand beide Browser-Suiten. Die produktive Prüfung bestätigt
+weiterhin Rücknahmeversion `98dcddf7`.
 
 Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
@@ -123,6 +126,10 @@ aktive Generierungssperre. Keine erneute Veröffentlichung oder Migration.
 Die Hub-Detailseiten zeigen auf Deutsch und Englisch den aktuellen
 Übernahmeweg für IT-Worlds und Slop Urself nach der Worlds-Anmeldung.
 97 Hub-Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
+`7dc60ea` läuft als Worker `1f2ae64f-a27b-460e-a02d-f557d3402c37`.
+Die [GitHub-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/47217870556)
+bestand inklusive Produktionsabnahme. Live bestätigt sind alle vier neuen
+Texte und der Google-Bestätigungstag auf beiden Startseiten.
 Die befristete Cloudflare-Anmeldung für beide Projekt-Worker wurde beendet.
 
 Der vorherige Slop-Release verlangte für die Verknüpfung die alte Sitzung,
