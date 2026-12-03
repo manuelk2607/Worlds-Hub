@@ -33,7 +33,7 @@ async function deletionRecipients(binding: D1Database) {
   return { clients, projectConfig };
 }
 
-test('Neon management deletion verifies the configured branch and only deletes the pilot identity', async t => {
+test('Neon deletion verifies the configured branch and separates the pilot from public mode', async t => {
   const { db, binding } = await sqliteD1();
   t.after(() => db.close());
   const { projectConfig } = await deletionRecipients(binding);
@@ -53,8 +53,14 @@ test('Neon management deletion verifies the configured branch and only deletes t
   assert.equal(configure({ IDENTITY_DELETION_NEON_BRANCH: 'br-fixture/users' }), undefined);
   assert.equal(configure({ IDENTITY_DELETION_ADMIN_SESSION: adminCookie }), undefined);
   assert.equal(configure({ IDENTITY_ACCOUNT_DELETION_ENABLED: 'true' }), undefined);
+  const publicMode = { IDENTITY_ACCOUNT_DELETION_ENABLED: 'true', IDENTITY_ACCOUNT_DELETION_PILOT: undefined };
+  assert.equal(configure({ ...publicMode, IDENTITY_DELETION_NEON_KEY: undefined }), undefined);
+  assert.equal(configure({ ...publicMode, IDENTITY_DELETION_ADMIN_SESSION: adminCookie }), undefined);
+  const publicDeletion = configure(publicMode)!;
+  assert.equal(publicDeletion.pilot, undefined);
   const deletion = configure()!;
   const calls: string[] = [];
+  const targets: string[] = [];
   let branch = 'br-unrelated';
   let deleteStatus = 404;
   const endpoint = 'https://console.neon.tech/api/v2/projects/project-fixture/branches/br-fixture/auth';
@@ -68,7 +74,8 @@ test('Neon management deletion verifies the configured branch and only deletes t
       return Response.json({ auth_provider: 'better_auth', branch_id: branch, base_url: issuer });
     }
     assert.equal(request.method, 'DELETE');
-    assert.equal(request.url, `${endpoint}/users/${owner}`);
+    assert.ok(request.url.startsWith(`${endpoint}/users/`));
+    targets.push(request.url.slice(`${endpoint}/users/`.length));
     return new Response(null, { status: deleteStatus });
   });
   await assert.rejects(deletion.remove(control), /Invalid deletion target/);
@@ -82,7 +89,9 @@ test('Neon management deletion verifies the configured branch and only deletes t
   await assert.rejects(deletion.remove(owner), /deletion was not confirmed/);
   deleteStatus = 204;
   await deletion.remove(owner);
-  assert.deepEqual(calls, ['GET', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE']);
+  await publicDeletion.remove(control);
+  assert.deepEqual(calls, ['GET', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE']);
+  assert.deepEqual(targets, [owner, owner, owner, control]);
 });
 
 test('deletion confirms the exact target, recovers failed cleanup and fences late Hub writes', async t => {
@@ -94,8 +103,12 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   ]) db.exec(await readFile('migrations/' + file, 'utf8'));
 
   const { clients, projectConfig } = await deletionRecipients(binding);
+  const now = Date.now();
+  const expiresAt = now + 60 * 60_000;
+  const pilotSecret = JSON.stringify({ subject: owner, expiresAt });
   const env = {
-    IDENTITY_ACCOUNT_DELETION_ENABLED: 'true',
+    IDENTITY_ACCOUNT_DELETION_ENABLED: 'pilot',
+    IDENTITY_ACCOUNT_DELETION_PILOT: pilotSecret,
     MIGRATION_RECEIPT_ERASURE_ENABLED: 'true',
     IDENTITY_DELETION_ISSUER: issuer,
     IDENTITY_DELETION_ADMIN_SUBJECT: admin,
@@ -111,27 +124,21 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   }
   assert.ok(identityDeletionConfig({ ...env, IDENTITY_DELETION_ADMIN_SESSION: encodeURIComponent(adminCookie) }, issuer, cookieSecret, binding, projectConfig));
   const config = identityDeletionConfig(env, issuer, cookieSecret, binding, projectConfig)!;
-  assert.ok(config);
+  assert.deepEqual(config.pilot, { subject: owner, expiresAt });
 
-  const now = Date.now();
-  const pilotEnv = { ...env, IDENTITY_ACCOUNT_DELETION_ENABLED: 'pilot' };
   for (const badPilot of [undefined, '{', ...[
     { subject: owner, expiresAt: now }, { subject: owner, expiresAt: now + 90 * 60_000 + 1 },
     { subject: admin, expiresAt: now + 60_000 },
   ].map(pilot => JSON.stringify(pilot))]) {
-    assert.equal(identityDeletionConfig({ ...pilotEnv, IDENTITY_ACCOUNT_DELETION_PILOT: badPilot }, issuer, cookieSecret, binding, projectConfig, now), undefined);
+    assert.equal(identityDeletionConfig({ ...env, IDENTITY_ACCOUNT_DELETION_PILOT: badPilot }, issuer, cookieSecret, binding, projectConfig, now), undefined);
   }
-  const expiresAt = now + 60_000;
-  const pilotSecret = JSON.stringify({ subject: owner, expiresAt });
-  assert.equal(identityDeletionConfig({ ...env, IDENTITY_ACCOUNT_DELETION_PILOT: pilotSecret }, issuer, cookieSecret, binding, projectConfig, now), undefined);
-  const pilotConfig = identityDeletionConfig({ ...pilotEnv, IDENTITY_ACCOUNT_DELETION_PILOT: pilotSecret }, issuer, cookieSecret, binding, projectConfig, now)!;
-  assert.deepEqual(pilotConfig.pilot, { subject: owner, expiresAt });
-  await assert.rejects(requestAccountDeletion(pilotConfig, control, now), /Invalid deletion target/);
-  await assert.rejects(pilotConfig.remove(control), /Invalid deletion target/);
-  await requestAccountDeletion(config, control, now - 1);
-  assert.equal(await processAccountDeletion(pilotConfig, now), false);
-  await requestAccountDeletion(pilotConfig, owner, now);
-  assert.equal(await processAccountDeletion(pilotConfig, expiresAt), false);
+  assert.equal(identityDeletionConfig({ ...env, IDENTITY_ACCOUNT_DELETION_ENABLED: 'true', IDENTITY_ACCOUNT_DELETION_PILOT: undefined }, issuer, cookieSecret, binding, projectConfig, now), undefined);
+  await assert.rejects(requestAccountDeletion(config, control, now), /Invalid deletion target/);
+  await assert.rejects(config.remove(control), /Invalid deletion target/);
+  db.prepare('INSERT INTO identity_deletion_jobs (issuer,subject,requested_at,next_attempt) VALUES (?,?,?,?)').run(issuer, control, now - 1, now - 1);
+  assert.equal(await processAccountDeletion(config, now), false);
+  await requestAccountDeletion(config, owner, now);
+  assert.equal(await processAccountDeletion(config, expiresAt), false);
   assert.deepEqual(db.prepare('SELECT subject,next_attempt FROM identity_deletion_jobs ORDER BY next_attempt').all().map(({subject,next_attempt})=>[subject,next_attempt]), [
     [control, now - 1], [owner, now],
   ]);

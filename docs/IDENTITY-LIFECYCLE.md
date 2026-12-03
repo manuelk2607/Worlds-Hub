@@ -178,6 +178,20 @@ after a successful deletion. The standard deployment keeps the route closed.
 [Neon branch Auth management](https://neon.com/docs/auth/guides/manage-auth-api) ·
 [Neon user deletion](https://neon.com/docs/reference/api/auth/delete-branch-neon-auth-user)
 
+After the Neon-key pilot passes and the public rollout is approved, remove
+the pilot target and any temporary administrator secrets from the Worker
+and GitHub. Keep the approved `IDENTITY_DELETION_NEON_KEY` repository secret.
+Run the workflow on `main` with `deploy=true` and
+`account_deletion_production=true`. The public mode uses only the project key,
+checks the pinned Neon branch before upload and checks that anonymous requests
+are denied even with a valid CSRF cookie.
+
+Select `account_deletion_production=true` on later releases to retain public
+deletion. An ordinary deployment closes the route while retaining the receipt
+guard. Check HTTP 404 after closing. If close was due to suspected credential
+exposure, revoke the Neon key and remove the Worker and GitHub secrets. Reconcile
+unfinished jobs before reopening.
+
 The currently documented OAuth client management fields do not include
 `backchannel_logout_uri` or `post_logout_redirect_uris`. The QA instance's
 native OpenAPI schema lists those fields for `/oauth2/create-client`, but a

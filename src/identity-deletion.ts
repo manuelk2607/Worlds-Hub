@@ -101,7 +101,7 @@ export function identityDeletionConfig(
     env.IDENTITY_DELETION_NEON_BRANCH].some(value => value !== undefined);
   const neon = neonDeletionClient(env, issuer);
   // A stale pilot setting must never broaden access to the full directory.
-  if ((mode === 'pilot' ? !pilot || pilot.subject === adminSubject : mode !== 'true' || env.IDENTITY_ACCOUNT_DELETION_PILOT !== undefined) ||
+  if ((mode === 'pilot' ? !pilot || pilot.subject === adminSubject : mode !== 'true' || !neon || env.IDENTITY_ACCOUNT_DELETION_PILOT !== undefined) ||
       env.MIGRATION_RECEIPT_ERASURE_ENABLED !== 'true' ||
       env.IDENTITY_DELETION_ISSUER !== issuer ||
       (hasManagementConfig

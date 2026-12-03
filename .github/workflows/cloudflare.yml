@@ -28,6 +28,10 @@ on:
         description: Use the project-scoped Neon key for the account deletion pilot
         type: boolean
         default: false
+      account_deletion_production:
+        description: Enable public account deletion after approval and successful Neon pilot
+        type: boolean
+        default: false
       google_site_verification:
         description: Optional public content value from the Worlds Hub Search Console HTML tag
         type: string
@@ -62,7 +66,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Missing repository secret CLOUDFLARE_API_TOKEN'; exit 1; }
       - name: Validate deployment selection
-        if: inputs.deploy || inputs.initialize_identity_secret || inputs.device_sign_out_pilot || inputs.device_sign_out_production || inputs.account_deletion_pilot || inputs.use_neon_deletion_key || inputs.google_site_verification != ''
+        if: inputs.deploy || inputs.initialize_identity_secret || inputs.device_sign_out_pilot || inputs.device_sign_out_production || inputs.account_deletion_pilot || inputs.use_neon_deletion_key || inputs.account_deletion_production || inputs.google_site_verification != ''
         env:
           DEPLOY: ${{ inputs.deploy }}
           INITIALIZE_IDENTITY_SECRET: ${{ inputs.initialize_identity_secret }}
@@ -70,6 +74,7 @@ jobs:
           PRODUCTION: ${{ inputs.device_sign_out_production }}
           DELETION_PILOT: ${{ inputs.account_deletion_pilot }}
           USE_NEON_DELETION_KEY: ${{ inputs.use_neon_deletion_key }}
+          DELETION_PRODUCTION: ${{ inputs.account_deletion_production }}
         shell: bash
         run: |
           test "$DEPLOY" = true
@@ -85,6 +90,11 @@ jobs:
           if [ "$USE_NEON_DELETION_KEY" = true ]; then
             test "$DELETION_PILOT" = true
           fi
+          if [ "$DELETION_PRODUCTION" = true ]; then
+            test "$PILOT" = false
+            test "$DELETION_PILOT" = false
+            test "$INITIALIZE_IDENTITY_SECRET" = false
+          fi
       - name: Initialize identity secret only when explicitly requested
         if: inputs.deploy && inputs.initialize_identity_secret
         env:
@@ -99,7 +109,7 @@ jobs:
           WORLDS_SESSION_EVENT_PRIVATE_JWK: ${{ secrets.WORLDS_SESSION_EVENT_PRIVATE_JWK }}
         run: node --experimental-strip-types scripts/deploy-device-sign-out.ts
       - name: Deploy Worlds Hub sign-out for the four production Workers
-        if: inputs.deploy && !inputs.device_sign_out_pilot && !inputs.account_deletion_pilot
+        if: inputs.deploy && !inputs.device_sign_out_pilot && !inputs.account_deletion_pilot && !inputs.account_deletion_production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WORLDS_SESSION_EVENT_PRIVATE_JWK: ${{ secrets.WORLDS_SESSION_EVENT_PRODUCTION_PRIVATE_JWK }}
@@ -114,10 +124,18 @@ jobs:
           IDENTITY_DELETION_ADMIN_SESSION: ${{ !inputs.use_neon_deletion_key && secrets.IDENTITY_DELETION_ADMIN_SESSION || '' }}
           IDENTITY_DELETION_NEON_KEY: ${{ inputs.use_neon_deletion_key && secrets.IDENTITY_DELETION_NEON_KEY || '' }}
         run: npm run deploy:cloudflare -- --deletion-pilot ${{ inputs.use_neon_deletion_key && '--deletion-neon' || '' }}
+      - name: Deploy Worlds Hub with public account deletion
+        if: inputs.deploy && inputs.account_deletion_production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WORLDS_SESSION_EVENT_PRIVATE_JWK: ${{ secrets.WORLDS_SESSION_EVENT_PRODUCTION_PRIVATE_JWK }}
+          IDENTITY_DELETION_NEON_KEY: ${{ secrets.IDENTITY_DELETION_NEON_KEY }}
+        run: npm run deploy:cloudflare -- --deletion-production
       - name: Verify production
         if: inputs.deploy
         env:
           EXPECT_DEVICE_SIGN_OUT_PILOT: ${{ inputs.device_sign_out_pilot }}
           EXPECT_DEVICE_SIGN_OUT_PRODUCTION: ${{ !inputs.device_sign_out_pilot }}
           EXPECT_ACCOUNT_DELETION_PILOT: ${{ inputs.account_deletion_pilot }}
+          EXPECT_ACCOUNT_DELETION_PRODUCTION: ${{ inputs.account_deletion_production }}
         run: npm run smoke

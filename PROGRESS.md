@@ -7,6 +7,14 @@ Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
 geliefert. Die getrennten Projektzuordnungen erhalten lokale IDs und
 Berechtigungen.
 
+Der Hub-Workflow enthält eine ausdrückliche Auswahl für die öffentliche
+Kontolöschung nach erfolgreichem Neon-Pilot. Sie verlangt den projektspezifischen
+Schlüssel, prüft den Produktionszweig und weist Pilot- oder Admin-Sitzungen in
+diesem Modus ab. Standardveröffentlichungen halten die Route geschlossen.
+97 Tests, Typprüfung, Lint, Build und vier Worker-Trockenläufe bestanden.
+Sechs Fehlkonfigurationen wurden vor dem Upload abgewiesen. Der genehmigte
+Neon-Zugang und ein echter Löschtest mit diesem Schlüssel stehen aus.
+
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
 Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration

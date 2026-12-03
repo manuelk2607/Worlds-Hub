@@ -58,6 +58,7 @@ const identityMutation=await fetch(origin+'/api/identity/sign-out',{method:'POST
 const expectPilot=process.env.EXPECT_DEVICE_SIGN_OUT_PILOT==='true';
 const expectProduction=process.env.EXPECT_DEVICE_SIGN_OUT_PRODUCTION==='true';
 const expectDeletionPilot=process.env.EXPECT_ACCOUNT_DELETION_PILOT==='true';
+const expectDeletionProduction=process.env.EXPECT_ACCOUNT_DELETION_PRODUCTION==='true';
 let accountCsrfCookie='';
 for(const language of ['de','en']){
  const settings=await fetch(origin+'/identity/account?ui_locales='+language,{redirect:'manual'});
@@ -72,6 +73,10 @@ for(const language of ['de','en']){
  assert.equal(body.includes('data-i18n="identity.passwordChangeWorldsNote"'),expectProduction);
  assert.match(body,/data-identity-export/);
  if(expectDeletionPilot)assert.match(body,/data-identity-deletion-pilot hidden/);
+ else if(expectDeletionProduction){
+  assert.match(body,/data-identity-action="delete-account" data-identity-verified-action disabled/);
+  assert.doesNotMatch(body,/data-identity-deletion-pilot/);
+ }
  else assert.doesNotMatch(body,/data-identity-action="delete-account"/);
  if(expectPilot||expectProduction){
   assert.match(body,expectPilot?/data-identity-device-sign-out="pilot"[^>]+hidden/:/data-identity-device-sign-out="projects"[^>]+disabled/);
@@ -98,8 +103,17 @@ assert.equal(deviceSignOut.status,expectPilot||expectProduction?401:404);
 const deletion=await fetch(origin+'/api/identity/delete-account',{
  method:'POST',headers:{origin,'content-type':'application/json'},body:'{}',
 });
-assert.equal(deletion.status,expectDeletionPilot?403:404);
+assert.equal(deletion.status,expectDeletionPilot||expectDeletionProduction?403:404);
 assert.equal(deletion.headers.get('cache-control'),'no-store');
+if(expectDeletionProduction){
+ const anonymous=await fetch(origin+'/api/identity/delete-account',{
+  method:'POST',headers:{origin,'content-type':'application/json',cookie:accountCsrfCookie,
+   'x-worlds-identity-csrf':accountCsrfCookie.split('=')[1]},
+  body:JSON.stringify({confirmed:true,password:'anonymous-fixture-password',expectedSubject:'anonymous-fixture'}),
+ });
+ assert.equal(anonymous.status,401);
+ assert.deepEqual(await anonymous.json(),{error:'SIGN_IN_REQUIRED'});
+}
 if(expectProduction){
  const passwordChange=await fetch(origin+'/api/identity/change-password',{
   method:'POST',headers:{origin,'content-type':'application/json',cookie:accountCsrfCookie,

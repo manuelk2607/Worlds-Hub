@@ -11,14 +11,16 @@ import {neonDeletionClient,parseDeletionPilot} from '../src/identity-deletion.ts
 import {pilotSessionServices,productionSessionServices} from '../src/project-session-events.ts';
 
 const args=process.argv.slice(2);
-assert.ok(args.every(arg=>['--dry-run','--production','--deletion-pilot','--deletion-neon'].includes(arg))&&new Set(args).size===args.length,'Unknown deployment argument');
+assert.ok(args.every(arg=>['--dry-run','--production','--deletion-pilot','--deletion-neon','--deletion-production'].includes(arg))&&new Set(args).size===args.length,'Unknown deployment argument');
 const dryRun=args.includes('--dry-run');
 const production=args.includes('--production');
 const googleSiteVerification=process.env.GOOGLE_SITE_VERIFICATION;
 assert.ok(!googleSiteVerification||/^[A-Za-z0-9_+./=-]{1,256}$/.test(googleSiteVerification),
   'Supply only the content value of the Google verification tag');
 const deletionPilotEnabled=args.includes('--deletion-pilot');
-const deletionNeon=args.includes('--deletion-neon');
+const deletionProduction=args.includes('--deletion-production');
+const pilotUsesNeon=args.includes('--deletion-neon');
+const deletionNeon=pilotUsesNeon||deletionProduction;
 const deletionPilot=deletionPilotEnabled?parseDeletionPilot(process.env.IDENTITY_ACCOUNT_DELETION_PILOT):undefined;
 const deletionAdmin=deletionPilotEnabled?process.env.IDENTITY_DELETION_ADMIN_SUBJECT:undefined;
 const deletionSession=deletionPilotEnabled?process.env.IDENTITY_DELETION_ADMIN_SESSION:undefined;
@@ -27,7 +29,12 @@ const deletionManagement=deletionNeon?{
   IDENTITY_DELETION_NEON_PROJECT:'snowy-frost-91455200',
   IDENTITY_DELETION_NEON_BRANCH:'br-lingering-bread-bayuzs7v',
 }:undefined;
-assert.ok(!deletionNeon||deletionPilotEnabled,'The Neon key is only available to the bounded deletion pilot');
+assert.ok(!pilotUsesNeon||deletionPilotEnabled,'Use --deletion-neon only with the bounded deletion pilot');
+if(deletionProduction){
+  assert.ok(production&&!deletionPilotEnabled&&!process.env.IDENTITY_ACCOUNT_DELETION_PILOT&&
+    !process.env.IDENTITY_DELETION_ADMIN_SUBJECT&&!process.env.IDENTITY_DELETION_ADMIN_SESSION,
+    'Public deletion requires the production recipients and no pilot or administrator session settings');
+}
 if(deletionPilotEnabled){
   assert.ok(production&&deletionPilot,'Deletion pilot requires the four production recipients and an expiring test identity');
   if(deletionNeon){
@@ -71,7 +78,7 @@ try{
   assert.ok(!config.error&&config.config.name==='worlds-hub','Invalid Hub configuration');
   if(deletionManagement){
     const neon=neonDeletionClient(deletionManagement,config.config.vars.OIDC_ISSUER);
-    assert.ok(neon,'The bounded Neon deletion pilot requires its encrypted key');
+    assert.ok(neon,'Neon account deletion requires its encrypted key');
     if(!dryRun)await neon.verifyIntegration();
   }
   const bindings=production?[...services,{binding:'IT_WORLDS_MIGRATION_TASK',service:'it-worlds',entrypoint:'MigrationReceiptDelivery'}]:services;
@@ -80,20 +87,18 @@ try{
   writeFileSync(file,JSON.stringify({
     ...(production?{}:{IDENTITY_DEVICE_SIGN_OUT_PILOT:JSON.stringify(pilot)}),
     WORLDS_SESSION_EVENT_PRIVATE_JWK:rawKey,
-    ...(deletionPilot?{
-      IDENTITY_ACCOUNT_DELETION_PILOT:JSON.stringify(deletionPilot),
-      ...(deletionManagement??{
-        IDENTITY_DELETION_ADMIN_SUBJECT:deletionAdmin,
-        IDENTITY_DELETION_ADMIN_SESSION:deletionSession,
-      }),
-    }:{}),
+    ...(deletionPilot?{IDENTITY_ACCOUNT_DELETION_PILOT:JSON.stringify(deletionPilot)}:{}),
+    ...(deletionManagement??(deletionPilot?{
+      IDENTITY_DELETION_ADMIN_SUBJECT:deletionAdmin,
+      IDENTITY_DELETION_ADMIN_SESSION:deletionSession,
+    }:{})),
   }),{mode:0o600});
   const result=spawnSync(process.execPath,[
     'node_modules/wrangler/bin/wrangler.js','deploy','--config',configFile,'--name','worlds-hub',
     '--var',`IDENTITY_DEVICE_SIGN_OUT_ENABLED:${production?'true':'pilot'}`,
-    '--var',`IDENTITY_ACCOUNT_DELETION_ENABLED:${deletionPilot?'pilot':'false'}`,
+    '--var',`IDENTITY_ACCOUNT_DELETION_ENABLED:${deletionProduction?'true':deletionPilot?'pilot':'false'}`,
     ...(googleSiteVerification?['--var',`GOOGLE_SITE_VERIFICATION:${googleSiteVerification}`]:[]),
-    ...(deletionPilot?['--var',`IDENTITY_DELETION_ISSUER:${config.config.vars.OIDC_ISSUER}`]:[]),
+    ...(deletionProduction||deletionPilot?['--var',`IDENTITY_DELETION_ISSUER:${config.config.vars.OIDC_ISSUER}`]:[]),
     '--secrets-file',file,
     ...(dryRun?['--dry-run']:[]),
   ],{stdio:'inherit'});
