@@ -56,6 +56,16 @@ Startseiten. [Hub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/run
 
 Slop Urself bietet den bisherigen Anmeldeweg für die vier noch offenen
 passwortgeschützten Profile in „Vorhandenes Slop-Profil übernehmen“ an.
+Der [Slop-Entwurf](https://github.com/manuelk2607/Slop_Urself/pull/1)
+`4efc401` verlegt die Übernahme hinter eine frische Worlds-Anmeldung. Der
+bisherige Endpunkt stellt keine neue lokale Sitzung aus. Gültige bestehende
+Sitzungen laufen bis zu ihrem ursprünglichen Ablauf. Das vorhandene Profil
+behält seine ID, Spielfortschritte und persönliche Hugging-Face-Verbindung.
+291 Unit-Tests, ein optionaler Skip sowie Chromium, WebKit, Typprüfung,
+Build und Cloudflare-Trockenlauf wurden lokal geprüft. Die
+[GitHub-Matrix](https://github.com/manuelk2607/Slop_Urself/actions/runs/47010629658)
+läuft. Keine neue Migration oder Produktionsveröffentlichung.
+
 Der Code verlangt für die Verknüpfung die alte Sitzung, das bisherige
 Passwort und eine frisch bestätigte Worlds-Anmeldung. Die Hub-Detailseiten
 beschreiben die tatsächlichen Schritte auf Deutsch und Englisch. Die
