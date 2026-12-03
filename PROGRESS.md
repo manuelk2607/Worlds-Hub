@@ -79,6 +79,9 @@ Typprüfung, Lint, zwei gezielte Tests und der Produktions-Trockenlauf
 bestanden. Die [GitHub-Prüfung für `b50435c`](https://github.com/manuelk2607/Sprachwelten/actions/runs/47127070532)
 bestand inklusive 156 allgemeiner und 48 Worlds-Browserfälle. Die
 Live-Veröffentlichung erfolgt im Terminal des Betreibers.
+`04d15c3` prüft zusätzlich, dass die alte Sitzungsabfrage anonym HTTP 403
+liefert. Die aktive Rücknahmeversion liefert HTTP 200 und wird damit sicher
+erkannt. Der frische Mac-Build bestand den Trockenlauf ohne Dateiüberwachung.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
@@ -107,6 +110,10 @@ behält seine ID, Spielfortschritte und persönliche Hugging-Face-Verbindung.
 Build und Cloudflare-Trockenlauf wurden lokal geprüft. Die
 [GitHub-Matrix](https://github.com/manuelk2607/Slop_Urself/actions/runs/47010629658)
 bestand mit Chromium, PostgreSQL 17, macOS WebKit und CPU-Sicherheitsprüfungen.
+Der Entwurf enthält seit `241e101` auch den aktuellen Stand von `main` mit
+den Wan-Änderungen. Der SSO-Diff blieb gleich. Die
+[Prüfung des kombinierten Stands](https://github.com/manuelk2607/Slop_Urself/actions/runs/47129543165)
+läuft.
 Keine neue Migration oder Produktionsveröffentlichung.
 
 Die laufende Slop-Version verlangt für die Verknüpfung die alte Sitzung, das bisherige
