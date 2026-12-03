@@ -51,6 +51,12 @@ Der [IT-Worlds-Entwurf](https://github.com/manuelk2607/IT-Worlds/pull/1)
 enthält `f9f4988`. Die [GitHub-Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/46956801353)
 bestand. Der produktive Status bietet den alten Anmeldeweg noch an.
 Die Cloudflare-Sitzung ist abgelaufen. Die neue Freigabe steht aus.
+`72f6f77` ergänzt die Live-Prüfung beim Upload. Sie unterscheidet den
+bisherigen Worker von der neuen Anmeldung anhand des öffentlichen Status und
+des gesperrten alten Sitzungsendpunkts. 142 Tests, Typprüfung, Build, SEO,
+interne Links und der Trockenlauf bestanden. Elf Tests wurden übersprungen.
+Der bisherige Produktionsstand wurde vom neuen Prüfschritt erwartungsgemäß
+abgewiesen. Es wurde kein Worker veröffentlicht.
 
 Der [Sprachwelten-Entwurf](https://github.com/manuelk2607/Sprachwelten/pull/1)
 `e18c631` beschränkt die bisherige Anmeldung auf die Profilübernahme.
