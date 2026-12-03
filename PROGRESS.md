@@ -82,6 +82,8 @@ Live-Veröffentlichung erfolgt im Terminal des Betreibers.
 `04d15c3` prüft zusätzlich, dass die alte Sitzungsabfrage anonym HTTP 403
 liefert. Die aktive Rücknahmeversion liefert HTTP 200 und wird damit sicher
 erkannt. Der frische Mac-Build bestand den Trockenlauf ohne Dateiüberwachung.
+[GitHub](https://github.com/manuelk2607/Sprachwelten/actions/runs/47129860409)
+bestätigt `04d15c3` mit beiden Paketprüfungen und 204 Browserfällen.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
@@ -113,7 +115,7 @@ bestand mit Chromium, PostgreSQL 17, macOS WebKit und CPU-Sicherheitsprüfungen.
 Der Entwurf enthält seit `241e101` auch den aktuellen Stand von `main` mit
 den Wan-Änderungen. Der SSO-Diff blieb gleich. Die
 [Prüfung des kombinierten Stands](https://github.com/manuelk2607/Slop_Urself/actions/runs/47129543165)
-läuft.
+bestand mit Chromium, PostgreSQL 17, macOS-WebKit und CPU-Sicherheitsprüfungen.
 Keine neue Migration oder Produktionsveröffentlichung.
 
 Die laufende Slop-Version verlangt für die Verknüpfung die alte Sitzung, das bisherige
