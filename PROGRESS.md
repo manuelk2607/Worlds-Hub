@@ -12,8 +12,13 @@ Kontolöschung nach erfolgreichem Neon-Pilot. Sie verlangt den projektspezifisch
 Schlüssel, prüft den Produktionszweig und weist Pilot- oder Admin-Sitzungen in
 diesem Modus ab. Standardveröffentlichungen halten die Route geschlossen.
 97 Tests, Typprüfung, Lint, Build und vier Worker-Trockenläufe bestanden.
-Sechs Fehlkonfigurationen wurden vor dem Upload abgewiesen. Der genehmigte
-Neon-Zugang und ein echter Löschtest mit diesem Schlüssel stehen aus.
+Sechs Fehlkonfigurationen wurden vor dem Upload abgewiesen. `96a4920` läuft
+als Hub-Worker `876af7a8-774e-4d72-b658-e917902d4ac0` mit geschlossener
+Löschroute. Die [GitHub-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/47074747826)
+stoppte beim ersten Versuch vor dem Hub-Upload, weil Sprachwelten den
+Abmeldeempfänger nicht erreichte. Nach Rücknahme des Sprachwelten-Workers
+bestand derselbe Hub-Lauf inklusive Live-Prüfung. Freigabe und echter
+Löschtest für den dauerhaften Neon-Schlüssel stehen aus.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
@@ -58,8 +63,11 @@ bestanden der vollständige Audit, die automatisierten Tests, der Build,
 beide Worker-Paketprüfungen sowie 156 allgemeine und 48 Worlds-Browserfälle.
 Die Änderung benötigt keine neue Datenbankmigration. Nach erneuter
 Cloudflare-Anmeldung ist die laufende Rücknahmeversion `98dcddf7` bestätigt.
-Der Betreiber möchte den Upload im eigenen Terminal ausführen. Die letzte
-Cloudflare-Abfrage zeigt noch die bisherige Version.
+Version `5be5a511` lieferte nach Upload für beide Lernseiten und für die
+Worlds-Anmeldung HTTP 404. Der Worker wurde auf `98dcddf7` zurückgesetzt.
+Live bestätigt sind DE/EN-Lernseiten und Kontoseiten, der PKCE-Anmeldestart
+und der Abmeldeempfänger. Die ausschließliche Anmeldung wartet auf ein
+geprüftes Produktionspaket. Keine Datenbankänderung bei der Rücknahme.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
