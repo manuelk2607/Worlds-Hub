@@ -33,10 +33,10 @@ Persönliche Funktionen verlangen eine zugeordnete Worlds-Sitzung. 235 Tests,
 und Veröffentlichungstrockenlauf bestanden. Der erste GitHub-Lauf stoppte
 beim Abhängigkeitsaudit. `92aaf09` aktualisiert die vier betroffenen indirekten
 Pakete. Im [neuen GitHub-Lauf](https://github.com/manuelk2607/Sprachwelten/actions/runs/47006982229)
-bestanden der vollständige Audit, die automatisierten Tests, der Build und
-beide Worker-Paketprüfungen. Die Browserläufe waren zuletzt noch offen.
-Die Änderung benötigt keine neue Datenbankmigration. Ein Produktions-Upload
-steht noch aus.
+bestanden der vollständige Audit, die automatisierten Tests, der Build,
+beide Worker-Paketprüfungen sowie 156 allgemeine und 48 Worlds-Browserfälle.
+Die Änderung benötigt keine neue Datenbankmigration. Die Cloudflare-Anmeldung
+ist abgelaufen. Der Produktions-Upload steht noch aus.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
