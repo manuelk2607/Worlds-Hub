@@ -67,7 +67,11 @@ Version `5be5a511` lieferte nach Upload für beide Lernseiten und für die
 Worlds-Anmeldung HTTP 404. Der Worker wurde auf `98dcddf7` zurückgesetzt.
 Live bestätigt sind DE/EN-Lernseiten und Kontoseiten, der PKCE-Anmeldestart
 und der Abmeldeempfänger. Die ausschließliche Anmeldung wartet auf ein
-geprüftes Produktionspaket. Keine Datenbankänderung bei der Rücknahme.
+erneutes Deployment. Keine Datenbankänderung bei der Rücknahme. `d61603f`
+prüft DE/EN-Lernseiten und Anmelderouten am gebauten Worker vor dem Upload.
+Der frische Build bestand den Trockenlauf, fehlende Routen wurden abgewiesen.
+Die [GitHub-Prüfung](https://github.com/manuelk2607/Sprachwelten/actions/runs/47076109361)
+bestand inklusive 156 allgemeiner und 48 Worlds-Browserfälle.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
