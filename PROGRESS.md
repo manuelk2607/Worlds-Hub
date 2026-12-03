@@ -76,7 +76,9 @@ Der Vergleich der Cloudflare-Pakete zeigt 36 statt 52 Routen im fehlerhaften
 Worker. `b50435c` speichert die bisherige Version für die Rücknahme und
 prüft die öffentlichen Lern- und Anmelderouten auch nach dem Upload.
 Typprüfung, Lint, zwei gezielte Tests und der Produktions-Trockenlauf
-bestanden. Die Live-Veröffentlichung erfolgt im Terminal des Betreibers.
+bestanden. Die [GitHub-Prüfung für `b50435c`](https://github.com/manuelk2607/Sprachwelten/actions/runs/47127070532)
+bestand inklusive 156 allgemeiner und 48 Worlds-Browserfälle. Die
+Live-Veröffentlichung erfolgt im Terminal des Betreibers.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
 Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
 prüfen, damit laufende Altsitzungen erhalten bleiben.
