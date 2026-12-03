@@ -85,8 +85,12 @@ erkannt. Der frische Mac-Build bestand den Trockenlauf ohne Dateiüberwachung.
 [GitHub](https://github.com/manuelk2607/Sprachwelten/actions/runs/47129860409)
 bestätigt `04d15c3` mit beiden Paketprüfungen und 204 Browserfällen.
 Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
-Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
-prüfen, damit laufende Altsitzungen erhalten bleiben.
+Altanmeldungen und null gültige Übergangseinträge. `e19b275` wiederholt diese
+Leseprüfung direkt vor der ersten Umstellung und stoppt bei laufenden
+Altsitzungen oder unklarem Prüfergebnis. Sechs gezielte Tests, Typprüfung,
+Lint und der Trockenlauf eines frischen Builds außerhalb von Documents
+bestanden. Das geprüfte Paket ist für den manuellen Upload bereit. Produktiv
+läuft weiterhin die Rücknahmeversion.
 
 Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
