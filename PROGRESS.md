@@ -412,11 +412,6 @@ Der Hub erlaubt Crawlern, `noindex` auf Konto- und Identitätsseiten zu lesen.
 Die zehn öffentlichen DE/EN-Seiten bleiben die einzigen Sitemap-Einträge.
 Protokoll- und API-Pfade sowie private Vorschauen bleiben in `robots.txt`
 gesperrt. Alle 90 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
-Der Search-Console-Tag ist in beiden Sprachen mit einem Testwert geprüft.
-Die [Anleitung](docs/OPERATIONS.md#seo-und-search-console) nennt die genaue
-URL-Präfix-Property. Property-Bestätigung und Indexierungsstatus sind noch offen. Am 02.12. war
-Google angemeldet. In Search Console war eine andere Projekt-Property
-ausgewählt. Die automatische Freigabeprüfung blockierte das Property-Menü.
 Der bestehende GitHub-Workflow nimmt den öffentlichen Tag-Wert an und
 prüft ihn nach dem Upload im anonymen HTML-Head von `/` und `/en/`.
 97 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden. Lokale
@@ -425,17 +420,13 @@ ganzen Tags und den Produktionscheck mit beiden Sprachversionen.
 Der bereitgestellte Tag wurde am 02.12. mit `de60761` als Worker-Version
 `a4850031-303a-441a-ab42-40d77d09abd9` veröffentlicht. Der unabhängige
 Live-Abruf und der [GitHub-Lauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46841507105)
-bestätigten den Tag im HTML-Head von `/` und `/en/`. Das angemeldete
-Sichtfenster zeigt weiterhin eine andere Property. Google-Bestätigung und
-Sitemap-Einreichung sind daher noch nicht belegt.
-Am 03.12. entsprach der Tag in beiden öffentlichen HTML-Head-Bereichen
-exakt dem erneut übermittelten Wert. Die Sitemap war abrufbar und enthielt
-zehn URLs. Der bestehende Worker benötigt für diesen Tag keinen neuen Upload.
-Der direkte Zugriff in Search Console wurde am 26.11. geprüft. Das
-angemeldete Google-Konto kann IT-Worlds öffnen. Für den Hub meldet Google
-fehlenden Zugriff. Die Bestätigung per HTML-Tag und Sitemap-Einreichung
-sind freigegeben. Der geöffnete Arbeitsbrowser benötigt die persönliche
-Google-Anmeldung, bevor die Property eingerichtet werden kann.
+bestätigten den Tag im HTML-Head beider Sprachen. Am 03.12. zeigte die
+[Hub-Property](https://search.google.com/search-console/settings?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
+bestätigte Inhaberschaft. Die öffentliche Sitemap lieferte HTTP 200 mit zehn
+kanonischen URLs. Googles URL-Live-Test bestätigte den Abruf. Der
+[Sitemap-Bericht](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
+zeigte für den vorherigen Abruf noch einen Fehler. Google hat die erneute
+Einreichung bestätigt. Die Verarbeitung und Indexierung stehen aus.
 Erster Upload aus `1a71e7e` als Worker `39382b6c-db56-4e35-884d-64cf151be218`.
 Der unmittelbare GitHub-Livecheck las noch die vorige `robots.txt`.
 Nach dem Upload bestätigte der direkte Abruf die neuen Regeln und 14
