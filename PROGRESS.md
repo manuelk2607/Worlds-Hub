@@ -26,11 +26,16 @@ enthält `f9f4988`. Die [GitHub-Prüfung](https://github.com/manuelk2607/IT-Worl
 bestand. Der produktive Status bietet den alten Anmeldeweg noch an.
 Die Cloudflare-Sitzung ist abgelaufen. Die neue Freigabe steht aus.
 
-Für Sprachwelten liefert die produktive Bestandsabfrage zwei noch zur
-Übernahme berechtigte Altprofile, null aktive Altanmeldungen dieser Profile
-und null noch gültige Sitzungseinträge in der Übergangstabelle.
-Die Abfrage war rein lesend. Vor der Umstellung erneut prüfen. Eine frische
-Altanmeldung soll ausschließlich die Übernahme bestätigen können.
+Der [Sprachwelten-Entwurf](https://github.com/manuelk2607/Sprachwelten/pull/1)
+`e18c631` beschränkt die bisherige Anmeldung auf die Profilübernahme.
+Persönliche Funktionen verlangen eine zugeordnete Worlds-Sitzung. 235 Tests,
+20 DE/EN-Browserfälle auf Desktop und Mobilgeräten, Typprüfung, Lint, Build
+und Veröffentlichungstrockenlauf bestanden. Die
+[GitHub-Prüfung](https://github.com/manuelk2607/Sprachwelten/actions/runs/47006381998)
+ist gestartet. Keine neue Datenbankmigration und noch kein Produktions-Upload.
+Die produktive Bestandsabfrage fand zwei übernehmbare Altprofile, null aktive
+Altanmeldungen und null gültige Übergangseinträge. Vor einem Upload erneut
+prüfen, damit laufende Altsitzungen erhalten bleiben.
 
 Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
