@@ -5,7 +5,8 @@ import { exportJWK, generateKeyPair, SignJWT } from 'jose';
 import { migrationReceiptType } from '../packages/auth/migration-receipts.ts';
 import { sessionEventMaxDelay, sessionRevocationPath } from '../packages/auth/session-revocation.ts';
 import {
-  identityDeletionConfig, processAccountDeletion, pruneCompletedAccountDeletions, requestAccountDeletion,
+  identityDeletionConfig, NeonDeletionFailure, processAccountDeletion, pruneCompletedAccountDeletions,
+  requestAccountDeletion, warnAccountDeletionRetry,
 } from '../src/identity-deletion.ts';
 import { migrationConfig, receiptErasureDigest, receiveMigrationReceipt } from '../src/migration-receipts.ts';
 import { productionProjectSessionEventConfig, productionSessionServices } from '../src/project-session-events.ts';
@@ -84,7 +85,7 @@ test('Neon deletion verifies the configured branch and separates the pilot from 
   await assert.rejects(deletion.remove(owner), /does not match the Neon branch/);
   assert.deepEqual(calls, ['GET']);
   branch = 'br-fixture';
-  await assert.rejects(deletion.remove(owner), /deletion was not confirmed/);
+  await assert.rejects(deletion.remove(owner), { message: 'Provider deletion was not confirmed', phase: 'delete-user', httpStatus: 404 });
   deleteStatus = 202;
   await assert.rejects(deletion.remove(owner), /deletion was not confirmed/);
   deleteStatus = 204;
@@ -92,6 +93,18 @@ test('Neon deletion verifies the configured branch and separates the pilot from 
   await publicDeletion.remove(control);
   assert.deepEqual(calls, ['GET', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE']);
   assert.deepEqual(targets, [owner, owner, owner, control]);
+});
+
+test('deletion retry diagnostics expose only a provider stage and HTTP status', t => {
+  const warning = t.mock.method(console, 'warn', () => {});
+  const failure = new NeonDeletionFailure('delete-user', 403);
+  failure.cause = new Error('test-session-secret and test-account');
+  warnAccountDeletionRetry(failure);
+  warnAccountDeletionRetry(new Error('test-persistence-details'));
+  assert.deepEqual(warning.mock.calls.map(call => call.arguments), [
+    ['Identity deletion job needs a retry', { provider: 'Neon', phase: 'delete-user', httpStatus: 403 }],
+    ['Identity deletion job needs a retry'],
+  ]);
 });
 
 test('deletion confirms the exact target, recovers failed cleanup and fences late Hub writes', async t => {

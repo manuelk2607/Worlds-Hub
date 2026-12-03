@@ -6,7 +6,7 @@ import {projects} from './projects.ts';
 import {escapeHtml} from './html.ts';
 import {migrationConfig, readMigrationStatus, receiveMigrationReceipt, type MigrationEnv} from './migration-receipts.ts';
 import {pruneHubRevocations} from './hub-session-revocation.ts';
-import {processAccountDeletion,pruneCompletedAccountDeletions} from './identity-deletion.ts';
+import {processAccountDeletion,pruneCompletedAccountDeletions,warnAccountDeletionRetry} from './identity-deletion.ts';
 import {deliverProjectRevocations,pruneProjectRevocationDeliveries} from './project-session-events.ts';
 import {D1AuthStore} from '../packages/auth/store.ts';
 import {backchannelLogout,boundedBody,callback,logout,OidcProviderUnavailable,sameOrigin,session,startLogin,type AuthConfig} from '../packages/auth/oidc.ts';
@@ -170,7 +170,7 @@ export default {
    const deletion=identity.deletion;
    if(deletion){
     try{await processAccountDeletion(deletion,now);}
-    catch{console.warn('Identity deletion job needs a retry');}
+    catch(error){warnAccountDeletionRetry(error);}
    }
    if(projects)await deliverProjectRevocations(projects,identity.deviceSignOutPilot?.subject);
    if(env.MIGRATION_RECEIPT_ERASURE_ENABLED==='true'){

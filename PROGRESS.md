@@ -12,13 +12,37 @@ Kontolöschung nach erfolgreichem Neon-Pilot. Sie verlangt den projektspezifisch
 Schlüssel, prüft den Produktionszweig und weist Pilot- oder Admin-Sitzungen in
 diesem Modus ab. Standardveröffentlichungen halten die Route geschlossen.
 97 Tests, Typprüfung, Lint, Build und vier Worker-Trockenläufe bestanden.
-Sechs Fehlkonfigurationen wurden vor dem Upload abgewiesen. `96a4920` läuft
+Sechs Fehlkonfigurationen wurden vor dem Upload abgewiesen. `96a4920` lief
 als Hub-Worker `876af7a8-774e-4d72-b658-e917902d4ac0` mit geschlossener
 Löschroute. Die [GitHub-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/47074747826)
 stoppte beim ersten Versuch vor dem Hub-Upload, weil Sprachwelten den
 Abmeldeempfänger nicht erreichte. Nach Rücknahme des Sprachwelten-Workers
-bestand derselbe Hub-Lauf inklusive Live-Prüfung. Freigabe und echter
-Löschtest für den dauerhaften Neon-Schlüssel stehen aus.
+bestand derselbe Hub-Lauf inklusive Live-Prüfung.
+
+Am 03.12. wurde der freigegebene Neon-Editor-Schlüssel für Worlds Hub
+Identity angelegt. Der lesende Zugriff auf den vorgesehenen Auth-Zweig
+bestand, der Zugriff auf IT-Worlds wurde abgewiesen. Der Schlüssel ist
+verschlüsselt in GitHub und Cloudflare hinterlegt. Vor dem Einzeltest lagen
+Neon-Zeitpunkt `2026-12-03T22:36:01.229Z` (`0/2CB0C70`) und D1-Bookmark
+`00000333-0000001e-00005136-117032e926dbe4e8ac1cd52b960f5f0d` vor.
+Der [Pilot](https://github.com/manuelk2607/Worlds-Hub/actions/runs/47219085923)
+aktivierte die Route für genau ein neues, verifiziertes Testkonto.
+Die Eingabe des richtigen Passworts erzeugte um 22:38:09 UTC einen
+D1-Auftrag mit Wiederholungszeitpunkt 22:48:09 UTC. Neon hatte das Konto
+und seine Sitzung danach weiterhin. D1 bestätigte null Zustellungen, null
+Projektzuordnungen und keine abgeschlossene Löschung. Das andere zentrale
+Konto blieb vorhanden. Der genaue Fehler der Provider-Anfrage ist offen.
+
+Die [Schließung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/47220254309)
+bestand inklusive Produktionsprüfung. Nach Entfernen des befristeten
+Testziels aus GitHub und Cloudflare läuft Worker
+`6e964bda-88bd-4938-851f-5f24bbd63faa` zu 100 Prozent. Die Route liefert
+HTTP 404. Der Auftrag bleibt gespeichert und wird bei geschlossener Route
+nicht erneut ausgelöst. Die neue lokale Diagnose protokolliert nur Phase
+und HTTP-Status der fehlgeschlagenen Neon-Anfrage. 98 Tests, Typprüfung,
+Lint, Build und Artefaktprüfung bestanden. Die neue Diagnose wurde noch
+nicht veröffentlicht. Als Nächstes den Provider-Status gezielt erfassen,
+bevor dieselbe Löschung erneut versucht wird.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
@@ -151,8 +175,8 @@ kennzeichnet die älteren Cloudflare- und GitHub-Abrechnungswerte.
 
 Der befristete produktive Kontolöschtest vom 01.12. bestand mit dem echten
 Anmeldedienst und allen vier Projekt-Empfängern. Die öffentliche Löschroute
-ist wieder geschlossen. Für den Regelbetrieb fehlt ein dauerhaft verfügbarer
-und ausdrücklich freigegebener Löschzugang zum Anmeldedienst.
+ist wieder geschlossen. Der spätere Test des dauerhaften Neon-Schlüssels
+blieb beim Löschauftrag stehen, wie oben dokumentiert.
 
 Nach bestätigter Provider-Löschung speichert der Hub den pseudonymen
 Nachweis vor der lokalen Bereinigung. Der Regressionstest simuliert einen
@@ -174,8 +198,7 @@ und Testkonto sowie die Ablehnung uneindeutiger Antworten. 97 Tests,
 Typprüfung, Lint, Build und Artefaktprüfung bestanden. Neon bestätigte lesend
 den Produktionszweig und den dazugehörigen Aussteller. [GitHub Actions für
 `5dd384b`](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46838771262)
-bestand inklusive Abhängigkeitsprüfung. Der Schlüssel und die produktive
-Aktivierung stehen aus.
+bestand inklusive Abhängigkeitsprüfung. Die öffentliche Aktivierung steht aus.
 Der Veröffentlichungsablauf unterstützt die Neon-Anbindung zunächst nur für
 ein Testkonto mit Ablaufzeit. Der Worker-Upload prüft den festgelegten
 Neon-Zweig mit dem Schlüssel. 97 Tests und drei lokale Wrangler-Dry-Runs

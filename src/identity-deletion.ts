@@ -60,6 +60,26 @@ function providerSessionCookie(value: string | undefined) {
   } catch { return; }
 }
 
+export class NeonDeletionFailure extends Error {
+  readonly phase: 'integration' | 'delete-user';
+  readonly httpStatus?: number;
+
+  constructor(phase: 'integration' | 'delete-user', httpStatus?: number) {
+    super(phase === 'integration' ? 'Deletion administration is unavailable' : 'Provider deletion was not confirmed');
+    this.phase = phase;
+    this.httpStatus = httpStatus;
+  }
+}
+
+export function warnAccountDeletionRetry(error: unknown) {
+  const marker = 'Identity deletion job needs a retry';
+  if (error instanceof NeonDeletionFailure) {
+    console.warn(marker, { provider: 'Neon', phase: error.phase, httpStatus: error.httpStatus ?? null });
+    return;
+  }
+  console.warn(marker);
+}
+
 export function neonDeletionClient(env: IdentityDeletionEnv, issuer: string) {
   const { IDENTITY_DELETION_NEON_KEY: key, IDENTITY_DELETION_NEON_PROJECT: project,
     IDENTITY_DELETION_NEON_BRANCH: branch } = env;
@@ -67,9 +87,16 @@ export function neonDeletionClient(env: IdentityDeletionEnv, issuer: string) {
       !branch || !/^br-[a-z0-9-]{1,60}$/.test(branch)) return;
   const endpoint = `https://console.neon.tech/api/v2/projects/${project}/branches/${branch}/auth`;
   const headers = { authorization: `Bearer ${key}`, accept: 'application/json' };
+  async function providerRequest(url: string, method: 'GET' | 'DELETE') {
+    try {
+      return await fetch(url, { method, headers, redirect: 'error', signal: AbortSignal.timeout(8000) });
+    } catch {
+      throw new NeonDeletionFailure(method === 'GET' ? 'integration' : 'delete-user');
+    }
+  }
   async function verifyIntegration() {
-    const config = await fetch(endpoint, { headers, redirect: 'error', signal: AbortSignal.timeout(8000) });
-    if (!config.ok) throw new Error('Deletion administration is unavailable');
+    const config = await providerRequest(endpoint, 'GET');
+    if (!config.ok) throw new NeonDeletionFailure('integration', config.status);
     const integration = await config.json() as { auth_provider?: string; branch_id?: string; base_url?: string } | null;
     if (integration?.auth_provider !== 'better_auth' || integration.branch_id !== branch || integration.base_url !== issuer) {
       throw new Error('Deletion issuer does not match the Neon branch');
@@ -80,11 +107,9 @@ export function neonDeletionClient(env: IdentityDeletionEnv, issuer: string) {
     async remove(subject: string, stillAllowed: () => boolean) {
       await verifyIntegration();
       if (!validSubject(subject) || !stillAllowed()) throw new Error('Invalid deletion target');
-      const result = await fetch(`${endpoint}/users/${subject}`, {
-        method: 'DELETE', headers, redirect: 'error', signal: AbortSignal.timeout(8000),
-      });
+      const result = await providerRequest(`${endpoint}/users/${subject}`, 'DELETE');
       // A generic 404 does not establish that the account is absent.
-      if (result.status !== 200 && result.status !== 204) throw new Error('Provider deletion was not confirmed');
+      if (result.status !== 200 && result.status !== 204) throw new NeonDeletionFailure('delete-user', result.status);
     },
   };
 }

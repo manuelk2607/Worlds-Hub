@@ -5,7 +5,7 @@ import {requestLocale,t} from './i18n/core.ts';
 import {readMigrationExport,type MigrationConfig} from './migration-receipts.ts';
 import {passwordPolicyError} from './identity-policy.ts';
 import {revokeHubSessions} from './hub-session-revocation.ts';
-import {deletionAllows,identityDeletionConfig,processAccountDeletion,requestAccountDeletion,type IdentityDeletion,type IdentityDeletionEnv} from './identity-deletion.ts';
+import {deletionAllows,identityDeletionConfig,processAccountDeletion,requestAccountDeletion,warnAccountDeletionRetry,type IdentityDeletion,type IdentityDeletionEnv} from './identity-deletion.ts';
 import {bindPilotSessionRecipients,deliverProjectRevocations,pilotSessionOrigin,pilotSessionServices,productionProjectSessionEventConfig,projectSessionEventConfig,type ProjectSessionEventEnv,type ProjectSessionEvents} from './project-session-events.ts';
 export interface IdentityClient { clientId:string; name:string; redirects:string[]; resource:string }
 export interface DeviceSignOutPilot { subject:string; expiresAt:number }
@@ -177,7 +177,7 @@ export async function identityProxy(request:Request,config:IdentityConfig,migrat
     }catch{return json({error:'IDENTITY_UNAVAILABLE'},503);}
     try{
       if(!await processAccountDeletion(deletion,Date.now(),account.id))return json({pending:true},202);
-    }catch{return json({pending:true},202);}
+    }catch(error){warnAccountDeletionRetry(error);return json({pending:true},202);}
     const projectSessionsEnded=await deliverProjectRevocations(deletion.projects,account.id).catch(()=>false);
     const response=json({success:true,projectSessionsEnded});
     for(const name of [NEON_AUTH_SESSION_COOKIE_NAME,NEON_AUTH_SESSION_DATA_COOKIE_NAME,SESSION_COOKIE])response.headers.append('set-cookie',cookie(name,'',0));
