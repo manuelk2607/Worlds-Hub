@@ -12,7 +12,13 @@ Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
 Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration
 behält den Schutz vor verspäteten Nachweisen bereits gelöschter Konten bei.
 97 Tests, Typprüfung, Lint, Build, Artefaktprüfung und Worker-Trockenlauf
-bestanden. Die öffentliche Löschroute bleibt geschlossen.
+bestanden. Chromium bei 1440 px in DE und WebKit bei 320 px in EN prüften
+mit Testkonten den Abbruch und die veraltete Bestätigung.
+`cc4623a` läuft als Worker `fce6b3e2-86a7-4e60-a715-ae6506af9c69`.
+Der [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/47073897904)
+bestand inklusive Audit und Produktions-Smoke-Test. Ein separater Live-Abruf
+bestätigte den aktualisierten Browser-Code, die geschlossene Löschroute
+(HTTP 404, `no-store`) und den Google-Tag auf beiden Startseiten.
 
 Vier von ursprünglich 20 Altprofilen sind verknüpft. Sieben können ihre
 Inhaber weiterhin selbst übernehmen. Neun Altprofile ohne nachweisbaren
