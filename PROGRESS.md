@@ -64,9 +64,10 @@ behält seine ID, Spielfortschritte und persönliche Hugging-Face-Verbindung.
 291 Unit-Tests, ein optionaler Skip sowie Chromium, WebKit, Typprüfung,
 Build und Cloudflare-Trockenlauf wurden lokal geprüft. Die
 [GitHub-Matrix](https://github.com/manuelk2607/Slop_Urself/actions/runs/47010629658)
-läuft. Keine neue Migration oder Produktionsveröffentlichung.
+bestand mit Chromium, PostgreSQL 17, macOS WebKit und CPU-Sicherheitsprüfungen.
+Keine neue Migration oder Produktionsveröffentlichung.
 
-Der Code verlangt für die Verknüpfung die alte Sitzung, das bisherige
+Die laufende Slop-Version verlangt für die Verknüpfung die alte Sitzung, das bisherige
 Passwort und eine frisch bestätigte Worlds-Anmeldung. Die Hub-Detailseiten
 beschreiben die tatsächlichen Schritte auf Deutsch und Englisch. Die
 produktive Slop-Konfiguration bestätigte Worlds-Übergang, persönliche
