@@ -42,21 +42,17 @@ Produktiv bestätigt sind die Datenbankbestände, der Music-Katalog und der
 Slop-Anmeldestart. Dafür war kein Worker-Upload erforderlich.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
 
-Für IT-Worlds ist die ausschließliche Worlds-Anmeldung zum Lernstand
-geprüft. Die lokale Anmeldung dient nach Worlds-Anmeldung nur noch der
-Übernahme des verbleibenden Altprofils. Auch ein vorher angeforderter
-Rücksetzlink bleibt nutzbar. Es gibt keine Datenbankmigration. 141 lokale
-Tests, DE/EN-Browserprüfung und Veröffentlichungstrockenlauf bestanden.
-Der [IT-Worlds-Entwurf](https://github.com/manuelk2607/IT-Worlds/pull/1)
-enthält `f9f4988`. Die [GitHub-Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/46956801353)
-bestand. Der produktive Status bietet den alten Anmeldeweg noch an.
-Die Cloudflare-Sitzung ist abgelaufen. Die neue Freigabe steht aus.
-`72f6f77` ergänzt die Live-Prüfung beim Upload. Sie unterscheidet den
-bisherigen Worker von der neuen Anmeldung anhand des öffentlichen Status und
-des gesperrten alten Sitzungsendpunkts. 142 Tests, Typprüfung, Build, SEO,
-interne Links und der Trockenlauf bestanden. Elf Tests wurden übersprungen.
-Der bisherige Produktionsstand wurde vom neuen Prüfschritt erwartungsgemäß
-abgewiesen. Es wurde kein Worker veröffentlicht.
+IT-Worlds verwendet seit dem 03.12. produktiv ausschließlich Worlds für den
+Lernstand. Das bisherige Konto dient nur als Eigentumsnachweis. Ein bereits
+angeforderter Rücksetzlink bleibt nutzbar. `72f6f77` läuft als Worker
+`634a8044-9181-4a6a-b6fc-b0e70fcef7d9`, Rücknahme `829c21a6-f3fc-4249-9791-4a196195d212`.
+Live bestätigt sind DE/EN-Anmeldestart mit PKCE, geschlossener alter
+Anmeldeweg, der Abmeldeempfänger und 528 öffentliche Sitemap-Seiten. Vor
+dem Upload gab es keine aktive Sitzung eines unverknüpften Altprofils. Die
+Datenbank enthält 17 Lernfortschrittszeilen. Der Inhaber des verknüpften
+Profils bestätigte alle drei bisherigen Lernfortschritte nach der Umstellung.
+142 Tests, Typprüfung, Build und Trockenlauf bestanden, elf Tests übersprungen.
+Keine Schemamigration. [GitHub-Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/47216156783)
 
 Der [Sprachwelten-Entwurf](https://github.com/manuelk2607/Sprachwelten/pull/1)
 `e18c631` beschränkt die bisherige Anmeldung auf die Profilübernahme.
@@ -111,26 +107,27 @@ Hub-Worker `09a362c8-f10b-4ee7-a801-d46995bdcfd1`. Live bestätigt sind die
 beiden aktualisierten Kontohinweise und der erhaltene Google-Tag auf beiden
 Startseiten. [Hub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46889525263)
 
-Slop Urself bietet den bisherigen Anmeldeweg für die vier noch offenen
-passwortgeschützten Profile in „Vorhandenes Slop-Profil übernehmen“ an.
-Der [Slop-Entwurf](https://github.com/manuelk2607/Slop_Urself/pull/1)
-`4efc401` verlegt die Übernahme hinter eine frische Worlds-Anmeldung. Der
-bisherige Endpunkt stellt keine neue lokale Sitzung aus. Gültige bestehende
-Sitzungen laufen bis zu ihrem ursprünglichen Ablauf. Das vorhandene Profil
-behält seine ID, Spielfortschritte und persönliche Hugging-Face-Verbindung.
-291 Unit-Tests, ein optionaler Skip sowie Chromium, WebKit, Typprüfung,
-Build und Cloudflare-Trockenlauf wurden lokal geprüft. Die
-[GitHub-Matrix](https://github.com/manuelk2607/Slop_Urself/actions/runs/47010629658)
-bestand mit Chromium, PostgreSQL 17, macOS WebKit und CPU-Sicherheitsprüfungen.
-Der Entwurf enthält seit `241e101` auch den aktuellen Stand von `main` mit
-den Wan-Änderungen. Der SSO-Diff blieb gleich. Die
-[Prüfung des kombinierten Stands](https://github.com/manuelk2607/Slop_Urself/actions/runs/47129543165)
-bestand mit Chromium, PostgreSQL 17, macOS-WebKit und CPU-Sicherheitsprüfungen.
-Keine neue Migration oder Produktionsveröffentlichung.
+Slop Urself verwendet produktiv ausschließlich Worlds für neue Anmeldungen.
+Die vier offenen passwortgeschützten Profile können ihre Inhaber nach einer
+frischen Worlds-Anmeldung weiter übernehmen. Spieler-ID, Spieldaten und
+persönliche Hugging-Face-Verbindung bleiben bei dieser Zuordnung erhalten.
+Gültige bestehende Sitzungen laufen bis zu ihrem ursprünglichen Ablauf.
+Das bereits veröffentlichte `604f35f` läuft als Worker
+`010325c5-87b5-45dc-9ad7-bfde681c6f00`. Das Release-Protokoll bestätigt
+18 Produktionsprüfungen, HTTP 409 ohne neues Sitzungscookie beim alten
+Anmeldeversuch sowie Lobby, Statistik und Archiv beim verknüpften Profil.
+Der unabhängige Live-Abruf bestätigt Version, persönliche HF-Pflicht und
+aktive Generierungssperre. Keine erneute Veröffentlichung oder Migration.
+[GitHub-Prüfung](https://github.com/manuelk2607/Slop_Urself/actions/runs/47131826175)
 
-Die laufende Slop-Version verlangt für die Verknüpfung die alte Sitzung, das bisherige
-Passwort und eine frisch bestätigte Worlds-Anmeldung. Die Hub-Detailseiten
-beschreiben die tatsächlichen Schritte auf Deutsch und Englisch. Die
+Die Hub-Detailseiten zeigen auf Deutsch und Englisch den aktuellen
+Übernahmeweg für IT-Worlds und Slop Urself nach der Worlds-Anmeldung.
+97 Hub-Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
+Die befristete Cloudflare-Anmeldung für beide Projekt-Worker wurde beendet.
+
+Der vorherige Slop-Release verlangte für die Verknüpfung die alte Sitzung,
+das bisherige Passwort und eine frisch bestätigte Worlds-Anmeldung. Die
+damaligen Hub-Texte beschrieben diese Schritte auf Deutsch und Englisch. Die
 produktive Slop-Konfiguration bestätigte Worlds-Übergang, persönliche
 Hugging-Face-Pflicht und aktive Generierungssperre. Keine Änderung am
 Slop-Worker oder an seinen Profildaten.
