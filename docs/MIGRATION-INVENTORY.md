@@ -1,5 +1,21 @@
 # Kontenübernahme: tatsächlicher Bestand und Freigabegrenzen
 
+## Produktiver Abgleich am 09.12.2026
+
+Lesende Summenabfragen bestätigten weiter vier übernommene Altprofile und
+sieben selbst übernehmbare Altprofile aus dem Bestand unten. Slop Urself
+enthält zusätzlich ein seit dem 03.12. angelegtes, verknüpftes Profil.
+IT-Worlds enthält 17 Lernfortschrittszeilen. Slop Urself enthält 15
+Spielerzeilen, vier Runden, zwei Stimmen und vier Video-Historienzeilen.
+
+Music-Worlds enthält weiterhin 16 Beiträge. Acht wurden ohne Quellautor
+importiert. Acht stammen laut Beitragsereignis aus der Redaktion und
+verloren ihren lokalen Autorverweis bei der genehmigten Bereinigung.
+Die Herkunft bleibt anhand der Import- und Beitragsereignisse belegt.
+
+Die Neon-API bestätigt für beide zum 09.12. befristeten Sicherungszweige
+HTTP 404. Sie stehen für eine Wiederherstellung nicht mehr zur Verfügung.
+
 ## Freigegebene Bereinigung am 02.12.2026
 
 | Projekt | Verknüpfte Altprofile | Selbst übernehmbar | Entfernt |
@@ -24,7 +40,7 @@ Löschung. Ein unabhängiger lesender Produktionsabruf bestätigte das Ergebnis.
 | Music-Worlds | `br-snowy-flower-b98kx419` | `0/23F8D68` |
 | Slop Urself | `br-twilight-brook-b12eodwv` | `0/422B998` |
 
-Beide Sicherungszweige laufen am 09.12.2026 um 00:00 UTC ab. Lokale
+Beide Sicherungszweige waren bis zum 09.12.2026 um 00:00 UTC befristet. Lokale
 PostgreSQL-Tests prüften die Sperre bei aktiver Sitzung oder jüngerer
 Spielaktivität und die Wiederherstellung der einzelnen Profilzeilen mit
 denselben IDs. Bei Music wird dazu die ursprüngliche Autorenzuordnung aus

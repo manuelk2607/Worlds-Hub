@@ -75,6 +75,12 @@ Autorenzuordnung. Slop Urself behält die vollständige Spiel- und Videohistorie
 Produktiv bestätigt sind die Datenbankbestände, der Music-Katalog und der
 Slop-Anmeldestart. Dafür war kein Worker-Upload erforderlich.
 [Migrationsbestand](docs/MIGRATION-INVENTORY.md)
+Am 09.12. bestätigten lesende Produktionsabfragen weiterhin vier
+übernommene und sieben selbst übernehmbare Altprofile. Slop Urself hat ein
+zusätzliches neues Worlds-Profil. Der Music-Katalog enthält weiterhin 16
+Beiträge. Bei acht ist die Redaktion im Beitragsereignis dokumentiert,
+acht wurden ohne Quellautor importiert. Die beiden befristeten Neon-Sicherungen
+vom 02.12. sind abgelaufen.
 
 IT-Worlds verwendet seit dem 03.12. produktiv ausschließlich Worlds für den
 Lernstand. Das bisherige Konto dient nur als Eigentumsnachweis. Ein bereits
@@ -182,8 +188,8 @@ bestand inklusive Typprüfung, Lint, Tests, Build und Abhängigkeitsprüfung.
 Der unabhängige Live-Abruf bestätigte beide Übersetzungen, die passenden
 Slop-Links und den Google-Bestätigungstag auf beiden Startseiten.
 
-Am 02.12. lagen alle fünf Neon-Projekte unter einer CU-Stunde in der neuen
-Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
+Am 09.12. lagen alle fünf Neon-Projekte bei höchstens 6,46 CU-Stunden in der
+laufenden Monatsperiode. Die Neon-API bestätigt den Free-Tarif. Der
 [Kostenstand](docs/COSTS.md) enthält den gemessenen Projektverbrauch und
 kennzeichnet die älteren Cloudflare- und GitHub-Abrechnungswerte.
 
