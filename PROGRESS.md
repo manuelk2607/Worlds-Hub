@@ -51,6 +51,8 @@ befristete Cloudflare-Zielkennung und behält den Projektschlüssel. Die
 unvereinbaren Freigabemodi und die Schließung wurden lokal simuliert.
 98 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden. Die Route
 bleibt geschlossen, bis der einzelne Wiederholungsversuch freigegeben ist.
+Der [GitHub-Lauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48401518284)
+für `ab9adca` bestand inklusive Abhängigkeitsprüfung ohne Veröffentlichung.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
