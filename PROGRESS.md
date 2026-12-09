@@ -40,9 +40,8 @@ Testziels aus GitHub und Cloudflare läuft Worker
 HTTP 404. Der Auftrag bleibt gespeichert und wird bei geschlossener Route
 nicht erneut ausgelöst. Die neue lokale Diagnose protokolliert nur Phase
 und HTTP-Status der fehlgeschlagenen Neon-Anfrage. 98 Tests, Typprüfung,
-Lint, Build und Artefaktprüfung bestanden. Die neue Diagnose wurde noch
-nicht veröffentlicht. Als Nächstes den Provider-Status gezielt erfassen,
-bevor dieselbe Löschung erneut versucht wird.
+Lint, Build und Artefaktprüfung bestanden. Der gezielte Wiederholungsversuch
+steht noch aus.
 
 Am 09.12. wurde die Anzeige des Fehlercodes auf das angemeldete Testkonto
 beschränkt. Die öffentliche Antwort enthält weiterhin nur den Status des
@@ -53,6 +52,8 @@ unvereinbaren Freigabemodi und die Schließung wurden lokal simuliert.
 bleibt geschlossen, bis der einzelne Wiederholungsversuch freigegeben ist.
 Der [GitHub-Lauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48401518284)
 für `ab9adca` bestand inklusive Abhängigkeitsprüfung ohne Veröffentlichung.
+Die Diagnose ist im späteren Sitemap-Release enthalten. Die Löschroute
+lieferte nach dessen Upload weiterhin HTTP 404.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
@@ -494,14 +495,20 @@ bestätigte Inhaberschaft. Die öffentliche Sitemap lieferte HTTP 200 mit zehn
 kanonischen URLs. Googles URL-Live-Test bestätigte den Abruf. Der
 [Sitemap-Bericht](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 zeigte für den vorherigen Abruf noch einen Fehler. Google hat die erneute
-Einreichung bestätigt. Die Verarbeitung und Indexierung stehen aus.
+Einreichung bestätigt. Der Bericht zeigte noch keine verarbeitete Sitemap.
 Am 09.12. zeigte Search Console genau eine indexierte URL, die deutsche
 Startseite `/`, zuletzt gecrawlt am 02.12. Der Sitemap-Bericht meldete
 weiterhin „Konnte nicht abgerufen werden“. Der öffentliche GET-Abruf
 lieferte zehn gültige URLs mit Sprachverweisen. Eine HEAD-Anfrage lieferte
 HTTP 404. Der Worker beantwortet HEAD für Sitemap und robots.txt jetzt
-lokal mit korrektem Medientyp und ohne Inhalt. 99 Tests, Typprüfung, Lint,
-Build und Artefaktprüfung bestanden.
+mit korrektem Medientyp und ohne Inhalt. 99 Tests, Typprüfung, Lint, Build
+und Artefaktprüfung bestanden. `adf8897` läuft als Worker
+`3b6ce958-850e-4cc6-8a3c-6832f943bcab`. Beide öffentlichen Abrufmethoden,
+der Google-Tag auf beiden Startseiten und die geschlossene Löschroute
+sind live bestätigt. [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48403304210)
+Google bestätigte am 09.12. die erneute Einreichung nach der Korrektur.
+Der Sitemap-Bericht weist weiterhin einen Abruffehler aus. Ob die frühere
+HEAD-Antwort die Ursache war, bleibt offen.
 Erster Upload aus `1a71e7e` als Worker `39382b6c-db56-4e35-884d-64cf151be218`.
 Der unmittelbare GitHub-Livecheck las noch die vorige `robots.txt`.
 Nach dem Upload bestätigte der direkte Abruf die neuen Regeln und 14
