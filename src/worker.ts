@@ -32,7 +32,7 @@ function secure(response:Response,privatePage:boolean,nonce:string,varyLanguage:
  if(privatePage){headers.set('Cache-Control','no-store');headers.set('X-Robots-Tag','noindex, nofollow');}else headers.set('Cache-Control','public, max-age=0, must-revalidate');
  return new Response(response.body,{status:response.status,headers});
 }
-const text=(body:string,type:string,status=200)=>new Response(body,{status,headers:{'Content-Type':type+'; charset=utf-8'}});
+const text=(body:string|null,type:string,status=200)=>new Response(body,{status,headers:{'Content-Type':type+'; charset=utf-8'}});
 const redirect=(location:string,cookie?:string)=>new Response(null,{status:302,headers:{location,...(cookie?{'set-cookie':cookie}:{})}});
 const pageLocale=(request:Request,match:ReturnType<typeof matchRoute>):Locale=>match?.locale??(new URL(request.url).pathname.startsWith('/en/')?'en':requestLocale(request));
 
@@ -82,10 +82,13 @@ export default {
   if(path==='/styles.css'&&request.method==='GET')return finish(text(css+identityCss,'text/css'));
   if(path==='/client.js'&&request.method==='GET')return finish(text(clientScript,'text/javascript'));
   if(path==='/favicon.svg'&&request.method==='GET')return finish(text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f7f7f2"/><rect x="8" y="8" width="10" height="10" rx="3" fill="#ac95d2"/><rect x="22" y="8" width="10" height="10" rx="3" fill="#dba677"/><rect x="8" y="22" width="10" height="10" rx="3" fill="#8faec3"/><rect x="22" y="22" width="10" height="10" rx="3" fill="#9fb681"/></svg>','image/svg+xml'));
-  if(path==='/robots.txt'&&request.method==='GET'){
-   return finish(text(env.PUBLIC_INDEXING==='true'?`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n','text/plain'));
+  const head=request.method==='HEAD';
+  if(path==='/robots.txt'&&(request.method==='GET'||head)){
+   const rules=env.PUBLIC_INDEXING==='true'?`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n';
+   return finish(text(head?null:rules,'text/plain'));
   }
-  if(path==='/sitemap.xml'&&request.method==='GET'){
+  if(path==='/sitemap.xml'&&(request.method==='GET'||head)){
+   if(head)return finish(text(null,'application/xml'));
    const urls=env.PUBLIC_INDEXING==='true'?publicRouteIds.flatMap(id=>locales.map(language=>`<url><loc>${escapeHtml(origin+route(id,language))}</loc><xhtml:link rel="alternate" hreflang="de" href="${escapeHtml(origin+route(id,'de'))}"/><xhtml:link rel="alternate" hreflang="en" href="${escapeHtml(origin+route(id,'en'))}"/><xhtml:link rel="alternate" hreflang="x-default" href="${escapeHtml(origin+route(id,'de'))}"/></url>`)).join(''):'';
    return finish(text(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`,'application/xml'));
   }

@@ -495,6 +495,13 @@ kanonischen URLs. Googles URL-Live-Test bestätigte den Abruf. Der
 [Sitemap-Bericht](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 zeigte für den vorherigen Abruf noch einen Fehler. Google hat die erneute
 Einreichung bestätigt. Die Verarbeitung und Indexierung stehen aus.
+Am 09.12. zeigte Search Console genau eine indexierte URL, die deutsche
+Startseite `/`, zuletzt gecrawlt am 02.12. Der Sitemap-Bericht meldete
+weiterhin „Konnte nicht abgerufen werden“. Der öffentliche GET-Abruf
+lieferte zehn gültige URLs mit Sprachverweisen. Eine HEAD-Anfrage lieferte
+HTTP 404. Der Worker beantwortet HEAD für Sitemap und robots.txt jetzt
+lokal mit korrektem Medientyp und ohne Inhalt. 99 Tests, Typprüfung, Lint,
+Build und Artefaktprüfung bestanden.
 Erster Upload aus `1a71e7e` als Worker `39382b6c-db56-4e35-884d-64cf151be218`.
 Der unmittelbare GitHub-Livecheck las noch die vorige `robots.txt`.
 Nach dem Upload bestätigte der direkte Abruf die neuen Regeln und 14

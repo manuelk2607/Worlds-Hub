@@ -50,6 +50,16 @@ for(const path of paths){
   if(path==='/sitemap.xml'){assert.equal((body.match(/<loc>/g)??[]).length,10);assert.equal((body.match(/hreflang="en"/g)??[]).length,10);assert.doesNotMatch(body,/\/(konto|account|auth|admin|rooms)(\/|<)/);assert.ok(body.includes(origin));}
   console.log('PASS '+path);
 }
+const sitemapHead=()=>fetch(origin+'/sitemap.xml',{method:'HEAD',redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
+let sitemapMetadata=await sitemapHead();
+for(let attempt=0;attempt<4&&sitemapMetadata.status===404;attempt++){
+  await delay(3000);
+  sitemapMetadata=await sitemapHead();
+}
+assert.equal(sitemapMetadata.status,200,'HEAD /sitemap.xml');
+assert.match(sitemapMetadata.headers.get('content-type')??'',/^application\/xml\b/);
+assert.equal(sitemapMetadata.body,null);
+console.log('PASS HEAD /sitemap.xml');
 const missing=await fetch(origin+'/definitely-not-a-page',{redirect:'manual'});assert.equal(missing.status,404);
 const auth=await fetch(origin+'/auth/login?next=%2Fen%2Faccount&ui_locales=en',{method:'POST',headers:{origin},redirect:'manual'});assert.equal(auth.status,303);assert.match(auth.headers.get('x-robots-tag')!,/noindex/);const target=new URL(auth.headers.get('location')!);assert.equal(target.origin,'https://ep-bold-boat-batl101c.neonauth.c-8.eu-central-1.aws.neon.tech');assert.equal(target.searchParams.get('code_challenge_method'),'S256');assert.equal(target.searchParams.get('redirect_uri'),origin+'/auth/callback');assert.equal(target.searchParams.get('ui_locales'),'en');assert.match(auth.headers.get('set-cookie')!,/HttpOnly/);const invalidCallback=await fetch(origin+'/auth/callback?code=not-issued&state=not-issued');assert.equal(invalidCallback.status,400);
 for(const path of ['/identity/login?ui_locales=en','/api/identity/get-session']){const response=await fetch(origin+path,{redirect:'manual'});assert.equal(response.status,200);assert.match(response.headers.get('x-robots-tag')!,/noindex/);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.text();if(path.endsWith('get-session'))assert.deepEqual(JSON.parse(body),{user:null,session:null});else{assert.match(body,/worlds-identity-csrf/);assert.match(body,/<html lang="en"/);}}
