@@ -146,7 +146,7 @@ Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter
 Gastsitzung und separater Worlds-Sitzung bestand in bestehender QA. Live
 bestätigt sind der gesperrte Gastweg, die Worlds-Anmelderoute und der
-anonyme Zugriffsschutz. `6afa2ae` läuft als Worker
+anonyme Zugriffsschutz. `6afa2ae` lief als Worker
 `5e34ad1c-aa11-4d1c-991e-064358ac60de`.
 [Music-Worlds-Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/46888919480)
 Die Hub-Detailseiten weisen in DE und EN auf den jetzt geltenden Weg hin.
@@ -154,6 +154,12 @@ Die Hub-Detailseiten weisen in DE und EN auf den jetzt geltenden Weg hin.
 Hub-Worker `09a362c8-f10b-4ee7-a801-d46995bdcfd1`. Live bestätigt sind die
 beiden aktualisierten Kontohinweise und der erhaltene Google-Tag auf beiden
 Startseiten. [Hub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/46889525263)
+Der spätere Music-Worlds-Release `4f02ff9` ist als Worker
+`4473bd70-2e52-41c9-9ad4-32fe2649534e` dokumentiert. Die Prüfung am 09.12.
+bestätigte den exakten Commit, DE/EN, die separate Sprachaktualisierung und
+weiterhin ausschließliche Worlds-Anmeldung. Der Release prüfte auch den
+Erhalt von Formularen, Spieleinstellungen und späten Profilantworten.
+[Music-Worlds-Sprachrelease](https://github.com/manuelk2607/Music-Worlds/actions/runs/47006425299)
 
 Slop Urself verwendet produktiv ausschließlich Worlds für neue Anmeldungen.
 Die vier offenen passwortgeschützten Profile können ihre Inhaber nach einer
