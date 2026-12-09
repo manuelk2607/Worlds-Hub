@@ -154,9 +154,10 @@ administrator session. It requires `IDENTITY_DELETION_NEON_KEY` as an encrypted
 Worker secret plus `IDENTITY_DELETION_NEON_PROJECT` and
 `IDENTITY_DELETION_NEON_BRANCH`. The worker confirms the branch and exact
 Managed Better Auth issuer through Neon before sending the bound account ID.
-It rejects redirects, unconfirmed removal, and combinations of the two kinds of
-credential. Both modes retain the existing target, CSRF, password proof and
-project receiver checks.
+It uses the Worker runtime's `manual` redirect handling and rejects redirect
+responses, unconfirmed removal, and mixed credential configurations. Both
+modes retain the existing target, CSRF, password proof and project receiver
+checks.
 
 After the separate authorization for this key and target, use the existing
 `account_deletion_pilot` workflow input with `use_neon_deletion_key=true` and

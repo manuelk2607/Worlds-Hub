@@ -55,6 +55,22 @@ für `ab9adca` bestand inklusive Abhängigkeitsprüfung ohne Veröffentlichung.
 Die Diagnose ist im späteren Sitemap-Release enthalten. Die Löschroute
 lieferte nach dessen Upload weiterhin HTTP 404.
 
+Der freigegebene Wiederholungsversuch vom 09.12. lief bis 21:11:11 UTC nur
+für das vorhandene Testkonto. Vor dem Versuch wurden der D1-Zeitpunkt
+`2026-12-09T21:02:00Z` und der Neon-Zeitpunkt `2026-12-09T21:03:11.040Z`
+mit WAL `0/2D1E758` erfasst. Der Browser meldete `NEON_INTEGRATION` ohne
+HTTP-Status. Neon bestätigte weiterhin Zielkonto und Sitzung. Der Worker
+erreichte die Löschanfrage nicht.
+[GitHub-Pilot](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48404659715)
+
+Ein lokaler Lauf mit Cloudflares Worker-Laufzeit reproduzierte den Fehler:
+`redirect: 'error'` wirft dort vor dem Netzwerkaufruf. Der korrigierte Client
+verwendet `redirect: 'manual'` und weist Weiterleitungen sowohl bei der
+Integrationsprüfung als auch bei der Löschung ab. Ein lesender Lauf mit dem
+gebündelten Client und einem synthetischen Schlüssel erreichte Neon und
+erhielt erwartungsgemäß HTTP 401. 99 Tests, Typprüfung, Lint, Build und
+Artefaktprüfung bestanden.
+
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
 Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration

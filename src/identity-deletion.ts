@@ -95,7 +95,8 @@ export function neonDeletionClient(env: IdentityDeletionEnv, issuer: string) {
   const headers = { authorization: `Bearer ${key}`, accept: 'application/json' };
   async function providerRequest(url: string, method: 'GET' | 'DELETE') {
     try {
-      return await fetch(url, { method, headers, redirect: 'error', signal: AbortSignal.timeout(8000) });
+      // Workers supports manual redirects. Both callers reject redirect statuses.
+      return await fetch(url, { method, headers, redirect: 'manual', signal: AbortSignal.timeout(8000) });
     } catch {
       throw new NeonDeletionFailure(method === 'GET' ? 'integration' : 'delete-user');
     }

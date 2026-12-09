@@ -63,15 +63,17 @@ test('Neon deletion verifies the configured branch and separates the pilot from 
   const calls: string[] = [];
   const targets: string[] = [];
   let branch = 'br-unrelated';
+  let configurationRedirect = false;
   let deleteStatus = 404;
   const endpoint = 'https://console.neon.tech/api/v2/projects/project-fixture/branches/br-fixture/auth';
   t.mock.method(globalThis, 'fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
     const request = new Request(input, init);
     assert.equal(request.headers.get('authorization'), `Bearer ${env.IDENTITY_DELETION_NEON_KEY}`);
-    assert.equal(request.redirect, 'error');
+    assert.equal(request.redirect, 'manual');
     calls.push(request.method);
     if (request.method === 'GET') {
       assert.equal(request.url, endpoint);
+      if (configurationRedirect) return new Response(null, { status: 307, headers: { location: 'https://other.invalid/auth' } });
       return Response.json({ auth_provider: 'better_auth', branch_id: branch, base_url: issuer });
     }
     assert.equal(request.method, 'DELETE');
@@ -85,14 +87,20 @@ test('Neon deletion verifies the configured branch and separates the pilot from 
   await assert.rejects(deletion.remove(owner), /does not match the Neon branch/);
   assert.deepEqual(calls, ['GET']);
   branch = 'br-fixture';
+  configurationRedirect = true;
+  await assert.rejects(deletion.remove(owner), { phase: 'integration', httpStatus: 307 });
+  assert.deepEqual(calls, ['GET', 'GET']);
+  configurationRedirect = false;
   await assert.rejects(deletion.remove(owner), { message: 'Provider deletion was not confirmed', phase: 'delete-user', httpStatus: 404 });
+  deleteStatus = 307;
+  await assert.rejects(deletion.remove(owner), { phase: 'delete-user', httpStatus: 307 });
   deleteStatus = 202;
   await assert.rejects(deletion.remove(owner), /deletion was not confirmed/);
   deleteStatus = 204;
   await deletion.remove(owner);
   await publicDeletion.remove(control);
-  assert.deepEqual(calls, ['GET', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE']);
-  assert.deepEqual(targets, [owner, owner, owner, control]);
+  assert.deepEqual(calls, ['GET', 'GET', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE', 'GET', 'DELETE']);
+  assert.deepEqual(targets, [owner, owner, owner, owner, control]);
 });
 
 test('deletion retry diagnostics expose only a provider stage and HTTP status', t => {
