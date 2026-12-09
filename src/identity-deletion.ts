@@ -71,6 +71,12 @@ export class NeonDeletionFailure extends Error {
   }
 }
 
+export function accountDeletionDiagnostic(error: unknown) {
+  if (!(error instanceof NeonDeletionFailure)) return 'HUB_DELETION';
+  const phase = error.phase === 'integration' ? 'NEON_INTEGRATION' : 'NEON_DELETE_USER';
+  return error.httpStatus === undefined ? phase : `${phase} HTTP ${error.httpStatus}`;
+}
+
 export function warnAccountDeletionRetry(error: unknown) {
   const marker = 'Identity deletion job needs a retry';
   if (error instanceof NeonDeletionFailure) {

@@ -266,6 +266,7 @@
   "error.deviceSignOutPartial": "Your Hub sessions have ended. The sign-in service has yet to confirm that all devices were signed out.",
   "status.identityExported": "Your Worlds identity data is ready to download.",
   "status.deletionPending": "Your deletion request has been received and is still being processed.",
+  "status.deletionPilotPending": "Your deletion request has been received and is still being processed. Test diagnostic {diagnostic}.",
   "status.accountDeleted": "Your Worlds account was deleted. Your Worlds sessions have ended.",
   "status.accountDeletedProjectPending": "Your Worlds account was deleted. Some worlds have yet to confirm their sign-out.",
   "identity.changePassword": "Change password",

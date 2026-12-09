@@ -164,9 +164,16 @@ After the separate authorization for this key and target, use the existing
 `IDENTITY_DELETION_NEON_KEY` as repository secrets. Deployment verifies the
 key against the pinned production branch before uploading the Worker. Do not
 leave temporary administrator secrets in the Worker when changing providers.
-Close the pilot with a standard deployment and check that the route returns
-404. Remove its target and Neon bindings from the Worker and its temporary
-repository secrets, or revoke the key immediately if the check fails.
+Close the pilot with `deploy=true` and `close_account_deletion_pilot=true`.
+The workflow disables deletion, checks HTTP 404, removes the pilot target
+from the Hub Worker, and runs its production checks. Remove the matching
+temporary GitHub secret. The approved project key stays encrypted in both
+services. If the key is suspected of exposure, revoke it and remove both
+stored copies.
+
+For a single approved diagnostic retry, set its expiry within the ten-minute
+retry interval. This allows one attempt with the existing job. Only the
+verified pilot identity sees the failure phase and an available HTTP status.
 
 The Hub saves its pseudonymous receipt marker as soon as the provider confirms
 removal. If later Hub cleanup fails, the job resumes from that marker and does

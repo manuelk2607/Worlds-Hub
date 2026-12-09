@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-03 (Europe/Stockholm)
+Stand: 2026-12-09 (Europe/Stockholm)
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
@@ -43,6 +43,14 @@ und HTTP-Status der fehlgeschlagenen Neon-Anfrage. 98 Tests, Typprüfung,
 Lint, Build und Artefaktprüfung bestanden. Die neue Diagnose wurde noch
 nicht veröffentlicht. Als Nächstes den Provider-Status gezielt erfassen,
 bevor dieselbe Löschung erneut versucht wird.
+
+Am 09.12. wurde die Anzeige des Fehlercodes auf das angemeldete Testkonto
+beschränkt. Die öffentliche Antwort enthält weiterhin nur den Status des
+Löschauftrags. Der Schließschritt des Workflows prüft HTTP 404, entfernt die
+befristete Cloudflare-Zielkennung und behält den Projektschlüssel. Die
+unvereinbaren Freigabemodi und die Schließung wurden lokal simuliert.
+98 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden. Die Route
+bleibt geschlossen, bis der einzelne Wiederholungsversuch freigegeben ist.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
@@ -120,6 +128,10 @@ läuft weiterhin die Rücknahmeversion.
 Der [GitHub-Lauf](https://github.com/manuelk2607/Sprachwelten/actions/runs/47215620543)
 für `e19b275` bestand beide Browser-Suiten. Die produktive Prüfung bestätigt
 weiterhin Rücknahmeversion `98dcddf7`.
+Am 09.12. bestand auch der zweite GitHub-Lauf. Nach Ablauf des alten
+temporären Ordners wurde das Paket aus demselben Commit frisch gebaut und
+im Trockenlauf geprüft. Die Sprachwelten-README enthält den wiederholbaren
+Terminalablauf einschließlich der erneuten Cloudflare-Anmeldung.
 
 Music-Worlds verwendet seit dem 02.12. in Produktion ausschließlich die
 Worlds-Anmeldung. Der Gastweg ist gesperrt. Der Test mit gültiger alter

@@ -32,6 +32,10 @@ on:
         description: Enable public account deletion after approval and successful Neon pilot
         type: boolean
         default: false
+      close_account_deletion_pilot:
+        description: Close the account deletion pilot and remove its target secret from the Worker
+        type: boolean
+        default: false
       google_site_verification:
         description: Optional public content value from the Worlds Hub Search Console HTML tag
         type: string
@@ -66,7 +70,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: test -n "$CLOUDFLARE_API_TOKEN" || { echo 'Missing repository secret CLOUDFLARE_API_TOKEN'; exit 1; }
       - name: Validate deployment selection
-        if: inputs.deploy || inputs.initialize_identity_secret || inputs.device_sign_out_pilot || inputs.device_sign_out_production || inputs.account_deletion_pilot || inputs.use_neon_deletion_key || inputs.account_deletion_production || inputs.google_site_verification != ''
+        if: inputs.deploy || inputs.initialize_identity_secret || inputs.device_sign_out_pilot || inputs.device_sign_out_production || inputs.account_deletion_pilot || inputs.use_neon_deletion_key || inputs.account_deletion_production || inputs.close_account_deletion_pilot || inputs.google_site_verification != ''
         env:
           DEPLOY: ${{ inputs.deploy }}
           INITIALIZE_IDENTITY_SECRET: ${{ inputs.initialize_identity_secret }}
@@ -75,6 +79,7 @@ jobs:
           DELETION_PILOT: ${{ inputs.account_deletion_pilot }}
           USE_NEON_DELETION_KEY: ${{ inputs.use_neon_deletion_key }}
           DELETION_PRODUCTION: ${{ inputs.account_deletion_production }}
+          CLOSE_DELETION_PILOT: ${{ inputs.close_account_deletion_pilot }}
         shell: bash
         run: |
           test "$DEPLOY" = true
@@ -90,10 +95,13 @@ jobs:
           if [ "$USE_NEON_DELETION_KEY" = true ]; then
             test "$DELETION_PILOT" = true
           fi
-          if [ "$DELETION_PRODUCTION" = true ]; then
+          if [ "$DELETION_PRODUCTION" = true ] || [ "$CLOSE_DELETION_PILOT" = true ]; then
             test "$PILOT" = false
             test "$DELETION_PILOT" = false
             test "$INITIALIZE_IDENTITY_SECRET" = false
+          fi
+          if [ "$CLOSE_DELETION_PILOT" = true ]; then
+            test "$DELETION_PRODUCTION" = false
           fi
       - name: Initialize identity secret only when explicitly requested
         if: inputs.deploy && inputs.initialize_identity_secret
@@ -131,6 +139,20 @@ jobs:
           WORLDS_SESSION_EVENT_PRIVATE_JWK: ${{ secrets.WORLDS_SESSION_EVENT_PRODUCTION_PRIVATE_JWK }}
           IDENTITY_DELETION_NEON_KEY: ${{ secrets.IDENTITY_DELETION_NEON_KEY }}
         run: npm run deploy:cloudflare -- --deletion-production
+      - name: Remove the closed deletion pilot target from the Hub Worker
+        if: inputs.deploy && inputs.close_account_deletion_pilot
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          deletion_status=$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' \
+            --request POST "$SITE_ORIGIN/api/identity/delete-account")
+          test "$deletion_status" = 404
+          hub_secrets=$(npx --no-install wrangler secret list --name worlds-hub)
+          if jq -e 'any(.[]; .name == "IDENTITY_ACCOUNT_DELETION_PILOT")' <<< "$hub_secrets" >/dev/null; then
+            npx --no-install wrangler secret delete IDENTITY_ACCOUNT_DELETION_PILOT --name worlds-hub
+          fi
+          npx --no-install wrangler secret list --name worlds-hub | jq -e 'all(.[]; .name != "IDENTITY_ACCOUNT_DELETION_PILOT")'
       - name: Verify production
         if: inputs.deploy
         env:

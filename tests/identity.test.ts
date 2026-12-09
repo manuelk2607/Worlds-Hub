@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {decodeJwt,exportJWK,generateKeyPair} from 'jose';
 import {identityConfig,identityCsrf,authorizationClient,identityProxy,limitIdentity,type IdentityConfig} from '../src/identity.ts';
+import {NeonDeletionFailure} from '../src/identity-deletion.ts';
 import {identityPage} from '../src/identity-pages.ts';
 import {sqliteD1} from './sqlite-helper.ts';
 import {D1AuthStore} from '../packages/auth/store.ts';
@@ -45,6 +46,7 @@ test('self-deletion requires confirmation and fresh password proof for the accou
  const key=await exportJWK(privateKey);
  const audience='https://world.example/auth/events/session-revoked';
  const removed:string[]=[];
+ let providerUnavailable=false;
  const deletion={
   issuer:baseUrl,db:f.binding,adminSubject:'fixture-admin',
   projects:{
@@ -52,7 +54,10 @@ test('self-deletion requires confirmation and fresh password proof for the accou
    jwk:{kty:'OKP' as const,crv:'Ed25519' as const,kid:'fixture',x:key.x!,d:key.d!},
    recipients:new Map([[audience,{fetch:async()=>new Response(null,{status:503})}]]),
   },
-  async remove(subject:string){removed.push(subject);},
+  async remove(subject:string){
+   if(providerUnavailable)throw new NeonDeletionFailure('delete-user',403);
+   removed.push(subject);
+  },
  };
  const config={...f.config,deletion};
  let sessionMatches=false,calls=0;
@@ -92,6 +97,17 @@ test('self-deletion requires confirmation and fresh password proof for the accou
  assert.deepEqual(await wrong.json(),{error:'INVALID_PASSWORD'});
  assert.equal(f.db.prepare('SELECT count(*) AS total FROM identity_deletion_jobs').get()?.total,0);
  assert.deepEqual(removed,[]);
+ providerUnavailable=true;
+ const publicPending=await identityProxy(request(confirmed),config);
+ assert.equal(publicPending.status,202);
+ assert.deepEqual(await publicPending.json(),{pending:true});
+ f.db.prepare('UPDATE identity_deletion_jobs SET next_attempt=0').run();
+ const pilotConfig={...config,deletion:{...deletion,pilot:{subject:fixtureUser.id,expiresAt:Date.now()+60_000}}};
+ const pilotPending=await identityProxy(request(confirmed),pilotConfig);
+ assert.equal(pilotPending.status,202);
+ assert.deepEqual(await pilotPending.json(),{pending:true,diagnostic:'NEON_DELETE_USER HTTP 403'});
+ providerUnavailable=false;
+ f.db.prepare('UPDATE identity_deletion_jobs SET next_attempt=0').run();
  const response=await identityProxy(request(confirmed),config);
  assert.deepEqual(await response.json(),{success:true,projectSessionsEnded:false});
  assert.deepEqual(removed,[fixtureUser.id]);

@@ -20,7 +20,7 @@ if(identityRoot){
  function show(mode:string){forms.forEach(form=>{form.hidden=form.dataset.identityForm!==mode;});root.querySelectorAll<HTMLButtonElement>('.identity-tabs button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.identityAction===mode)));clearStatus(message);}
  async function api(path:string,body?:Record<string,unknown>){
   const response=await fetch('/api/identity/'+path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json','x-worlds-identity-csrf':csrf}:{},...(body?{body:JSON.stringify(body)}:{}),signal:AbortSignal.timeout(20000)});
-  const data=await response.json() as {message?:string;error?:string;code?:string;url?:string;status?:boolean;pending?:boolean;hubSessionsRevoked?:boolean;projectSessionsEnded?:boolean;deviceSignOutAllowed?:boolean;deletionAllowed?:boolean;session?:{createdAt?:string};user?:{id:string;name?:string;email:string;emailVerified:boolean}};
+  const data=await response.json() as {message?:string;error?:string;code?:string;url?:string;status?:boolean;pending?:boolean;diagnostic?:string;hubSessionsRevoked?:boolean;projectSessionsEnded?:boolean;deviceSignOutAllowed?:boolean;deletionAllowed?:boolean;session?:{createdAt?:string};user?:{id:string;name?:string;email:string;emailVerified:boolean}};
   if(!response.ok)throw new Error(data.code??data.error??String(response.status));return data;
  }
  function navigate(url:string){const target=new URL(url,location.origin);if(target.protocol!=='https:')throw new Error('UNSAFE_REDIRECT');location.assign(target.href);}
@@ -100,7 +100,10 @@ if(identityRoot){
    }
    else if(action==='delete-account'){
     form.hidden=true;
-    if(data.pending)status(message,'status.deletionPending');
+    if(data.pending){
+     if(pilotDeletion&&data.diagnostic)status(message,'status.deletionPilotPending',{diagnostic:data.diagnostic});
+     else status(message,'status.deletionPending');
+    }
     else{
      showSignedOut();
      status(message,data.projectSessionsEnded?'status.accountDeleted':'status.accountDeletedProjectPending');

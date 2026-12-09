@@ -266,6 +266,7 @@
   "error.deviceSignOutPartial": "Deine Hub-Sitzungen wurden beendet. Der Anmeldedienst hat die Abmeldung aller Geräte noch nicht bestätigt.",
   "status.identityExported": "Deine Worlds-Identitätsdaten sind zum Download bereit.",
   "status.deletionPending": "Dein Löschauftrag ist eingegangen und wird noch verarbeitet.",
+  "status.deletionPilotPending": "Dein Löschauftrag ist eingegangen und wird noch verarbeitet. Testdiagnose {diagnostic}.",
   "status.accountDeleted": "Dein Worlds-Konto wurde gelöscht. Deine Worlds-Sitzungen wurden beendet.",
   "status.accountDeletedProjectPending": "Dein Worlds-Konto wurde gelöscht. Für einige Welten steht die Bestätigung der Abmeldung noch aus.",
   "identity.changePassword": "Passwort ändern",
