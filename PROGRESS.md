@@ -93,6 +93,17 @@ nicht starten. Reguläre Aufträge behalten ihre automatische Wiederholung.
 99 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
 Die Testfreigabe bleibt geschlossen, bis der einzelne Versuch genehmigt ist.
 
+Der genehmigte Einzeltest vom 10.12. verwendet D1-Zeitpunkt
+`2026-12-10T08:54:00Z` und Neon-Zeitpunkt `2026-12-10T08:54:12.967232Z`
+mit WAL `0/2D65318`. Vor dem Test lagen ein Zielkonto mit einer Sitzung
+und zwei weitere Konten vor. `3454a8a` wurde als befristeter Worker
+`8a58e82a-e6ea-4273-b6fa-c662d3278017` veröffentlicht.
+Der [Aktivierungslauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48509145657)
+bestand 99 Tests und Audit. Die sofortige Prüfung der Kontoseite las noch
+die Fassung ohne Testschaltfläche. Die anschließende Live-Prüfung bestand
+in beiden Sprachen. Die Kontoseitenprüfung wartet nun kurz auf den
+erwarteten Wechsel. Beide Richtungen und die Abbruchgrenze wurden simuliert.
+
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
 Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration

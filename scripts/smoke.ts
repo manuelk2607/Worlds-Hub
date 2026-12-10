@@ -71,18 +71,28 @@ const expectDeletionPilot=process.env.EXPECT_ACCOUNT_DELETION_PILOT==='true';
 const expectDeletionProduction=process.env.EXPECT_ACCOUNT_DELETION_PRODUCTION==='true';
 let accountCsrfCookie='';
 for(const language of ['de','en']){
- const settings=await fetch(origin+'/identity/account?ui_locales='+language,{redirect:'manual'});
+ const readSettings=()=>fetch(origin+'/identity/account?ui_locales='+language,{
+  redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(10000),
+ });
+ let settings=await readSettings();
+ let body=await settings.text();
+ const deletionPilotMarker=/data-identity-deletion-pilot hidden/;
+ // The previous version may still serve this page shortly after the upload.
+ for(let attempt=0;attempt<4&&settings.ok&&deletionPilotMarker.test(body)!==expectDeletionPilot;attempt++){
+  await delay(3000);
+  settings=await readSettings();
+  body=await settings.text();
+ }
  assert.equal(settings.status,200);
  assert.match(settings.headers.get('x-robots-tag')!,/noindex/);
  assert.equal(settings.headers.get('cache-control'),'no-store');
- const body=await settings.text();
  assert.ok(body.includes('<html lang="'+language+'"'));
  const account=language==='de'?'/konto':'/en/account';
  assert.ok(body.includes(`action="/auth/login?next=${encodeURIComponent(account)}&amp;ui_locales=${language}" data-auth-login`));
  assert.match(body,/data-identity-form="change-password"/);
  assert.equal(body.includes('data-i18n="identity.passwordChangeWorldsNote"'),expectProduction);
  assert.match(body,/data-identity-export/);
- if(expectDeletionPilot)assert.match(body,/data-identity-deletion-pilot hidden/);
+ if(expectDeletionPilot)assert.ok(deletionPilotMarker.test(body),`${language}: account deletion pilot is not active`);
  else if(expectDeletionProduction){
   assert.match(body,/data-identity-action="delete-account" data-identity-verified-action disabled/);
   assert.doesNotMatch(body,/data-identity-deletion-pilot/);
