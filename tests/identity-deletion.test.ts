@@ -159,7 +159,7 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   db.prepare('INSERT INTO identity_deletion_jobs (issuer,subject,requested_at,next_attempt) VALUES (?,?,?,?)').run(issuer, control, now - 1, now - 1);
   assert.equal(await processAccountDeletion(config, now), false);
   await requestAccountDeletion(config, owner, now);
-  assert.equal(await processAccountDeletion(config, expiresAt), false);
+  assert.equal(await processAccountDeletion(config, expiresAt, owner), false);
   assert.deepEqual(db.prepare('SELECT subject,next_attempt FROM identity_deletion_jobs ORDER BY next_attempt').all().map(({subject,next_attempt})=>[subject,next_attempt]), [
     [control, now - 1], [owner, now],
   ]);
@@ -202,7 +202,8 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   await requestAccountDeletion(config, owner, now);
   await requestAccountDeletion(config, owner, now + 1);
   assert.equal(await processAccountDeletion(config, now, control), false);
-  await assert.rejects(processAccountDeletion(config, now), /administration is unavailable/);
+  assert.equal(await processAccountDeletion(config, now), false);
+  await assert.rejects(processAccountDeletion(config, now, owner), /administration is unavailable/);
   assert.deepEqual(removals, []);
   assert.equal(db.prepare('SELECT COUNT(*) AS total FROM erased_identity_receipts').get()?.total, 0);
   assert.equal(await processAccountDeletion(config, now + 1, owner), false);
@@ -223,7 +224,7 @@ test('deletion confirms the exact target, recovers failed cleanup and fences lat
   // The provider may be unavailable when the Hub retries its local cleanup.
   providerRole = 'user';
   const finalAttempt = retry + 10 * 60_000;
-  assert.equal(await processAccountDeletion(config, finalAttempt, owner), true);
+  assert.equal(await processAccountDeletion({ ...config, pilot: undefined }, finalAttempt), true);
   assert.equal(await processAccountDeletion(config, finalAttempt, owner), false);
   assert.deepEqual(removals, [owner]);
   assert.deepEqual([...users], [admin, control]);

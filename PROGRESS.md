@@ -86,6 +86,13 @@ Produktionsprüfung bestanden. Der Fehler ist in der Worker-Laufzeit behoben.
 Die Löschung über den Projektschlüssel muss noch an einem freigegebenen
 Testkonto durchgängig bestätigt werden.
 
+Vor dem nächsten Einzeltest wurde eine Lücke bei der Zeitsteuerung
+geschlossen. Ein offener Testauftrag wartet auf die erneute Bestätigung
+mit dem Passwort im Browser. Der stündliche Lauf kann ihn im Testmodus
+nicht starten. Reguläre Aufträge behalten ihre automatische Wiederholung.
+99 Tests, Typprüfung, Lint, Build und Artefaktprüfung bestanden.
+Die Testfreigabe bleibt geschlossen, bis der einzelne Versuch genehmigt ist.
+
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
 Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration

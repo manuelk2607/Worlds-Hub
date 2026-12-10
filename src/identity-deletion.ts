@@ -187,8 +187,9 @@ export async function requestAccountDeletion(config: IdentityDeletion, subject: 
     VALUES (?,?,?,?) ON CONFLICT(issuer,subject) DO NOTHING`).bind(config.issuer,subject,now,now).run();
 }
 
-export async function processAccountDeletion(config: IdentityDeletion, now = Date.now(), subject?: string) {
-  const target = subject ?? config.pilot?.subject;
+export async function processAccountDeletion(config: IdentityDeletion, now = Date.now(), target?: string) {
+  // A scoped pilot requires a fresh confirmation through the account route.
+  if (config.pilot && target === undefined) return false;
   if (target !== undefined && !deletionAllows(config, target, now)) return false;
   // Keep the lock long enough for an in-flight provider request.
   const job = await config.db.prepare(`UPDATE identity_deletion_jobs SET next_attempt=?

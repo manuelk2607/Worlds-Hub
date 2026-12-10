@@ -173,8 +173,9 @@ services. If the key is suspected of exposure, revoke it and remove both
 stored copies.
 
 For a single approved diagnostic retry, set its expiry within the ten-minute
-retry interval. This allows one attempt with the existing job. Only the
-verified pilot identity sees the failure phase and an available HTTP status.
+retry interval. The test job runs only after a fresh password confirmation
+from the target account. A scheduled run cannot start a pilot job. The
+verified pilot identity can see the failure phase and an available HTTP status.
 
 The Hub saves its pseudonymous receipt marker as soon as the provider confirms
 removal. If later Hub cleanup fails, the job resumes from that marker and does
