@@ -32,7 +32,8 @@ läuft als Worker `abb81556-40b5-4980-8bb1-fb1e4ea786ae`. „Meine Beiträge“
 Altprofil hat 79 sichtbare Spielbeiträge, keine Lernbeiträge und einen
 bereits gelöschten Beitrag. Lokal bestanden 241 Tests und vier gezielte
 Browserfälle. Live lief der neue Browsercode. Anonyme Beitragsabfragen
-blieben mit HTTP 401 gesperrt.
+blieben mit HTTP 401 gesperrt. Der Inhaber des verknüpften Altprofils
+bestätigte die sichtbaren Beiträge nach der Worlds-Anmeldung.
 
 Der Hub-Workflow enthält eine ausdrückliche Auswahl für die öffentliche
 Kontolöschung nach erfolgreichem Neon-Pilot. Sie verlangt den projektspezifischen
