@@ -145,9 +145,19 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         shell: bash
         run: |
-          deletion_status=$(curl --silent --show-error --max-time 10 --output /dev/null --write-out '%{http_code}' \
-            --request POST "$SITE_ORIGIN/api/identity/delete-account")
-          test "$deletion_status" = 404
+          for attempt in 1 2 3 4 5 6; do
+            deletion_status=$(curl --silent --show-error --max-time 5 --output /dev/null --write-out '%{http_code}' \
+              --request POST --header "Origin: $SITE_ORIGIN" --header 'Content-Type: application/json' \
+              --data '{}' "$SITE_ORIGIN/api/identity/delete-account") || deletion_status=unreachable
+            if [ "$deletion_status" = 404 ]; then
+              break
+            fi
+            echo "Waiting for the closed deletion route (attempt $attempt, response $deletion_status)"
+            if [ "$attempt" = 6 ]; then
+              exit 1
+            fi
+            sleep 5
+          done
           hub_secrets=$(npx --no-install wrangler secret list --name worlds-hub)
           if jq -e 'any(.[]; .name == "IDENTITY_ACCOUNT_DELETION_PILOT")' <<< "$hub_secrets" >/dev/null; then
             npx --no-install wrangler secret delete IDENTITY_ACCOUNT_DELETION_PILOT --name worlds-hub

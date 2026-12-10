@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-09 (Europe/Stockholm)
+Stand: 2026-12-10 (Europe/Stockholm)
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
@@ -70,6 +70,14 @@ Integrationsprüfung als auch bei der Löschung ab. Ein lesender Lauf mit dem
 gebündelten Client und einem synthetischen Schlüssel erreichte Neon und
 erhielt erwartungsgemäß HTTP 401. 99 Tests, Typprüfung, Lint, Build und
 Artefaktprüfung bestanden.
+
+Der zweite [Schließlauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48405126472/attempts/2)
+veröffentlichte Worker `6d3c61b9-520d-4138-bcdc-803f5f0decef`, brach aber
+bei der unmittelbar anschließenden Prüfung vor dem Entfernen der
+Cloudflare-Testbindung ab. Nach Ablauf der Freigabe bestätigte ein
+Live-Abruf HTTP 404. Das befristete GitHub-Secret ist entfernt. Der
+Schließworkflow wartet nun begrenzt auf HTTP 404, bevor er die Testbindung
+entfernt. Der projektspezifische Neon-Schlüssel bleibt hinterlegt.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
