@@ -104,6 +104,15 @@ die Fassung ohne Testschaltfläche. Die anschließende Live-Prüfung bestand
 in beiden Sprachen. Die Kontoseitenprüfung wartet nun kurz auf den
 erwarteten Wechsel. Beide Richtungen und die Abbruchgrenze wurden simuliert.
 
+Der Einzeltest war erfolgreich. Der Browser bestätigte die Löschung und
+die Abmeldung in allen vier Welten. Die lesende Neon-Prüfung fand weder
+Testkonto noch Testsitzung. Die beiden übrigen Konten sind dieselben wie
+vor dem Test. Der [Schließlauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48509680492)
+veröffentlichte `38353c3` als Worker `b7d5353b-4a9c-4c6f-821b-decdd76106a4`.
+99 Tests, Audit und der Live-Smoke-Test mit geschlossener Löschroute
+bestanden. Die Testbindung ist aus Cloudflare und GitHub entfernt.
+Die dauerhafte Selbstlöschung wartet auf die separate Produktivfreigabe.
+
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
 Bestätigung vor der Passwortprüfung ab. Die normale Worker-Konfiguration

@@ -9,7 +9,7 @@ project IDs. The items below do not authorize a production cutover.
 | Password change | Native QA API preserves the subject, rejects the old password and revokes a second session. The Hub reuses the project sign-out queue after a successful change. Signed delivery, retry, and fresh sign-in UI were tested locally. | Authenticated end-to-end verification against all four production receivers |
 | Password bounds | Native QA rejects 129 characters with `PASSWORD_TOO_LONG`; no account created. Hub rejects oversized credentials before forwarding them; accepts existing eight-character logins unchanged | Verified in deployed `504ec19`; new passwords require 12 characters, maximum 128. Both browsers passed locally with simulated responses; CI and live checks passed |
 | Password reset | Actual signed QA delivery and native reset passed: one-use token, stable subject, old password denied, both old sessions revoked, unrelated account preserved | Browser/BFF acceptance passed locally against the real QA provider (Chromium DE, WebKit EN, 320 px). Project session revocation remains open. After QA restoration, the same reset-revocation option was enabled in the primary pilot; all other settings are unchanged |
-| Self-deletion | The QA test passed on 2026-11-27. The scoped production pilot passed on 2026-12-01 against the real issuer and four project receivers. It rejected the other account, missing CSRF proof, and a wrong password. Successful deletion ended both target sessions and preserved the control session. The synthetic target had no project data. The pilot closed and its credentials were removed. | General availability requires an approved, maintainable provider deletion capability. |
+| Self-deletion | The scoped production pilot passed with temporary Neon administration on 2026-12-01 and with the project-scoped Neon key on 2026-12-10. The second test confirmed browser success, removal of the exact test account and its session, preservation of both control accounts, and acknowledgement from the four project receivers. | General availability requires its own release approval. A lost provider response before the local confirmation is saved still requires reconciliation if Neon never returns a success status. |
 | Cross-project logout | Native SDK `revokeSessions()` revoked both sessions of an ordinary test account while preserving the control. The owner confirmed sign-out in all four production worlds after reload. The scoped deletion pilot also confirmed delivery to all four production receivers. | Authenticated four-world end-to-end testing for password change and reset remains tracked separately. |
 
 ## Provider configuration limits
@@ -177,13 +177,20 @@ retry interval. The test job runs only after a fresh password confirmation
 from the target account. A scheduled run cannot start a pilot job. The
 verified pilot identity can see the failure phase and an available HTTP status.
 
+On 2026-12-10 the corrected Worker completed the scoped test with the
+project-scoped key. A read of Neon after the browser confirmation found zero
+rows for the target account and its session. The other two account IDs matched
+the pre-test inventory. The browser reported all Worlds sessions ended, which
+requires four project acknowledgements and a committed Hub cleanup.
+
 The Hub saves its pseudonymous receipt marker as soon as the provider confirms
 removal. If later Hub cleanup fails, the job resumes from that marker and does
 not call the provider again. A timeout or storage failure before the marker is
-saved can still leave the provider outcome ambiguous. Before enabling this mode
-for the public, verify the project-scoped key and deletion on an approved
-synthetic target. Check how the provider reports that same target on a retry
-after a successful deletion. The standard deployment keeps the route closed.
+saved can still leave the provider outcome ambiguous. Open jobs stay queued
+until a successful provider response or verified reconciliation of the exact
+subject. Neon documents a general error response for this endpoint and does
+not specify the status for an already removed user. A generic error must not
+be treated as proof of deletion. The standard deployment keeps the route closed.
 [Neon branch Auth management](https://neon.com/docs/auth/guides/manage-auth-api) ·
 [Neon user deletion](https://neon.com/docs/reference/api/auth/delete-branch-neon-auth-user)
 
