@@ -1,6 +1,16 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-10 (Europe/Stockholm)
+Stand: 2026-12-10 (UTC)
+
+Die dauerhafte Selbstlöschung ist seit 22:11 UTC produktiv. `ea0545a`
+läuft als Worker `9e39226e-3bd3-4e8f-b194-4d213b150c7e`.
+Vor der Freigabe meldete D1 null offene Löschaufträge. Die D1-Sicherung und
+der Neon-Wiederherstellungspunkt stehen in [IDENTITY-LIFECYCLE.md](docs/IDENTITY-LIFECYCLE.md).
+Der [Produktionslauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48659512714)
+bestand 99 Tests, Typprüfung, Lint, Build, Audit und den Live-Smoke-Test.
+Geprüft sind die Kontoeinstellungen auf Deutsch und Englisch, der Schutz vor
+anonymen Löschanfragen und die vier Abmeldeempfänger. Die tatsächliche Löschung
+war bereits im produktiven Einzeltest erfolgreich.
 
 Zentrale Anmeldung und projektübergreifende Abmeldung laufen in allen vier
 Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
@@ -110,8 +120,8 @@ Testkonto noch Testsitzung. Die beiden übrigen Konten sind dieselben wie
 vor dem Test. Der [Schließlauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48509680492)
 veröffentlichte `38353c3` als Worker `b7d5353b-4a9c-4c6f-821b-decdd76106a4`.
 99 Tests, Audit und der Live-Smoke-Test mit geschlossener Löschroute
-bestanden. Die Testbindung ist aus Cloudflare und GitHub entfernt.
-Die dauerhafte Selbstlöschung wartet auf die separate Produktivfreigabe.
+bestanden. Die Testbindung ist aus Cloudflare und GitHub entfernt. Danach
+folgte die separat genehmigte Produktivfreigabe.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte

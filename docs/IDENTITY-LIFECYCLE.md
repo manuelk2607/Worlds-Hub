@@ -202,6 +202,16 @@ Run the workflow on `main` with `deploy=true` and
 checks the pinned Neon branch before upload and checks that anonymous requests
 are denied even with a valid CSRF cookie.
 
+The approved release ran on 2026-12-10 at 22:11 UTC from `ea0545a` as
+Worker `9e39226e-3bd3-4e8f-b194-4d213b150c7e`. The preflight found zero
+unfinished D1 deletion jobs and two Neon accounts, with the pilot account
+absent. Recovery references are D1 bookmark
+`000003e7-00000000-0000513d-cd4b5d2f55b7fa7037e48b642aba037f` and Neon
+`2026-12-10T22:08:04.688506Z` (WAL `0/2DABA18`). The workflow passed all 99
+tests, the dependency audit and the DE/EN production checks, including the
+four project sign-out endpoints and anonymous deletion rejection.
+[Production deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48659512714)
+
 Select `account_deletion_production=true` on later releases to retain public
 deletion. An ordinary deployment closes the route while retaining the receipt
 guard. Check HTTP 404 after closing. If close was due to suspected credential
