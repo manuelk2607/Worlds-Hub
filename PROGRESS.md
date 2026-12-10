@@ -17,6 +17,15 @@ Welten. Jede Welt hat einen bestätigten Migrationsnachweis an den Hub
 geliefert. Die getrennten Projektzuordnungen erhalten lokale IDs und
 Berechtigungen.
 
+Sprachwelten verwendet seit 22:14 UTC ebenfalls ausschließlich Worlds Hub
+für reguläre Anmeldungen. `e19b275` läuft zu 100 Prozent als Worker
+`eebdf8d6-5cca-4dac-8f38-b727058bb9fa`. Die Live-Prüfung bestätigte beide
+Sprachen, PKCE, den Abmeldeempfänger und HTTP 403 ohne Sitzungscookie am
+alten Anmeldeweg. Zwei Altprofile sind weiter selbst übernehmbar. Vor dem
+Upload gab es keine gültigen Altsitzungen oder Übergangseinträge. Die
+Datenbankstruktur blieb unverändert. Rücknahmeversion `98dcddf7`.
+[Sprachwelten-Release](https://github.com/manuelk2607/Sprachwelten/pull/1)
+
 Der Hub-Workflow enthält eine ausdrückliche Auswahl für die öffentliche
 Kontolöschung nach erfolgreichem Neon-Pilot. Sie verlangt den projektspezifischen
 Schlüssel, prüft den Produktionszweig und weist Pilot- oder Admin-Sitzungen in
@@ -200,11 +209,10 @@ Altanmeldungen und null gültige Übergangseinträge. `e19b275` wiederholt diese
 Leseprüfung direkt vor der ersten Umstellung und stoppt bei laufenden
 Altsitzungen oder unklarem Prüfergebnis. Sechs gezielte Tests, Typprüfung,
 Lint und der Trockenlauf eines frischen Builds außerhalb von Documents
-bestanden. Das geprüfte Paket ist für den manuellen Upload bereit. Produktiv
-läuft weiterhin die Rücknahmeversion.
+bestanden. Das geprüfte Paket war damit für den Upload bereit.
 Der [GitHub-Lauf](https://github.com/manuelk2607/Sprachwelten/actions/runs/47215620543)
-für `e19b275` bestand beide Browser-Suiten. Die produktive Prüfung bestätigt
-weiterhin Rücknahmeversion `98dcddf7`.
+für `e19b275` bestand beide Browser-Suiten. Zu diesem Zeitpunkt lief die
+Rücknahmeversion `98dcddf7`.
 Am 09.12. bestand auch der zweite GitHub-Lauf. Nach Ablauf des alten
 temporären Ordners wurde das Paket aus demselben Commit frisch gebaut und
 im Trockenlauf geprüft. Die Sprachwelten-README enthält den wiederholbaren
