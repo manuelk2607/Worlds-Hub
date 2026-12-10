@@ -78,6 +78,13 @@ Cloudflare-Testbindung ab. Nach Ablauf der Freigabe bestätigte ein
 Live-Abruf HTTP 404. Das befristete GitHub-Secret ist entfernt. Der
 Schließworkflow wartet nun begrenzt auf HTTP 404, bevor er die Testbindung
 entfernt. Der projektspezifische Neon-Schlüssel bleibt hinterlegt.
+Der [erneute Schließlauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48508559703)
+veröffentlichte am 10.12. `9cf8a0d` mit dem korrigierten Neon-Client und
+geschlossener Löschroute. Cloudflare bestätigte die Entfernung der
+Testbindung. 99 Tests, Typprüfung, Lint, Build, Artefaktprüfung, Audit und
+Produktionsprüfung bestanden. Der Fehler ist in der Worker-Laufzeit behoben.
+Die Löschung über den Projektschlüssel muss noch an einem freigegebenen
+Testkonto durchgängig bestätigt werden.
 
 Die Löschbestätigung ist an das im Browser angezeigte Worlds-Konto gebunden.
 Nach einem Kontowechsel in einem anderen Tab lehnt der Hub die alte
