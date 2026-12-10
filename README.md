@@ -1,11 +1,17 @@
 # Worlds Hub
 
 Eigenständiger Einstieg für Music-Worlds, Sprachwelten, IT-Worlds und Slop Urself.
-Adventskalender wird nicht integriert.
+Adventskalender bleibt unabhängig.
 
-**Stand:** Landingpage produktiv auf Cloudflare, zentrale Neon-Identität als isolierter Live-Pilot, Auth-/Session-Bibliothek und Sicherheitstests.
-**Kein produktives Cross-App-SSO:** Separate Neon-Auth-Pilotinstanz mit verpflichtender OTP-E-Mail-Verifikation, fünf getrennten PKCE-Clients und eigener Hub-D1 eingerichtet. Nutzer bestätigt erfolgreiche E-Mail-Verifikation. Hub als erste Relying Party aktiviert; echte Cross-App-Abnahme und Bestandsintegration noch offen.
-Bestehende Auth-Systeme wurden ausschließlich gelesen; keine Benutzer-/Passwortmigration.
+Worlds Hub ist der produktive Anmeldeweg für alle vier Anwendungen. Neon Auth
+verwaltet die zentrale Identität und verifiziert E-Mail-Adressen per Code. Hub
+und Apps verwenden eigene OIDC-Clients mit PKCE und eigene Sitzungen. Im Hub
+können Nutzer ihr Konto verwalten, ihre Daten abrufen, ihre Worlds-Sitzungen
+projektübergreifend beenden und ihr zentrales Konto löschen.
+
+Verknüpfte Altprofile behalten ihre Projekt-ID und ihre Inhalte. Die
+[Migrationsübersicht](docs/MIGRATION-INVENTORY.md) dokumentiert die bestätigten
+Übernahmen und die noch selbst übernehmbaren Profile.
 
 ## Lokal
 
@@ -18,7 +24,7 @@ Worker und Browserlogik sind TypeScript; esbuild bündelt alle Assets in einen E
 
 - `src/`: HTML vom Server, zugängliche Navigation, Themenwechsel und Projektübersicht.
 - `packages/auth/`: OIDC Code/PKCE, serverseitige Sessions, CSRF, Logout und Linking-Vertrag.
-- `migrations/0001_auth.sql`: ausschließlich neue Hub-D1-Sessiontabellen.
+- `migrations/`: Hub-D1-Schema für Sitzungen, Sprachpräferenzen, Migrationsnachweise und Aufträge zur Abmeldung und Kontolöschung.
 - `tests/`: signierter Test-OIDC-Anbieter, zwei isolierte RPs, echtes SQLite und HTTP-/SEO-Tests.
 - `docs/ARCHITECTURE.md`: Entscheidung, Grenzen, Bedrohungen, Domain- und Logout-Verhalten.
 - `docs/INTEGRATION.md`: konkrete Änderungen pro Repository, Pilot und Rollback.
@@ -27,15 +33,20 @@ Worker und Browserlogik sind TypeScript; esbuild bündelt alle Assets in einen E
 
 ## Produktion und Veröffentlichung
 
-Produktiv: https://worlds-hub.maki26.workers.dev/ . Cloudflare-Konfiguration und vollständiger Ablauf in `docs/CLOUDFLARE.md`; laufende Kosten/Free-Limits in `docs/COSTS.md`.
-GitHub: https://github.com/manuelk2607/Worlds-Hub. `npm run deploy:check` prüft das Worker-Paket, `npm run smoke` das echte Deployment.
+Der [produktive Hub](https://worlds-hub.maki26.workers.dev/) läuft auf Cloudflare.
+`npm run deploy:check` prüft das Worker-Paket. Die Live-Prüfung für die aktuelle
+Konfiguration läuft mit `EXPECT_DEVICE_SIGN_OUT_PRODUCTION=true EXPECT_ACCOUNT_DELETION_PRODUCTION=true npm run smoke`.
+Wähle bei GitHub-Veröffentlichungen `account_deletion_production=true`, um die
+freigegebene Selbstlöschung zu behalten. Details stehen in der
+[Cloudflare-Anleitung](docs/CLOUDFLARE.md), im [Kontobetrieb](docs/IDENTITY-LIFECYCLE.md)
+und in der [Kostenübersicht](docs/COSTS.md).
 
 ## Private Zusatzvorschau
 
 Sites-ID steht in `.openai/hosting.json`. Das Build-Artefakt ist `dist/server/index.js`.
 Separate Cloudflare-Worker-Konfiguration liegt in `wrangler.jsonc`. Deren Origin vor eigener
-Bereitstellung anpassen; keine Secrets einchecken. Die drei Bestandsanwendungen behalten ihre
+Bereitstellung anpassen. Zugangsdaten gehören in Secrets. Die vier Anwendungen behalten ihre
 Repositories, Deployments, Datenbanken, URLs, Canonicals und Search-Console-Properties.
 
-Ohne explizite Konfiguration bleiben Auth und Indexierung gesperrt. Die produktive Cloudflare-Konfiguration aktiviert den Hub-Pilot und öffentliche Landingpages; erzwungene Reauth bleibt aus. Eine Vorschau ist ausdrücklich keine
-fertige SSO-Einführung. Es gibt keinen Fake-Login und keine simulierten persönlichen Fortschritte.
+Eine private Vorschau startet mit geschlossener Authentifizierung und
+Indexierung. Produktive Anmeldungen verwenden den Cloudflare-Worker.

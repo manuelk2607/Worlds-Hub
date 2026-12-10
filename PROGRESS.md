@@ -18,13 +18,21 @@ geliefert. Die getrennten Projektzuordnungen erhalten lokale IDs und
 Berechtigungen.
 
 Sprachwelten verwendet seit 22:14 UTC ebenfalls ausschließlich Worlds Hub
-für reguläre Anmeldungen. `e19b275` läuft zu 100 Prozent als Worker
+für reguläre Anmeldungen. `e19b275` startete als Worker
 `eebdf8d6-5cca-4dac-8f38-b727058bb9fa`. Die Live-Prüfung bestätigte beide
 Sprachen, PKCE, den Abmeldeempfänger und HTTP 403 ohne Sitzungscookie am
 alten Anmeldeweg. Zwei Altprofile sind weiter selbst übernehmbar. Vor dem
 Upload gab es keine gültigen Altsitzungen oder Übergangseinträge. Die
 Datenbankstruktur blieb unverändert. Rücknahmeversion `98dcddf7`.
 [Sprachwelten-Release](https://github.com/manuelk2607/Sprachwelten/pull/1)
+
+Der anschließende [Beitragshotfix](https://github.com/manuelk2607/Sprachwelten/commit/6db0023)
+läuft als Worker `abb81556-40b5-4980-8bb1-fb1e4ea786ae`. „Meine Beiträge“
+öffnet aus beiden Bereichen mit allen eigenen Beiträgen. Das bestätigte
+Altprofil hat 79 sichtbare Spielbeiträge, keine Lernbeiträge und einen
+bereits gelöschten Beitrag. Lokal bestanden 241 Tests und vier gezielte
+Browserfälle. Live lief der neue Browsercode. Anonyme Beitragsabfragen
+blieben mit HTTP 401 gesperrt.
 
 Der Hub-Workflow enthält eine ausdrückliche Auswahl für die öffentliche
 Kontolöschung nach erfolgreichem Neon-Pilot. Sie verlangt den projektspezifischen
