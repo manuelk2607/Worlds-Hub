@@ -36,11 +36,12 @@ bestätigten den Widerruf. Registrierung und E-Mail-Bestätigung wurden mit
 dem produktiven Hub geprüft. Der vollständige Passwort-Reset mit echter
 E-Mail-Zustellung wurde isoliert in DE und EN abgenommen. Der Reset widerruft
 Anmeldesitzungen bei Neon Auth. Für bestehende Projektsitzungen führt der
-Hub nach erneuter Anmeldung zur Aktion „Auf allen Geräten abmelden“. Beim
-regulären Passwortwechsel sendet der Hub den Widerruf automatisch an alle
-vier Welten. Die gemeinsame Warteschlange ist produktiv geprüft, der
-vollständige Browserdurchlauf mit Passwortwechsel und vier gleichzeitig
-offenen Projektsitzungen steht aus. Die zentrale
+Hub nach erneuter Anmeldung zur Aktion „Auf allen Geräten abmelden“. Der
+produktive Safari-Test vom 11.12. bestätigte den automatischen Widerruf nach
+einem regulären Passwortwechsel. Ein bestätigtes Testkonto hatte vorher aktive
+Sitzungen im Hub und in allen vier Welten. Der Hub bestätigte vier Zustellungen.
+Nach Neuladen zeigten alle fünf Tabs wieder die Anmeldung. Der Inhaber
+meldete sich mit dem neuen Passwort wieder im selben Hub-Konto an. Die zentrale
 Selbstlöschung ist seit 10.12. produktiv. Ein separater Produktivtest löschte
 ein freigegebenes synthetisches Konto und bestätigte vier Zustellungen.
 [Abmeldelauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/44168123138) ·

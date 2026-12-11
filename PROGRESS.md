@@ -8,9 +8,13 @@ liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 `noindex` an privaten Oberflächen und APIs der vier Welten. Am 11.12.
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
 erneut an. Der Bericht weist noch kein neues Lesedatum aus. Die Search
-Console meldet keine manuellen Maßnahmen. Die Abnahmedokumentation nennt
-die produktive Kontolöschung und grenzt die Prüfnachweise für den
-Passwortwechsel und den Reset ab.
+Console meldet keine manuellen Maßnahmen.
+
+Der produktive Passwortwechsel eines bestätigten Testkontos beendete in
+Safari die vorher aktiven Sitzungen im Hub und in allen vier Welten.
+Der Hub bestätigte vier Zustellungen. Nach Neuladen zeigten alle fünf Tabs
+wieder die Anmeldung. Die Anmeldung mit dem neuen Passwort im selben
+Testkonto gelang. [Kontobetrieb](docs/IDENTITY-LIFECYCLE.md)
 
 Die Hub-Kontoseite bietet vor und nach der Anmeldung eine aufklappbare
 Übernahmehilfe in DE und EN. Sie führt zu den bestehenden Anleitungen und
