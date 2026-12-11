@@ -47,8 +47,10 @@ Die Kontoseite antwortete mit HTTP 200, die private Lernfortschritts-API
 ohne Anmeldung mit HTTP 401.
 
 Die Neon-Produktionsprojekte lagen am 11.12. im Free-Kontingent.
-Die vorhandenen Cloudflare- und GitHub-Zugänge erlaubten keine Ablesung
-der aktuellen Abrechnung. [Kosten](docs/COSTS.md)
+Cloudflare Analytics meldete für den 10.12. UTC 1.014 Aufrufe der fünf
+Worlds-Worker sowie 882 gelesene und 327 geschriebene Hub-D1-Zeilen.
+Für die aktuellen Kontenabrechnungen fehlen weiterhin die Leserechte.
+[Kosten](docs/COSTS.md)
 
 Wrangler 4.171.0, `minimatch` 11.0.12 und `cross-spawn` 7.1.2 schließen die
 fünf Befunde im vollständigen npm-Audit. Der Audit meldet null Befunde.

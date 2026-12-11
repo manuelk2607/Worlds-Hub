@@ -43,6 +43,28 @@ Die [Cloudflare-Abrechnung](https://developers.cloudflare.com/billing/understand
 und die [GitHub-Abrechnung](https://github.com/settings/billing) stehen im
 jeweils angemeldeten Konto zur Verfügung.
 
+## Cloudflare-Nutzung am 10. Dezember
+
+Die Cloudflare Analytics API meldete für den vollständigen Tag in UTC
+folgende Aufrufe der fünf produktiven Worlds-Worker:
+
+| Worker | Aufrufe |
+|---|---:|
+| Worlds Hub | 468 |
+| Music-Worlds | 8 |
+| Sprachwelten | 177 |
+| IT-Worlds | 119 |
+| Slop Urself | 242 |
+| **Worlds gesamt** | **1.014** |
+
+Die Hub-D1 meldete am selben UTC-Tag 882 gelesene und 327 geschriebene
+Zeilen. Die Messung umfasst die fünf Worlds-Worker und die Hub-D1.
+Das Freikontingent gilt gemeinsam für das Cloudflare-Konto. Die Messung
+belegt den Verbrauch des Worlds-Projekts an diesem Tag. Der aktuelle
+Abrechnungsbetrag steht im Konto-Dashboard.
+[Workers-Analytics](https://developers.cloudflare.com/cloudflare-for-platforms/workers-for-platforms/configuration/observability/#graphql-analytics-api) ·
+[D1-Metriken](https://developers.cloudflare.com/d1/observability/metrics-analytics/)
+
 ## Aktuell dokumentierte Freikontingente
 
 | Dienst | Relevante Grenzen | Konsequenz |
