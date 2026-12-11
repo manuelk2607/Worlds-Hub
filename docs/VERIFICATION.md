@@ -62,9 +62,11 @@ enthält zehn öffentliche DE/EN-URLs. Der Google-Verifizierungstag steht im
 HTML-Head beider Startseiten. Konto- und Identitätsseiten liefern `noindex`
 und `no-store`. Die Search-Console-Inhaberschaft wurde bestätigt. Der letzte
 einsehbare Bericht vom 09.12. zeigte die deutsche Startseite als indexiert
-und für die Sitemap einen Abruffehler. Google bestätigte am selben Tag die
-erneute Einreichung nach der HEAD-Korrektur. Der erneute Dashboardabruf am
-11.12. endete an einer Anmeldeseite. Der aktuelle Google-Bericht bleibt offen.
+und für die Sitemap einen Abruffehler. Am 11.12. zeigte die Search Console
+weiterhin den Fehler zum Abruf vom 09.12. Der Live-Test derselben Sitemap
+meldete am 11.12. „Crawling erlaubt: Ja“ und „Seitenabruf: Erfolgreich“.
+Google bestätigte die erneute Einreichung. Der Sitemap-Bericht zeigte zu
+diesem Zeitpunkt weiterhin einen Abruffehler und null erkannte Seiten.
 [Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
@@ -86,7 +88,7 @@ bestätigte für Cloudflare und GitHub jeweils 0,00 EUR bis zum 11.12.2026.
 
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
-produktiven Dialog. Der aktuelle Sitemapstatus hängt von Googles Abruf und dem Zugriff auf die
-Search Console ab. Die echte öffentliche Slop-Videogenerierung bleibt
+produktiven Dialog. Die Verarbeitung der am 11.12. erneut eingereichten
+Sitemap steht bei Google noch aus. Die echte öffentliche Slop-Videogenerierung bleibt
 gesperrt. Die Browserabnahme verwendete das Archivspiel mit persönlicher
 HF-Verbindung.
