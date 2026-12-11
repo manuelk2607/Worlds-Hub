@@ -38,9 +38,10 @@ ein freigegebenes synthetisches Konto und bestätigte vier Zustellungen.
 Pro Projekt ist ein Altprofil nach bestätigter Eigentümerschaft verknüpft.
 Die Übernahme prüft Altprofil und zentrale Anmeldung getrennt. Zwei
 Sprachwelten-Profile warten noch auf den Nachweis der Inhaber. Ein IT- und
-vier Slop-Testprofile stehen weiterhin als unverknüpfte Testeinträge im
-technischen Bestand. Die genehmigte Bereinigung anderer Profile und der
-Erhalt ihrer Inhalte sind in der [Migrationsübersicht](MIGRATION-INVENTORY.md) belegt.
+vier Slop-Testprofile wurden nach Sicherung und lokaler Rücknahmeprüfung
+gelöscht. Separate produktive Abfragen bestätigten die Löschung und den
+Erhalt der übrigen Lern-, Spiel- und Videodaten.
+[Migrationsübersicht](MIGRATION-INVENTORY.md)
 
 ## Oberfläche, Sprachen und Auffindbarkeit
 

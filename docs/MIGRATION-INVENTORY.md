@@ -1,6 +1,36 @@
 # Kontenübernahme: tatsächlicher Bestand und Freigabegrenzen
 
-## Produktiver Abgleich am 11.12.2026
+## Produktive Bereinigung der Testprofile am 11.12.2026
+
+| Projekt | Verknüpfte Altprofile | Selbst übernehmbar | Entfernte Testprofile |
+| --- | ---: | ---: | ---: |
+| Music-Worlds | 1 | 0 | 0 |
+| Sprachwelten | 1 | 2 | 0 |
+| IT-Worlds | 1 | 0 | 1 |
+| Slop Urself | 1 | 0 | 4 |
+
+IT-Worlds behält 16 Lernfortschrittszeilen, darunter die drei des bestätigten
+Altprofils und die 13 historischen Zeilen. Nur der Fortschritt des
+Testprofils entfiel. Slop Urself behält drei zugeordnete Profile, 15
+Spielerzeilen, zwölf Räume, vier Runden, zwei Stimmen und vier Video-
+Historienzeilen. Sprachwelten hat zusätzlich ein direkt mit Worlds erstelltes
+Profil. Beide offenen Altprofile können über den vorhandenen Dialog
+übernommen werden, sobald ihre Inhaber beide Anmeldungen bestätigt haben.
+
+Lokales PostgreSQL prüfte die gezielten Löschungen, die Rücknahme der
+Transaktionen und den Abbruch bei zusätzlichen Profildaten oder einer
+Zuordnung. Separate Produktionsabfragen bestätigten die Löschung und den
+erhaltenen Bestand. Die öffentlichen Seiten der drei betroffenen Projekte
+lieferten HTTP 200.
+
+Die befristete Slop-Sicherung `br-quiet-fire-b1d1dlj6` bei WAL `0/4701338`
+läuft bis 18.12.2026 um 14:23 UTC und hat keinen Compute. IT-Worlds hatte das
+Zweiglimit erreicht. Die gezielte lokale Sicherung der vier Testdatensätze
+ist verschlüsselt. Bei WAL `0/30C3478` wurden Entschlüsselung, Zeilenzahlen
+und die übereinstimmenden Verweise geprüft. Die vier Datensätze lassen sich
+bei Bedarf einzeln wiederherstellen.
+
+## Produktiver Abgleich vor der Bereinigung am 11.12.2026
 
 | Projekt | Verknüpfte Altprofile | Selbst übernehmbar |
 | --- | ---: | ---: |

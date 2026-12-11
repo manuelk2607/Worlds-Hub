@@ -29,11 +29,12 @@ Chromium und WebKit, 65 Tests, 474 Integrationsprüfungen sowie die beiden
 produktiven Sprachfassungen der Navigation wurden erfolgreich geprüft.
 [Music-Worlds-Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48753896511)
 
-Die vier produktiven Projektdatenbanken bestätigen vier übernommene und
-sieben technisch selbst übernehmbare Altprofile. Fünf der offenen Einträge
-stammen aus Produktionstests. Für zwei Sprachwelten-Profile fehlt der
-Eigentumsnachweis. Slop Urself hat außerdem zwei neu angelegte
-Worlds-Profile. [Migrationsübersicht](docs/MIGRATION-INVENTORY.md)
+Nach Sicherung und lokaler Rücknahmeprüfung sind fünf freigegebene
+Testprofile produktiv gelöscht. IT-Worlds behält 16 Lernfortschritte,
+darunter die drei bestätigten. Slop behält seine Spiel- und Videodaten.
+Vier Altprofile sind produktiv verknüpft. Die beiden noch offenen
+Sprachwelten-Profile benötigen je einen Eigentumsnachweis.
+[Migrationsübersicht](docs/MIGRATION-INVENTORY.md)
 
 Wrangler 4.171.0, `minimatch` 11.0.12 und `cross-spawn` 7.1.2 schließen die
 fünf Befunde im vollständigen npm-Audit. Der Audit meldet null Befunde.
