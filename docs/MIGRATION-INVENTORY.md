@@ -14,8 +14,9 @@ Altprofils und die 13 historischen Zeilen. Nur der Fortschritt des
 Testprofils entfiel. Slop Urself behält drei zugeordnete Profile, 15
 Spielerzeilen, zwölf Räume, vier Runden, zwei Stimmen und vier Video-
 Historienzeilen. Sprachwelten hat zusätzlich ein direkt mit Worlds erstelltes
-Profil. Beide offenen Altprofile können über den vorhandenen Dialog
-übernommen werden, sobald ihre Inhaber beide Anmeldungen bestätigt haben.
+Profil. Der Auftraggeber übernimmt die Begleitung der beiden offenen
+Sprachwelten-Profile. Der produktive Dialog verknüpft jedes Profil nach
+Bestätigung beider Anmeldungen durch den jeweiligen Inhaber.
 
 Lokales PostgreSQL prüfte die gezielten Löschungen, die Rücknahme der
 Transaktionen und den Abbruch bei zusätzlichen Profildaten oder einer

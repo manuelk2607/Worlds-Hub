@@ -1,8 +1,8 @@
 # Kostenloser Betrieb und Grenzen
 
-Stand 09.12.2026 für Neon-Tarif und Verbrauch. Die veröffentlichten
-Kontingente wurden zuletzt am 02.12. geprüft. Für Cloudflare und GitHub
-liegen historische Ablesungen aus der Einrichtung vor.
+Stand 11.12.2026 für Neon-Tarif und Verbrauch. Für Cloudflare und GitHub
+liegen historische Ablesungen aus der Einrichtung vor. Die verwendeten
+Zugänge haben keine Leserechte für die aktuellen Abrechnungsberichte.
 
 ## Aktueller Betrieb
 
@@ -19,25 +19,28 @@ liegen historische Ablesungen aus der Einrichtung vor.
   Läufe mit dem Kontingent des Kontoinhabers. Standardrunner für
   öffentliche Repositories sind kostenlos.
 
-## Neon-Verbrauch am 9. Dezember
+## Neon-Verbrauch am 11. Dezember
 
 Projektwerte aus der Neon-API für die laufende Periode vom 01.12.2026 bis
 01.01.2027 UTC. Die Tabelle rundet die Messwerte auf zwei Nachkommastellen.
 
 | Projekt | Rechenverbrauch | Datentransfer |
 |---|---:|---:|
-| Worlds Hub | 0,87 CU-Stunden | 8,18 MiB |
-| Music-Worlds | 1,11 CU-Stunden | 25,37 MiB |
-| Sprachwelten | 0,55 CU-Stunden | 0,85 MiB |
-| IT-Worlds | 0,29 CU-Stunden | 0,05 MiB |
-| Slop Urself | 6,46 CU-Stunden | 18,04 MiB |
+| Worlds Hub | 1,22 CU-Stunden | 13,83 MiB |
+| Music-Worlds | 1,33 CU-Stunden | 26,75 MiB |
+| Sprachwelten | 0,92 CU-Stunden | 1,85 MiB |
+| IT-Worlds | 0,42 CU-Stunden | 0,05 MiB |
+| Slop Urself | 7,95 CU-Stunden | 18,55 MiB |
 
 Music-Worlds hat den bestätigten projektinternen Deckel von 100 CU-Stunden,
 1 GiB Transfer und 512 MiB logischer Daten. Die früheren 2 CU-Stunden
 hatten die Datenbank angehalten. Alle fünf Compute-Werte liegen im
-Neon-Free-Kontingent. Die Neon-API hat den Tarif am 09.12. erneut als Free
-bestätigt. Die aktuellen Cloudflare- und GitHub-Rechnungswerte
-wurden hier nicht erhoben.
+Neon-Free-Kontingent. Die Neon-API hat den Tarif am 11.12. erneut als Free
+bestätigt. Cloudflare verweigerte den Abrechnungsabruf mit HTTP 403.
+GitHub meldete für den vorhandenen CLI-Zugang fehlende Berechtigung.
+Die [Cloudflare-Abrechnung](https://developers.cloudflare.com/billing/understand/how-billing-works/)
+und die [GitHub-Abrechnung](https://github.com/settings/billing) stehen im
+jeweils angemeldeten Konto zur Verfügung.
 
 ## Aktuell dokumentierte Freikontingente
 

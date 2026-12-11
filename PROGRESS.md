@@ -32,9 +32,18 @@ produktiven Sprachfassungen der Navigation wurden erfolgreich geprüft.
 Nach Sicherung und lokaler Rücknahmeprüfung sind fünf freigegebene
 Testprofile produktiv gelöscht. IT-Worlds behält 16 Lernfortschritte,
 darunter die drei bestätigten. Slop behält seine Spiel- und Videodaten.
-Vier Altprofile sind produktiv verknüpft. Die beiden noch offenen
-Sprachwelten-Profile benötigen je einen Eigentumsnachweis.
+Vier Altprofile sind produktiv verknüpft. Die Begleitung der beiden
+verbleibenden Sprachwelten-Übernahmen ist an den Auftraggeber übergeben.
 [Migrationsübersicht](docs/MIGRATION-INVENTORY.md)
+
+Der IT-Worlds-Eigentümerzugang wurde rotiert. Ein neuer Datenbankzugriff
+über die Eigentümerrolle und die getrennte Anwendungsrolle funktionierte.
+Die Kontoseite antwortete mit HTTP 200, die private Lernfortschritts-API
+ohne Anmeldung mit HTTP 401.
+
+Die Neon-Produktionsprojekte lagen am 11.12. im Free-Kontingent.
+Die vorhandenen Cloudflare- und GitHub-Zugänge erlaubten keine Ablesung
+der aktuellen Abrechnung. [Kosten](docs/COSTS.md)
 
 Wrangler 4.171.0, `minimatch` 11.0.12 und `cross-spawn` 7.1.2 schließen die
 fünf Befunde im vollständigen npm-Audit. Der Audit meldet null Befunde.

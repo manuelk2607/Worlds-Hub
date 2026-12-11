@@ -65,14 +65,15 @@ erneute Einreichung nach der HEAD-Korrektur. Der erneute Dashboardabruf am
 
 ## Kosten und verbleibende Abnahme
 
-Der belegte Neon-Tarif ist Free. Die Ablesung vom 09.12. lag bei allen fünf
+Der belegte Neon-Tarif ist Free. Die Ablesung vom 11.12. lag bei allen fünf
 Projekten innerhalb des freien Rechenkontingents. Die dokumentierten
 Cloudflare- und GitHub-Abrechnungswerte stammen aus November. Mailzustellung,
 Rechenzeit und private CI-Läufe bleiben an die jeweiligen Freikontingente
 gebunden. [Kosten, Messdaten und Tarifquellen](COSTS.md)
 
-Die zwei offenen Sprachwelten-Übernahmen können im produktiven Dialog
-abgeschlossen werden, sobald ihre Inhaber den Besitz nachweisen. Der
+Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
+Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
+produktiven Dialog. Der
 aktuelle Sitemapstatus hängt von Googles Abruf und dem Zugriff auf die
 Search Console ab. Die echte öffentliche Slop-Videogenerierung bleibt
 gesperrt. Die Browserabnahme verwendete das Archivspiel mit persönlicher
