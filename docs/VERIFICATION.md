@@ -34,7 +34,13 @@ Sitzung in allen vier Projekten. Beim projektübergreifenden Abmelden waren
 nach Neuladen alle vier Sitzungen beendet. Die vier Projektdatenbanken
 bestätigten den Widerruf. Registrierung und E-Mail-Bestätigung wurden mit
 dem produktiven Hub geprüft. Der vollständige Passwort-Reset mit echter
-E-Mail-Zustellung wurde isoliert in DE und EN abgenommen. Die zentrale
+E-Mail-Zustellung wurde isoliert in DE und EN abgenommen. Der Reset widerruft
+Anmeldesitzungen bei Neon Auth. Für bestehende Projektsitzungen führt der
+Hub nach erneuter Anmeldung zur Aktion „Auf allen Geräten abmelden“. Beim
+regulären Passwortwechsel sendet der Hub den Widerruf automatisch an alle
+vier Welten. Die gemeinsame Warteschlange ist produktiv geprüft, der
+vollständige Browserdurchlauf mit Passwortwechsel und vier gleichzeitig
+offenen Projektsitzungen steht aus. Die zentrale
 Selbstlöschung ist seit 10.12. produktiv. Ein separater Produktivtest löschte
 ein freigegebenes synthetisches Konto und bestätigte vier Zustellungen.
 [Abmeldelauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/44168123138) ·
@@ -65,8 +71,10 @@ einsehbare Bericht vom 09.12. zeigte die deutsche Startseite als indexiert
 und für die Sitemap einen Abruffehler. Am 11.12. zeigte die Search Console
 weiterhin den Fehler zum Abruf vom 09.12. Der Live-Test derselben Sitemap
 meldete am 11.12. „Crawling erlaubt: Ja“ und „Seitenabruf: Erfolgreich“.
-Google bestätigte die erneute Einreichung. Der Sitemap-Bericht zeigte zu
-diesem Zeitpunkt weiterhin einen Abruffehler und null erkannte Seiten.
+Google bestätigte die erneute Einreichung. Auch nach dem Neuladen zeigte
+der Sitemap-Bericht für die Einreichung vom 11.12. weiterhin einen Abruffehler,
+null erkannte Seiten und kein neues Lesedatum. Die Search Console meldet
+keine manuellen Maßnahmen.
 [Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 

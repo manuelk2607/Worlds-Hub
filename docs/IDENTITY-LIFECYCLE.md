@@ -1,15 +1,15 @@
 # Central account lifecycle acceptance
 
-Status: 2026-12-01. Keep the working Managed Better Auth identity and existing
-project IDs. The items below do not authorize a production cutover.
+Status: 2026-12-11. The release evidence below covers the existing Managed
+Better Auth identity, project IDs, and production account lifecycle.
 
 | Capability | Evidence | Remaining acceptance |
 | --- | --- | --- |
 | Registration, email verification, Hub login | User-confirmed OTP and real production callbacks for Hub and all four worlds. The owner confirmed access to the four linked project profiles. | Account migrations still awaiting ownership proof are tracked in the [migration inventory](MIGRATION-INVENTORY.md). |
 | Password change | Native QA API preserves the subject, rejects the old password and revokes a second session. The Hub reuses the project sign-out queue after a successful change. Signed delivery, retry, and fresh sign-in UI were tested locally. | Authenticated end-to-end verification against all four production receivers |
 | Password bounds | Native QA rejects 129 characters with `PASSWORD_TOO_LONG`; no account created. Hub rejects oversized credentials before forwarding them; accepts existing eight-character logins unchanged | Verified in deployed `504ec19`; new passwords require 12 characters, maximum 128. Both browsers passed locally with simulated responses; CI and live checks passed |
-| Password reset | Actual signed QA delivery and native reset passed: one-use token, stable subject, old password denied, both old sessions revoked, unrelated account preserved | Browser/BFF acceptance passed locally against the real QA provider (Chromium DE, WebKit EN, 320 px). Project session revocation remains open. After QA restoration, the same reset-revocation option was enabled in the primary pilot; all other settings are unchanged |
-| Self-deletion | The scoped production pilot passed with temporary Neon administration on 2026-12-01 and with the project-scoped Neon key on 2026-12-10. The second test confirmed browser success, removal of the exact test account and its session, preservation of both control accounts, and acknowledgement from the four project receivers. | General availability requires its own release approval. A lost provider response before the local confirmation is saved still requires reconciliation if Neon never returns a success status. |
+| Password reset | Actual signed QA delivery and native reset passed: one-use token, stable subject, old password denied, both old provider sessions revoked, unrelated account preserved. Browser/BFF acceptance passed against the real QA provider (Chromium DE, WebKit EN, 320 px). | After sign-in with the new password, the Hub directs the user to the separate all-device logout action to end existing project sessions. |
+| Self-deletion | The scoped production pilot passed with the project-scoped Neon key on 2026-12-10. The test confirmed removal of the test account and its session, preservation of both control accounts, and acknowledgement from the four project receivers. The approved public release followed that day. | A lost provider response before the local confirmation is saved still requires reconciliation if Neon never returns a success status. |
 | Cross-project logout | Native SDK `revokeSessions()` revoked both sessions of an ordinary test account while preserving the control. The owner confirmed sign-out in all four production worlds after reload. The scoped deletion pilot also confirmed delivery to all four production receivers. | Authenticated four-world end-to-end testing for password change and reset remains tracked separately. |
 
 ## Provider configuration limits
@@ -64,7 +64,8 @@ before asking the provider to revoke its native sessions. The database rejects
 late callbacks with an older or missing signed authentication time for that
 subject. Existing sessions for other accounts remain valid. Provider failure
 returns partial completion and preserves the browser's native session for a
-retry. The migrations are deployed and the general action awaits hosted QA.
+retry. The migrations are deployed. The general action is active and the
+owner confirmed that all four project sessions ended after reloading.
 
 For connected projects, migration 0006 stores pending deliveries atomically
 with the Hub revocation. Each deployment selects the registered recipients
@@ -103,8 +104,9 @@ revocation migrations and two reachable test workers.
 
 ### Expiring live account-deletion pilot
 
-A normal Hub deployment keeps account deletion disabled. A separately
-authorized dispatch on `main` can select `deploy=true` and
+The normal production release uses `account_deletion_production=true` to
+keep public self-deletion active. The historical scoped test used a separately
+authorized dispatch on `main` with `deploy=true` and
 `account_deletion_pilot=true`. Use the existing production issuer and four
 production recipients with D1 migrations 0007 and 0008 already applied.
 First record fresh provider and D1 recovery points, the current Worker

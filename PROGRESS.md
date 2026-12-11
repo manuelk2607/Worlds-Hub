@@ -7,7 +7,10 @@ Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
 liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 `noindex` an privaten Oberflächen und APIs der vier Welten. Am 11.12.
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
-erneut an. Die Verarbeitung im Sitemap-Bericht steht noch aus.
+erneut an. Der Bericht weist noch kein neues Lesedatum aus. Die Search
+Console meldet keine manuellen Maßnahmen. Die Abnahmedokumentation nennt
+die produktive Kontolöschung und grenzt die Prüfnachweise für den
+Passwortwechsel und den Reset ab.
 
 Die Hub-Kontoseite bietet vor und nach der Anmeldung eine aufklappbare
 Übernahmehilfe in DE und EN. Sie führt zu den bestehenden Anleitungen und
