@@ -15,9 +15,10 @@ Zugänge haben keine Leserechte für die aktuellen Abrechnungsberichte.
   Cron-Triggern ist belegt. Der Hub stößt den IT-Worlds-Nachweisversand
   deshalb über seinen vorhandenen Zeitplan an.
 - Das GitHub-Dashboard zeigte am 04.11. 0,01 von 12,00 USD inkludiertem
-  Compute und 0 von 0,50 GB Artefaktspeicher. GitHub verrechnet private
-  Läufe mit dem Kontingent des Kontoinhabers. Standardrunner für
-  öffentliche Repositories sind kostenlos.
+  Compute und 0 von 0,50 GB Artefaktspeicher. Am 11.12. bestätigte die
+  GitHub-Abfrage alle fünf Worlds-Repositories als öffentlich. Ihre
+  Workflows verwenden Standardrunner. Diese Rechenzeit ist laut
+  GitHub kostenfrei. [GitHub-Actions-Abrechnung](https://docs.github.com/en/billing/concepts/product-billing/github-actions)
 
 ## Neon-Verbrauch am 11. Dezember
 
@@ -50,7 +51,7 @@ jeweils angemeldeten Konto zur Verfügung.
 | Cloudflare D1 Free | 5 Mio. gelesene / 100.000 geschriebene Zeilen täglich, 5 GB gesamt, 10 Datenbanken | Eine Hub-D1 ist angelegt. Indizierte Sessionabfragen und begrenzte Cleanup-Batches erhalten. |
 | SQLite Durable Objects Free | 100.000 Requests und 13.000 GB-s täglich; 5 Mio. gelesene / 100.000 geschriebene Zeilen täglich, 5 GB | Der Slop-Pilot verwendet ausschließlich den im Free-Plan unterstützten SQLite-Typ. Laufende Spielräume und WebSocket-Nachrichten verbrauchen Kontingent. |
 | Neon Free | 100 Projekte, je 100 CU-Stunden/Monat, 1 GB DB und 5 GB Datentransfer; Auth bis 60.000 MAU pro Projekt | Häufiges Session-Polling verbraucht Compute/Transfer; Quoten und Suspend-Verhalten beobachten. Kein Upgrade aktivieren. |
-| GitHub Actions privat | Free: 12 USD enthaltenes Compute/Monat, 500 MB Artefakte, 10 GB Cache je Repository | Slop hat automatische CI und einen separaten manuellen Deploy mit 10-Minuten-Limit. Private Läufe teilen das Kontingent. Der Hub-Workflow bleibt manuell. |
+| GitHub Actions | Öffentliche Standardrunner kostenfrei. GitHub Free bei privater Nutzung mit 12 USD enthaltenem Compute pro Monat, 500 MB Artefakten und 10 GB Cache je Repository. | Der Hub-Workflow bleibt manuell. Eine spätere Umstellung auf private Repositories kann das Kontingent des Kontoinhabers belasten. |
 
 Cloudflare Workers Builds enthält 3.000 Build-Minuten monatlich im
 Free-Plan. Worlds Hub prüft und veröffentlicht über manuell gestartete

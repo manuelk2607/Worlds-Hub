@@ -16,6 +16,11 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 
 ## Anmeldung, Sitzungen und Daten
 
+Der Hub-Lauf mit Commit `6f0c4f5` bestätigte die korrigierte öffentliche
+Produktionsprüfung in GitHub Actions. Build, Tests, Audit sowie die
+Live-Prüfung für Abmeldung und Kontolöschung bestanden. GitHub übersprang
+alle Upload-Schritte. [Prüflauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48804881849)
+
 Worlds Hub liegt im eigenständigen [Repository](https://github.com/manuelk2607/Worlds-Hub).
 Neon Auth verwaltet die zentrale Identität, E-Mail-Bestätigung und Zugangsdaten.
 Der Hub und die vier Anwendungen verwenden getrennte OIDC-Clients mit
@@ -66,15 +71,14 @@ erneute Einreichung nach der HEAD-Korrektur. Der erneute Dashboardabruf am
 ## Kosten und verbleibende Abnahme
 
 Der belegte Neon-Tarif ist Free. Die Ablesung vom 11.12. lag bei allen fünf
-Projekten innerhalb des freien Rechenkontingents. Die dokumentierten
-Cloudflare- und GitHub-Abrechnungswerte stammen aus November. Mailzustellung,
-Rechenzeit und private CI-Läufe bleiben an die jeweiligen Freikontingente
-gebunden. [Kosten, Messdaten und Tarifquellen](COSTS.md)
+Projekten innerhalb des freien Rechenkontingents. Die fünf öffentlichen
+Repositories verwenden kostenfreie GitHub-Standardrunner. Die letzten
+einsehbaren Kontenabrechnungen für Cloudflare und GitHub stammen aus
+November. [Kosten, Messdaten und Tarifquellen](COSTS.md)
 
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
-produktiven Dialog. Der
-aktuelle Sitemapstatus hängt von Googles Abruf und dem Zugriff auf die
+produktiven Dialog. Der aktuelle Sitemapstatus hängt von Googles Abruf und dem Zugriff auf die
 Search Console ab. Die echte öffentliche Slop-Videogenerierung bleibt
 gesperrt. Die Browserabnahme verwendete das Archivspiel mit persönlicher
 HF-Verbindung.

@@ -23,6 +23,11 @@ einschließlich Anmeldung, Abmeldeempfängern und Kontolöschroute. Dafür war
 kein weiterer Upload erforderlich.
 [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48755471331)
 
+GitHub Actions kann den laufenden Worker mit `verify_deployed=true` prüfen.
+Lauf `48804881849` bestand Build, Tests, Audit und den Live-Test
+einschließlich Abmeldung und Kontolöschroute. Alle Upload-Schritte wurden
+übersprungen. [GitHub-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48804881849)
+
 Music-Worlds verlinkt den Hub auf Deutsch und Englisch in der gewählten
 Sprache. Der Link steht am Desktop im Seitenkopf und mobil im Seitenfuß.
 Chromium und WebKit, 65 Tests, 474 Integrationsprüfungen sowie die beiden
