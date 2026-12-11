@@ -2,6 +2,12 @@
 
 Stand: 2026-12-11 (UTC)
 
+Music-Worlds verlinkt den Hub auf Deutsch und Englisch in der gewählten
+Sprache. Der Link steht am Desktop im Seitenkopf und mobil im Seitenfuß.
+Chromium und WebKit, 65 Tests, 474 Integrationsprüfungen sowie die beiden
+produktiven Sprachfassungen der Navigation wurden erfolgreich geprüft.
+[Music-Worlds-Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48753896511)
+
 Die vier produktiven Projektdatenbanken bestätigen vier übernommene und
 sieben selbst übernehmbare Altprofile. Die nächsten Zuordnungen erfordern
 die Bestätigung der jeweiligen Inhaber. Slop Urself hat außerdem zwei neu
