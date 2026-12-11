@@ -7,7 +7,10 @@
 Die frühere Sites-ID `appgprj_6aea673346808191acd302d1a40c3c60` gehört nur zur privaten Zusatzvorschau; dort ist keine öffentliche Freigabe vorgesehen. Die zentrale Anmeldung ist im Hub und in allen vier Welten aktiv. Der aktuelle Stand zu Releases und Abnahme steht in [PROGRESS.md](../PROGRESS.md).
 
 `npm run check`: TypeScript, ESLint, signierte OIDC-/Linking-/SQLite-/Worker-/SEO-Tests, Build und ESM-Artefaktprüfung.
-`npm audit` für alle Abhängigkeiten. `minimatch` ist zur Schließung GHSA-g3hv-75wg-m249 gezielt auf >=11.0.1 überschrieben; Lint und Build wurden damit geprüft.
+`npm audit` prüft auch die Entwicklungsabhängigkeiten. Der Hub setzt für
+`minimatch` mindestens 11.0.10 und für Wrangler mindestens 4.171.0 voraus.
+[minimatch-Hinweis](https://github.com/advisories/GHSA-3924-r96c-gp9w) ·
+[Wrangler-Release](https://github.com/cloudflare/workers-sdk/releases/tag/wrangler%404.171.0)
 
 ## Umgebungsvariablen
 
@@ -30,7 +33,7 @@ Die frühere Sites-ID `appgprj_6aea673346808191acd302d1a40c3c60` gehört nur zur
 
 Runtime-Secrets nicht in Git, Build-Logs, `hosting.json` oder Client-JavaScript speichern. Statische Quellen enthalten keine Zugangsdaten. Bei Änderung der kanonischen Origin mit derselben `SITE_ORIGIN` beim Build arbeiten (CSP-Hash der strukturierten Daten) und Runtime konfigurieren.
 
-## Produktionsaktivierung — konkrete Reihenfolge
+## Ablauf der ursprünglichen Produktionsaktivierung
 
 1. Kostenloser Tarif ist bestätigt und die dedizierte Pilotinstanz ist bereitgestellt (siehe `IDENTITY-PILOT.md`). Reauth-Einschränkung klären, ohne Produktionsinstanzen zu ersetzen. Keine kostenpflichtige Erweiterung ohne Freigabe. Eigene vertrauenswürdige Login-/Consent-/Registrierungs-/Verifizierungs-/Passwortreset-/Kontoverwaltungsseiten mit offiziellem Neon-SDK sind vorbereitet; erlaubte Origins minimal registrieren. Produktive E-Mail-Zustellung und Recovery wirklich testen.
 2. OAuth-Provider aktivieren: OIDC Discovery, JWKS, S256, Code Flow, genau benötigte Scopes; keine unkontrollierte dynamische Clientregistrierung. Zentraler Login muss eine echte IdP-Session herstellen und zum ursprünglichen Authorization Request zurückkehren.
@@ -44,7 +47,10 @@ Runtime-Secrets nicht in Git, Build-Logs, `hosting.json` oder Client-JavaScript 
 
 Aktuelle Tests prüfen State, Nonce, S256, Code-Einmaligkeit, JWS-Signatur, Issuer/Audience/Ablauf, verifizierte E-Mail, Sessionrotation, Ablauf, doppelte Cookies, Origin/CSRF, Backchannel-Signatur/Replays, Single-Use-Linking, Zuordnungskonflikte, historische IDs, fremde Issuer und HF-Guard.
 
-Nicht geprüft: echter zentraler Provider, SMTP/E-Mail-Roundtrip, produktive D1-Bindung, tatsächliche lokale Reauth-Adapter, Projektrollen in produktiven Umgebungen, globale Abmeldung, echte HF-Generierung und Datenbank-Restore. Diese Punkte sind Freigabekriterien, keine behaupteten Erfolge.
+Die echte Anmeldung über Neon Auth, die produktive D1-Bindung, die
+projektübergreifende Abmeldung und die Kontolöschung sind in
+[PROGRESS.md](../PROGRESS.md) belegt. Für den verbliebenen Bestand gilt
+das Verfahren in der [Migrationsübersicht](MIGRATION-INVENTORY.md).
 
 ## Vorübergehende Nichtverfügbarkeit
 
@@ -68,7 +74,9 @@ Private Vorschauen bleiben mit einer leeren Sitemap und `Disallow: /` gesperrt.
 1. In der [Google Search Console](https://search.google.com/search-console)
    die URL-Präfix-Property `https://worlds-hub.maki26.workers.dev/` auswählen
    oder anlegen. Die HTML-Tag-Methode deckt beide Sprachversionen ab.
-2. `Verify and deploy Worlds Hub` auf `main` mit `deploy=true` ausführen.
+2. `Verify and deploy Worlds Hub` auf `main` mit `deploy=true` und
+   `account_deletion_production=true` ausführen. Die zweite Auswahl hält
+   die bereits produktive Selbstlöschung bei einem neuen Release aktiv.
    Als `google_site_verification` nur den `content`-Wert aus dem von Google
    erzeugten Tag übergeben. Er wird als öffentliche Variable
    `GOOGLE_SITE_VERIFICATION` im Worker hinterlegt. Bei einem normalen

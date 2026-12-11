@@ -1,6 +1,16 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-10 (UTC)
+Stand: 2026-12-11 (UTC)
+
+Die vier produktiven Projektdatenbanken bestätigen vier übernommene und
+sieben selbst übernehmbare Altprofile. Die nächsten Zuordnungen erfordern
+die Bestätigung der jeweiligen Inhaber. Slop Urself hat außerdem zwei neu
+angelegte Worlds-Profile. [Migrationsübersicht](docs/MIGRATION-INVENTORY.md)
+
+Wrangler 4.171.0, `minimatch` 11.0.12 und `cross-spawn` 7.1.2 schließen die
+fünf Befunde im vollständigen npm-Audit. Der Audit meldet null Befunde.
+99 Tests, Typprüfung, Lint, Build und Worker-Trockenlauf bestanden. Die
+Prüfsummen des gebauten Workers und der Hosting-Datei sind identisch.
 
 Die dauerhafte Selbstlöschung ist seit 22:11 UTC produktiv. `ea0545a`
 läuft als Worker `9e39226e-3bd3-4e8f-b194-4d213b150c7e`.

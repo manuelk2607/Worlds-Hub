@@ -1,5 +1,19 @@
 # Kontenübernahme: tatsächlicher Bestand und Freigabegrenzen
 
+## Produktiver Abgleich am 11.12.2026
+
+| Projekt | Verknüpfte Altprofile | Selbst übernehmbar |
+| --- | ---: | ---: |
+| Music-Worlds | 1 | 0 |
+| Sprachwelten | 1 | 2 |
+| IT-Worlds | 1 | 1 |
+| Slop Urself | 1 | 4 |
+
+Die lesenden Abfragen lieferten ausschließlich Summen. Slop Urself hat
+zusätzlich zwei neu angelegte Worlds-Profile. Der Abgleich unterscheidet
+diese anhand der bestätigten Übernahmen im Audit von Altprofilen.
+Für die sieben offenen Übernahmen fehlt die Bestätigung der Inhaber.
+
 ## Produktiver Abgleich am 09.12.2026
 
 Lesende Summenabfragen bestätigten weiter vier übernommene Altprofile und
@@ -165,10 +179,11 @@ Eigentumsnachweis vorliegt; niemand erhält dadurch fremde Inhalte oder Rechte.
    sobald sie das Altprofil über seine bisherige Anmeldung nachweisen können.
    Fehlt dieser Weg, bleibt die Übernahme bis zum unabhängigen Nachweis gesperrt.
    Vor einer betreibergeführten Einzelübernahme Sicherung und Rücknahme prüfen.
-4. **Erledigt: D1-Migrationen und befristete Löschabnahme in QA und Produktion.**
-   Beide Tests löschten jeweils ein synthetisches Konto. Im Produktivtest
-   bestätigten alle vier Projekt-Empfänger die Zustellung. Für den
-   Regelbetrieb fehlt ein freigegebener, dauerhaft verfügbarer Löschzugang.
+4. **Erledigt: Zentrale Selbstlöschung im Regelbetrieb.** Die QA- und
+   Produktionsabnahme löschten je ein synthetisches Konto. Im Produktivtest
+   bestätigten alle vier Projekte die Zustellung. Seit dem 10.12.2026 läuft
+   die öffentliche Selbstlöschung mit dem projektspezifischen Neon-Schlüssel.
+   [Produktionslauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48659512714)
 
 
 ## Rücknahmequellen geprüft am 08.11.2026
