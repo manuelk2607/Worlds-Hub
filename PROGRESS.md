@@ -10,6 +10,14 @@ den Ausfallhinweis. 99 Tests, Typprüfung, Lint, Audit, Build und Worker-
 Trockenlauf bestanden. Chromium bei 1440 px und WebKit bei 320 px prüften
 Tastatur, Touch, den Sprachwechsel bei geöffneter Hilfe und die Links.
 
+`e6e9652` läuft als Worker `6034de20-ddcb-491c-98ec-75a8fdc9f0ef`.
+Der GitHub-Lauf lud den Worker erfolgreich hoch. Die erste Live-Prüfung
+zählte die Linkziele und ihre Sprachwechselattribute doppelt. Die korrigierte
+Prüfung vergleicht die vier `href`-Ziele beider Kontoseiten und bestand live
+einschließlich Anmeldung, Abmeldeempfängern und Kontolöschroute. Dafür war
+kein weiterer Upload erforderlich.
+[GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48755471331)
+
 Music-Worlds verlinkt den Hub auf Deutsch und Englisch in der gewählten
 Sprache. Der Link steht am Desktop im Seitenkopf und mobil im Seitenfuß.
 Chromium und WebKit, 65 Tests, 474 Integrationsprüfungen sowie die beiden

@@ -50,7 +50,9 @@ for(const path of paths){
     assert.match(body,path.startsWith('/en/')?/Sign in to Worlds/:/Bei Worlds anmelden/);
     assert.equal(response.headers.get('referrer-policy'),'same-origin');
     assert.ok(body.includes(transferHelpMarker));
-    assert.equal((body.match(/#profil-uebernehmen"/g)??[]).length,4);
+    const helpLinks=Array.from(body.matchAll(/\bhref="([^"#]+)#profil-uebernehmen"/g),match=>match[1]);
+    const detailPaths=path.startsWith('/en/')?publicPaths.slice(6):publicPaths.slice(1,5);
+    assert.deepEqual(helpLinks,detailPaths);
   }
   if(path==='/robots.txt'){
     assert.match(body,/Allow: \//);
