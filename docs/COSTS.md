@@ -1,8 +1,12 @@
 # Kostenloser Betrieb und Grenzen
 
-Stand 11.12.2026 für Neon-Tarif und Verbrauch. Für Cloudflare und GitHub
-liegen historische Ablesungen aus der Einrichtung vor. Die verwendeten
-Zugänge haben keine Leserechte für die aktuellen Abrechnungsberichte.
+Stand 11.12.2026.
+
+## Dezember-Abrechnung
+
+Laut Bestätigung des Kontoinhabers waren bis zum 11.12.2026 bei Cloudflare
+und GitHub jeweils **0,00 EUR** berechnet. Die API-Messwerte zur Nutzung
+stehen in den folgenden Abschnitten.
 
 ## Aktueller Betrieb
 
@@ -37,11 +41,7 @@ Music-Worlds hat den bestätigten projektinternen Deckel von 100 CU-Stunden,
 1 GiB Transfer und 512 MiB logischer Daten. Die früheren 2 CU-Stunden
 hatten die Datenbank angehalten. Alle fünf Compute-Werte liegen im
 Neon-Free-Kontingent. Die Neon-API hat den Tarif am 11.12. erneut als Free
-bestätigt. Cloudflare verweigerte den Abrechnungsabruf mit HTTP 403.
-GitHub meldete für den vorhandenen CLI-Zugang fehlende Berechtigung.
-Die [Cloudflare-Abrechnung](https://developers.cloudflare.com/billing/understand/how-billing-works/)
-und die [GitHub-Abrechnung](https://github.com/settings/billing) stehen im
-jeweils angemeldeten Konto zur Verfügung.
+bestätigt.
 
 ## Cloudflare-Nutzung am 10. Dezember
 

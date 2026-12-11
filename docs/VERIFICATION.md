@@ -80,9 +80,9 @@ verwendet im Quellcode die privaten Seitenmetadaten.
 
 Der belegte Neon-Tarif ist Free. Die Ablesung vom 11.12. lag bei allen fünf
 Projekten innerhalb des freien Rechenkontingents. Die fünf öffentlichen
-Repositories verwenden kostenfreie GitHub-Standardrunner. Die letzten
-einsehbaren Kontenabrechnungen für Cloudflare und GitHub stammen aus
-November. [Kosten, Messdaten und Tarifquellen](COSTS.md)
+Repositories verwenden kostenfreie GitHub-Standardrunner. Der Kontoinhaber
+bestätigte für Cloudflare und GitHub jeweils 0,00 EUR bis zum 11.12.2026.
+[Kosten, Messdaten und Tarifquellen](COSTS.md)
 
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im

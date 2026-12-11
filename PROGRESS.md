@@ -50,7 +50,8 @@ ohne Anmeldung mit HTTP 401.
 Die Neon-Produktionsprojekte lagen am 11.12. im Free-Kontingent.
 Cloudflare Analytics meldete für den 10.12. UTC 1.014 Aufrufe der fünf
 Worlds-Worker sowie 882 gelesene und 327 geschriebene Hub-D1-Zeilen.
-Für die aktuellen Kontenabrechnungen fehlen weiterhin die Leserechte.
+Der Kontoinhaber bestätigte für Cloudflare und GitHub bis zum 11.12.2026
+jeweils 0,00 EUR.
 [Kosten](docs/COSTS.md)
 
 Wrangler 4.171.0, `minimatch` 11.0.12 und `cross-spawn` 7.1.2 schließen die
