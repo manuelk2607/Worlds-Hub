@@ -38,6 +38,15 @@ browser starts a fresh central sign-in with the new password so that a
 replacement session from the same revocation second cannot reestablish
 older project access. The UI reports any outstanding project acknowledgement.
 
+For the remaining production browser check, use a distinct, email-verified
+test identity in a private window. Each project's OIDC callback establishes
+a local session before profile creation or linking. Open the four sign-in
+flows and verify those sessions before changing the test password in the Hub.
+Reload each existing project tab before starting any fresh sign-in and verify
+that it offers sign-in again. Music-Worlds and IT-Worlds expose the session
+state at `/api/worlds/status`. Sprachwelten and Slop Urself show it on
+`/auth/worlds`. The test needs neither project profile writes nor HF access.
+
 Apply D1 migrations 0007 and 0008 before turning on
 `MIGRATION_RECEIPT_ERASURE_ENABLED`. Verify receipt acceptance for other
 identities before enabling `IDENTITY_ACCOUNT_DELETION_ENABLED`. The deletion
