@@ -1,7 +1,7 @@
 # Produktives Cloudflare-Deployment
 
 - URL: https://worlds-hub.maki26.workers.dev/
-- Repository: https://github.com/manuelk2607/Worlds-Hub (privat)
+- Repository: https://github.com/manuelk2607/Worlds-Hub (öffentlich)
 - Worker: `worlds-hub`; Konto `ec3c070d8e4f88d2fc533d7d797f2daa`, bestehender Namespace `maki26.workers.dev`.
 - Konfiguration: `wrangler.jsonc`; ausschließlich neue freigegebene Hub-D1, keine KI- oder kostenpflichtigen Servicebindungen. `AUTH_ENABLED=true` ausschließlich für Hub-RP, zentrale Identität als Pilot, `PUBLIC_INDEXING=true`.
 - Erster erfolgreicher Lauf: https://github.com/manuelk2607/Worlds-Hub/actions/runs/41741651197
@@ -10,7 +10,7 @@
 
 ## Nachvollziehbarer Ablauf
 
-`.github/workflows/cloudflare.yml` läuft ausschließlich über `workflow_dispatch`. Gepinnte Actions-Commits, `contents: read`, maximal 10 Minuten, keine Artefakt-Uploads. Standard `deploy=false` führt Prüfungen aus. Ein produktiver Lauf prüft und deployt denselben Checkout von `main` und
+`.github/workflows/cloudflare.yml` läuft ausschließlich über `workflow_dispatch`. Gepinnte Actions-Commits, `contents: read`, maximal 10 Minuten, keine Artefakt-Uploads. Standard `deploy=false` führt Prüfungen aus. Mit `verify_deployed=true` prüft derselbe Lauf zusätzlich den veröffentlichten Worker einschließlich Abmeldung und Kontolöschung. Ein produktiver Lauf prüft und deployt denselben Checkout von `main` und
 führt anschließend `npm run smoke` aus. `deploy=true` verwendet regulär
 die vier produktiven Abmeldeempfänger und den internen IT-Worlds-Dienst
 für Migrationsnachweise. Die bisherige explizite Angabe
@@ -18,7 +18,8 @@ für Migrationsnachweise. Die bisherige explizite Angabe
 Pilotmodus erfordert `device_sign_out_pilot=true` und seine eigenen Secrets.
 
 ```sh
-gh workflow run cloudflare.yml --repo manuelk2607/Worlds-Hub --ref main -f deploy=true
+gh workflow run cloudflare.yml --repo manuelk2607/Worlds-Hub --ref main -f verify_deployed=true
+gh workflow run cloudflare.yml --repo manuelk2607/Worlds-Hub --ref main -f deploy=true -f account_deletion_production=true
 ```
 
 Vor jedem weiteren Lauf das vorhandene freie Actions-Kontingent beachten. Beim ersten Lauf: GitHub Free, 0.01 USD von 12.00 USD verwendet, 0 GB von 0.5 GB Storage. Keine zusätzlichen Kosten oder Upgrades veranlasst. Aktuelle Grenzen in `COSTS.md`.

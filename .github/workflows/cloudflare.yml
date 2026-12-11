@@ -8,6 +8,10 @@ on:
         description: Deploy checked commit to worlds-hub.maki26.workers.dev
         type: boolean
         default: false
+      verify_deployed:
+        description: Verify the running production Worker without deploying
+        type: boolean
+        default: false
       initialize_identity_secret:
         description: Initialize missing identity signing secret (explicit pilot setup only)
         type: boolean
@@ -164,10 +168,10 @@ jobs:
           fi
           npx --no-install wrangler secret list --name worlds-hub | jq -e 'all(.[]; .name != "IDENTITY_ACCOUNT_DELETION_PILOT")'
       - name: Verify production
-        if: inputs.deploy
+        if: inputs.deploy || inputs.verify_deployed
         env:
           EXPECT_DEVICE_SIGN_OUT_PILOT: ${{ inputs.device_sign_out_pilot }}
           EXPECT_DEVICE_SIGN_OUT_PRODUCTION: ${{ !inputs.device_sign_out_pilot }}
           EXPECT_ACCOUNT_DELETION_PILOT: ${{ inputs.account_deletion_pilot }}
-          EXPECT_ACCOUNT_DELETION_PRODUCTION: ${{ inputs.account_deletion_production }}
+          EXPECT_ACCOUNT_DELETION_PRODUCTION: ${{ inputs.account_deletion_production || !inputs.deploy }}
         run: npm run smoke
