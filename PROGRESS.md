@@ -8,7 +8,9 @@ liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 `noindex` an privaten Oberflächen und APIs der vier Welten. Am 11.12.
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
 erneut an. Der Bericht weist noch kein neues Lesedatum aus. Die Search
-Console meldet keine manuellen Maßnahmen.
+Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
+keine Hostprobleme, und Google bewertet `robots.txt` als gültig. Der dort
+ausgewiesene HTTP 404 betrifft `/favicon.ico`.
 
 Der produktive Passwortwechsel eines bestätigten Testkontos beendete in
 Safari die vorher aktiven Sitzungen im Hub und in allen vier Welten.

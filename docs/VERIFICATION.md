@@ -84,6 +84,14 @@ keine manuellen Maßnahmen.
 [Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
+Der Crawling-Bericht meldete am 11.12. keine Hostprobleme, und Google
+bewertet `robots.txt` als gültig. Von vier ausgewiesenen Anfragen vom
+02.12. lieferten die Startseite, das Client-Skript und `/favicon.svg`
+HTTP 200. Der einzige ausgewiesene HTTP 404 betraf `/favicon.ico`.
+Der Bericht enthält keinen Beispielabruf für `/sitemap.xml` und erklärt
+die Meldung des separaten Sitemap-Berichts daher nicht.
+[Crawling-Bericht](https://search.google.com/search-console/settings/crawl-stats?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
+
 Direkte, anonyme Produktionsabrufe am 11.12. bestätigten `noindex` für
 Sprachwelten-Profil und Verwaltung sowie die IT-Worlds-Fortschrittsseite.
 Diese IT-Seite lädt den persönlichen Lernstand aus einer geschützten API.
