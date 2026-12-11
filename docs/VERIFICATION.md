@@ -68,6 +68,14 @@ erneute Einreichung nach der HEAD-Korrektur. Der erneute Dashboardabruf am
 [Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
+Direkte, anonyme Produktionsabrufe am 11.12. bestätigten `noindex` für
+Sprachwelten-Profil und Verwaltung sowie die IT-Worlds-Fortschrittsseite.
+Diese IT-Seite lädt den persönlichen Lernstand aus einer geschützten API.
+Die Profil-API von Music-Worlds und die Statistik-API von Slop Urself
+antworteten ohne Anmeldung mit HTTP 401, `noindex` und `no-store`.
+Ein ungültiger Sprachwelten-Raumpfad lieferte HTTP 404. Die Raumroute
+verwendet im Quellcode die privaten Seitenmetadaten.
+
 ## Kosten und verbleibende Abnahme
 
 Der belegte Neon-Tarif ist Free. Die Ablesung vom 11.12. lag bei allen fünf

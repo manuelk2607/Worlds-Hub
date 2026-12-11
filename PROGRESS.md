@@ -4,8 +4,9 @@ Stand: 2026-12-11 (UTC)
 
 Die [Produktionsabnahme](docs/VERIFICATION.md) bündelt die belegten Releases,
 Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
-liefern weiterhin HTTP 200. Die Aktualisierung des Google-Sitemapberichts
-endete an einer Anmeldeseite.
+liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
+`noindex` an privaten Oberflächen und APIs der vier Welten. Die
+Aktualisierung des Google-Sitemapberichts endete an einer Anmeldeseite.
 
 Die Hub-Kontoseite bietet vor und nach der Anmeldung eine aufklappbare
 Übernahmehilfe in DE und EN. Sie führt zu den bestehenden Anleitungen und
