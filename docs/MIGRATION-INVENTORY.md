@@ -12,7 +12,14 @@
 Die lesenden Abfragen lieferten ausschließlich Summen. Slop Urself hat
 zusätzlich zwei neu angelegte Worlds-Profile. Der Abgleich unterscheidet
 diese anhand der bestätigten Übernahmen im Audit von Altprofilen.
-Für die sieben offenen Übernahmen fehlt die Bestätigung der Inhaber.
+Der anschließende Abgleich mit den Betriebsprotokollen ordnet fünf der
+sieben offenen Einträge Produktionstests zu. Das IT-Worlds-Testkonto entstand
+beim Datenbankumbau am 29.10.2026 und enthält eine Lernfortschrittszeile.
+Vier passwortgeschützte Slop-Profile stammen aus zwei dokumentierten
+Spieltests. Zwei Sprachwelten-Altprofile warten auf die Bestätigung ihrer
+Inhaber. Die Profilnamen stehen ausschließlich in der privaten Auskunft.
+[IT-Worlds-Test](https://github.com/manuelk2607/IT-Worlds/commit/4cb1a0f8d5af8563770a1ea11d54d153ef08359e) ·
+[Slop-Testprotokoll](https://github.com/manuelk2607/Slop_Urself/blob/3c6c9dd/docs/progress/2026-11-01-before-managed-official.md)
 
 ## Produktiver Abgleich am 09.12.2026
 
