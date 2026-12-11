@@ -9,6 +9,7 @@ export const css=String.raw`
 `;
 export const identityCss=String.raw`
 .account-page{max-width:1000px;padding-top:48px;padding-bottom:56px}.account-page h1{font-size:clamp(36px,4.3vw,58px);letter-spacing:-2px}.account-page .notice{border-radius:16px}
+.transfer-help summary{align-items:center;min-height:44px}.transfer-help ul{margin-bottom:0}.transfer-help a{text-decoration:underline;text-underline-offset:3px}
 
 .identity-shell{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:start;gap:clamp(32px,6vw,96px);padding-top:64px;padding-bottom:72px;max-width:1180px;min-height:calc(100svh - 290px)}
 .identity-intro .back{display:inline-block;font-size:13px;color:var(--muted);margin-bottom:30px}.identity-intro .eyebrow{font-size:10px;letter-spacing:1.5px;flex-wrap:wrap}

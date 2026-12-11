@@ -9,11 +9,14 @@ const verification=process.env.GOOGLE_SITE_VERIFICATION;
 for(const path of paths){
   const read=()=>fetch(origin+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
   const expectedTag=verification&&(path==='/'||path==='/en/')?`<meta name="google-site-verification" content="${verification}">`:undefined;
+  const isAccount=path==='/konto'||path==='/en/account';
+  const transferHelpMarker='data-i18n="account.transferHelp"';
   let response=await read();
   let body=await response.text();
   // The previous Worker may still serve these public responses just after an upload.
   const verificationInHead=()=>!expectedTag||body.match(/<head>[\s\S]*?<\/head>/)?.[0].includes(expectedTag);
-  const couldBePreviousVersion=()=>!verificationInHead()||(path==='/robots.txt'&&body.includes('Disallow: /konto\n'));
+  const couldBePreviousVersion=()=>!verificationInHead()||(path==='/robots.txt'&&body.includes('Disallow: /konto\n'))||
+    (isAccount&&!body.includes(transferHelpMarker));
   for(let attempt=0;attempt<4&&response.ok&&couldBePreviousVersion();attempt++){
     await delay(3000);
     response=await read();
@@ -41,7 +44,14 @@ for(const path of paths){
     };
     for(const [id,url] of Object.entries(targets))assert.ok(body.includes(`data-project-home="${id}" href="${url}"`),id);
   }
-  if(path==='/konto'||path==='/en/account'){assert.match(response.headers.get('x-robots-tag')!,/noindex/);assert.equal(response.headers.get('cache-control'),'no-store');assert.match(body,path.startsWith('/en/')?/Sign in to Worlds/:/Bei Worlds anmelden/);assert.equal(response.headers.get('referrer-policy'),'same-origin');}
+  if(isAccount){
+    assert.match(response.headers.get('x-robots-tag')!,/noindex/);
+    assert.equal(response.headers.get('cache-control'),'no-store');
+    assert.match(body,path.startsWith('/en/')?/Sign in to Worlds/:/Bei Worlds anmelden/);
+    assert.equal(response.headers.get('referrer-policy'),'same-origin');
+    assert.ok(body.includes(transferHelpMarker));
+    assert.equal((body.match(/#profil-uebernehmen"/g)??[]).length,4);
+  }
   if(path==='/robots.txt'){
     assert.match(body,/Allow: \//);
     assert.deepEqual(body.split('\n').filter(line=>line.startsWith('Disallow:')),['Disallow: /auth/','Disallow: /api/']);

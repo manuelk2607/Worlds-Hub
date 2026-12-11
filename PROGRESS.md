@@ -2,6 +2,14 @@
 
 Stand: 2026-12-11 (UTC)
 
+Die Hub-Kontoseite bietet vor und nach der Anmeldung eine aufklappbare
+Übernahmehilfe in DE und EN. Sie führt zu den bestehenden Anleitungen und
+erklärt, dass ein Altprofil vor dem Anlegen eines neuen Profils übernommen
+werden sollte. Bei fehlender Anmeldedienst-Konfiguration zeigt der Hub
+den Ausfallhinweis. 99 Tests, Typprüfung, Lint, Audit, Build und Worker-
+Trockenlauf bestanden. Chromium bei 1440 px und WebKit bei 320 px prüften
+Tastatur, Touch, den Sprachwechsel bei geöffneter Hilfe und die Links.
+
 Music-Worlds verlinkt den Hub auf Deutsch und Englisch in der gewählten
 Sprache. Der Link steht am Desktop im Seitenkopf und mobil im Seitenfuß.
 Chromium und WebKit, 65 Tests, 474 Integrationsprüfungen sowie die beiden

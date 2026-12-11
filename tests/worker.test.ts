@@ -54,6 +54,10 @@ test('localized account links lead to project profiles and distinguish transfer 
   assert.equal(guest.status,200);
   assert.match(guest.headers.get('x-robots-tag')!,/noindex/);
   assert.doesNotMatch(publicLinks,/data-project-account/);
+  for(const html of [guestHtml,signedIn]){
+   assert.ok(html.includes(t(locale,'account.transferHelp')));
+   assert.ok(html.includes(t(locale,'account.transferBeforeCreate')));
+  }
   for(const project of projects){
    assert.ok(project.url);
    const href=new URL(targets[project.id][locale],project.url).href;
@@ -62,6 +66,10 @@ test('localized account links lead to project profiles and distinguish transfer 
    assert.ok(signedIn.includes(link));
    assert.ok(publicLinks.includes(`data-project-home="${project.id}" href="${new URL(locale==='en'?localizedLaunchPaths[project.id]:'/',project.url).href}"`));
    const detail=await (await request(route(`world:${project.id}`,locale))).text();
+   const guide=`href="${route(`world:${project.id}`,locale)}#profil-uebernehmen"`;
+   assert.ok(guestHtml.includes(guide));
+   assert.ok(signedIn.includes(guide));
+   assert.ok(detail.includes('<h2 id="profil-uebernehmen">'));
    const transferKey=`projects.${project.id}.transfer` as const;
    assert.ok(detail.includes(`data-i18n="${transferKey}"`));
    assert.ok(detail.includes(t(locale,transferKey)));
@@ -74,7 +82,21 @@ test('localized account links lead to project profiles and distinguish transfer 
   }
  }
 });
-test('unconfigured SSO fails closed with no account creation/session and honest UI',async()=>{for(const path of ['/auth/login','/auth/callback','/auth/logout','/auth/backchannel-logout']){const r=await request(path,{}, {method:'POST'});assert.equal(r.status,503);assert.equal(r.headers.get('set-cookie'),null);assert.equal(r.headers.get('cache-control'),'no-store');assert.match(r.headers.get('x-robots-tag')!,/noindex/);}const r=await request('/konto');assert.match(await r.text(),/momentan noch kein zentrales Konto/);});
+test('unconfigured SSO fails closed with no account creation or session and shows the localized outage',async()=>{
+ for(const path of ['/auth/login','/auth/callback','/auth/logout','/auth/backchannel-logout']){
+  const r=await request(path,{}, {method:'POST'});
+  assert.equal(r.status,503);
+  assert.equal(r.headers.get('set-cookie'),null);
+  assert.equal(r.headers.get('cache-control'),'no-store');
+  assert.match(r.headers.get('x-robots-tag')!,/noindex/);
+ }
+ for(const locale of ['de','en'] as const){
+  const html=await (await request(route('account',locale))).text();
+  assert.ok(html.includes(t(locale,'account.preparing')));
+  assert.ok(html.includes(t(locale,'account.notReadyBody')));
+  assert.doesNotMatch(html,/data-auth-login/);
+ }
+});
 test('public crawlers can read noindex on unlisted Hub pages while private preview remains closed',async()=>{
  const preview=await (await request('/robots.txt')).text();
  assert.match(preview,/Disallow: \//);
