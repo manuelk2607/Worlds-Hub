@@ -70,7 +70,12 @@ Einstiegspunkte aller vier Projekte liefern HTTP 200 und enthalten im HTML
 einen direkten Link zurück zum Hub.
 
 Am 11.12. lieferten GET und HEAD der Hub-Sitemap HTTP 200. Die XML-Sitemap
-enthält zehn öffentliche DE/EN-URLs. Der Google-Verifizierungstag steht im
+enthält zehn öffentliche DE/EN-URLs. Alle zehn liefern ohne Weiterleitung
+HTTP 200, haben jeweils einen eigenen Titel, eine eigene Meta-Beschreibung
+und einen Canonical auf die exakte Sitemap-URL. Die fünf Sprachpaare
+stimmen in HTML und XML gegenseitig überein, einschließlich `x-default`.
+Beide Startseiten liefern ein sprachlich passendes `WebSite`-Schema mit
+vier Projektverweisen. Der Google-Verifizierungstag steht im
 HTML-Head beider Startseiten. Konto- und Identitätsseiten liefern `noindex`
 und `no-store`. Die Search-Console-Inhaberschaft wurde bestätigt. Der letzte
 einsehbare Bericht vom 09.12. zeigte die deutsche Startseite als indexiert
