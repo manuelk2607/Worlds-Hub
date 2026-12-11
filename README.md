@@ -29,6 +29,7 @@ Worker und Browserlogik sind TypeScript; esbuild bündelt alle Assets in einen E
 - `docs/ARCHITECTURE.md`: Entscheidung, Grenzen, Bedrohungen, Domain- und Logout-Verhalten.
 - `docs/INTEGRATION.md`: konkrete Änderungen pro Repository, Pilot und Rollback.
 - `docs/OPERATIONS.md`: Konfiguration, Bereitstellung, Aktivierungs- und SEO-Prüfung.
+- `docs/VERIFICATION.md`: produktive Abnahme mit Belegen für Hub und Projekte.
 - `PROGRESS.md`: verifizierter Fortschritt, offene Aufgaben und nächste Schritte.
 
 ## Produktion und Veröffentlichung

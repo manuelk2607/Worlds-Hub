@@ -1,40 +1,78 @@
-# Verifikation — 2026-11-04
+# Worlds Hub – Produktionsabnahme
 
-## Erfolgreich
+Stand: 11.12.2026 UTC. Die Tabelle nennt die für die Worlds-Integration
+zuletzt belegten Releases. Frühere Piloten, Rücknahmen und Sicherungen stehen
+in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INVENTORY.md).
 
-- TypeScript-Typprüfung und ESLint.
-- 52 Node-Tests: signierter isolierter OIDC-Anbieter, zwei getrennte Relying Parties, PKCE/State/Nonce/JWKS/Claims/Userinfo, frischer auth_time und Sperre unfreigegebener Reauth, Sessionrotation/CSRF/Logout/Replay, begrenzte Request-Bodies, Mapping-/HF-Guards.
-- Offizieller Neon-SDK-Proxy: eingeschränkte Endpunkte/Felder, Origin/CSRF, signierte Query unverändert, Tokenfilter, exakte Redirects und atomare Rate-Limits. Ed25519-Signatur zusätzlich geprüft. Ablaufbereinigung auf 500 Datensätze pro Tabelle begrenzt.
-- Lokale Identity-Oberfläche im Browser: Formularwechsel, E-Mail-/OTP-Felder und mobile 390-Pixel-Ansicht ohne horizontalen Überlauf geprüft; keine echte Anmeldung ausgeführt.
-- Migration und atomare Session-/Transaktionsoperationen auf echter SQLite-In-Memory-Datenbank (D1-kompatibles SQL), keine produktive DB-Verbindung für Tests.
-- HTTP-/SEO-/Security-Header-Prüfungen gegen den tatsächlich gebauten Worker, beide Indexierungsmodi.
-- Produktions-Build und Import-/ESM-Artefaktprüfung.
-- Gesamte npm-Abhängigkeitsprüfung: keine bekannten Schwachstellen nach gezieltem minimatch-Override; keine Ausnahmen oder force-Downgrades.
-- Browser-QA über echte Browseroberfläche: helle/dunkle Ansicht, persistierende Themenwahl, Interessenfilter (Kreativ -> genau Slop Urself, Alle -> vier Karten), Music-Detail und Konto-Navigation. Mobil 390/320 Pixel, kein horizontaler Dokumentüberlauf. Desktop-Layout visuell geprüft. Keine Fehler/Warnungen in der Browserkonsole.
-- Bestehende öffentliche Projekt-Homepages: jeweils HTTP 200. Keine pauschalen Weiterleitungen und keine Änderungen an Bestands-Repositories.
+## Produktive Funktionen und Prüfungen
 
-## Bewusste Grenzen
+| Anwendung | Commit und Cloudflare-Worker-Version | Nachweis |
+| --- | --- | --- |
+| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `e6e9652` · `6034de20-ddcb-491c-98ec-75a8fdc9f0ef` | 99 Tests, Typprüfung, Lint, Audit und Build. Übernahmehilfe in DE/EN lokal mit Chromium bei 1440 px und WebKit bei 320 px geprüft. Der Upload bestand. Der erste Live-Test zählte `href` und Sprachwechselattribut doppelt, die korrigierte Prüfung bestand am veröffentlichten Worker. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48755471331) · [Prüfkorrektur](https://github.com/manuelk2607/Worlds-Hub/commit/f58647a) |
+| [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `7ab87dc` · `6c14886c-23d5-4d2f-a2a5-0d5aafbb8d22` | 65 Tests, 474 isolierte Integrationsprüfungen, Worlds-Anmeldung mit Profilkontinuität und Live-Prüfung. Das verknüpfte Gastprofil nutzt seine bestehende Profil-ID. Navigation zum Hub in DE/EN einschließlich mobiler Fußzeile. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48753896511) |
+| [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6db0023` · `abb81556-40b5-4980-8bb1-fb1e4ea786ae` | 241 Tests, 204 Browserfälle und isolierte Auth- und HTTP-Integration. Die bestätigte Zuordnung erhält die ursprüngliche Profil-ID und Rollen. Der Inhaber sah seine bisherigen Beiträge nach der Worlds-Anmeldung. [Prüfungen](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662030040) · [Integration](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662029981) |
+| [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `72f6f77` · `634a8044-9181-4a6a-b6fc-b0e70fcef7d9` | 142 Tests bestanden, 11 optionale übersprungen. Typprüfung, Build, 528 öffentliche Sitemap-Seiten und private Zugriffsgrenzen geprüft. Der Inhaber bestätigte alle drei bisherigen Lernfortschritte nach der Umstellung. [Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/47216156783) |
+| [Slop Urself](https://slopurself.maki26.workers.dev/) | `604f35f` · `010325c5-87b5-45dc-9ad7-bfde681c6f00` | 18 Prüfungen am produktiven Worker. Die erneute Anmeldung öffnete das bisherige Spielprofil mit Lobby, Statistik und Archiv. Die persönliche Hugging-Face-Verknüpfung blieb am Profil, die Sperre für öffentliche Videogenerierung blieb aktiv. [Produktionsprüfung](https://github.com/manuelk2607/Slop_Urself/actions/runs/47131826175) |
 
-Die 52 Tests belegen den Auth-Client und dessen Sicherheitsverträge mit einem lokalen Testanbieter. Sie belegen **keinen** produktiven Neon-Cross-App-Login oder bereits migrierte Konten. SQLite-Tests ersetzen keine produktive Cloudflare-D1-Bindung. Keine vollständige Screenreader-/WCAG-Zertifizierung, kein externer Penetrationstest und kein Nachweis einer Google-Indexierung.
+## Anmeldung, Sitzungen und Daten
 
-Noch offen: echter IT-Pilot, Login-/Consent-/Recovery-/Verifikationsabläufe, produktive Rollen/RLS in Kombination mit Mapping, globaler IdP-Logout, reale HF-Authentifizierung/Generierungsfreigaben, verifizierter Backup/Restore ; öffentliche SEO-Abnahme für die Landingpage bestanden. Exakte Ursache der Reauth-Sperre: `IDENTITY-PILOT.md`.
+Worlds Hub liegt im eigenständigen [Repository](https://github.com/manuelk2607/Worlds-Hub).
+Neon Auth verwaltet die zentrale Identität, E-Mail-Bestätigung und Zugangsdaten.
+Der Hub und die vier Anwendungen verwenden getrennte OIDC-Clients mit
+Authorization Code und PKCE sowie eigene, an den jeweiligen Host gebundene
+Sitzungscookies. Rollen, Inhalte und lokale Profil-IDs liegen in den vier
+Projektdatenbanken. D1 speichert Hub-Sitzungen, Sprachpräferenzen sowie
+pseudonyme Zuordnungs- und Sicherheitsnachweise. Adventskalender ist unabhängig.
 
-## Produktive Cloudflare-Abnahme
+Die produktive Browserabnahme bestätigte die Wiederverwendung einer zentralen
+Sitzung in allen vier Projekten. Beim projektübergreifenden Abmelden waren
+nach Neuladen alle vier Sitzungen beendet. Die vier Projektdatenbanken
+bestätigten den Widerruf. Registrierung und E-Mail-Bestätigung wurden mit
+dem produktiven Hub geprüft. Der vollständige Passwort-Reset mit echter
+E-Mail-Zustellung wurde isoliert in DE und EN abgenommen. Die zentrale
+Selbstlöschung ist seit 10.12. produktiv. Ein separater Produktivtest löschte
+ein freigegebenes synthetisches Konto und bestätigte vier Zustellungen.
+[Abmeldelauf](https://github.com/manuelk2607/Worlds-Hub/actions/runs/44168123138) ·
+[Kontobetrieb und Sicherungen](IDENTITY-LIFECYCLE.md)
 
-GitHub-Actions-Lauf 41741651197 erfolgreich, Source 4719746, Cloudflare-Version ffe180c9-a53c-4764-a2a1-053bd0f07817. Das produktive Smoke-Skript hat alle zehn genannten Routen plus 404/gesperrtes SSO geprüft. HTTP 308 zur gewünschten HTTPS-Adresse, HTTPS 200, Zertifikat gültig. Live-Desktopansicht ohne Browserfehler; Belegbild im übergeordneten outputs-Verzeichnis. Diese Abnahme gilt für die Landingpage und den gesperrten Auth-Zustand, nicht für noch fehlendes produktives Cross-App-SSO.
+Pro Projekt ist ein Altprofil nach bestätigter Eigentümerschaft verknüpft.
+Die Übernahme prüft Altprofil und zentrale Anmeldung getrennt. Zwei
+Sprachwelten-Profile warten noch auf den Nachweis der Inhaber. Ein IT- und
+vier Slop-Testprofile stehen weiterhin als unverknüpfte Testeinträge im
+technischen Bestand. Die genehmigte Bereinigung anderer Profile und der
+Erhalt ihrer Inhalte sind in der [Migrationsübersicht](MIGRATION-INVENTORY.md) belegt.
 
-## Zentraler Live-Pilot
+## Oberfläche, Sprachen und Auffindbarkeit
 
-Actions 41802848674 / Source fdbe0a5 / Cloudflare-Version 8601e0db-653e-413b-8a27-2fdd639ab9d2 erfolgreich. Cookie-Signaturschlüssel direkt in Cloudflare initialisiert, Hub-D1 gebunden, zentrale Loginseite 200 mit CSRF-Cookie und private Header. Echter Neon-Sitzungsabruf anonym 200 mit null/null; fehlender CSRF bei sign-out 403. Discovery bestätigt exakten Issuer, S256 und EdDSA. Normaler Browser-Authorize-Aufruf erreicht die signierte und allowlistgeprüfte Hub-Loginseite. Öffentlicher Token-Client akzeptiert, nicht ausgestellter Code korrekt mit invalid_grant abgewiesen. Nutzer bestätigt Registrierung/E-Mail-Verifikation mit Erfolgsmeldung. Vollständiger Hub-Code-/Token-/Consent-/Sessionablauf und zweiter echter App-Client noch offen.
+Die Hub-Startseite zeigt alle vier Projektkacheln. Sprachwahl, Dark Mode,
+Kontoseiten, Projektlinks und Übernahmehilfe sind auf Deutsch und Englisch
+verfügbar. Die erste Wahl folgt der Browsersprache mit Deutsch als Rückfall.
+Die Präferenz kann im zentralen Profil gespeichert werden. Die Übernahme
+durch Schwesteranwendungen ist über einen gemeinsamen Sprachvertrag
+vorbereitet. Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
 
-## Browser-Regression beim Loginstart
+Am 11.12. lieferten GET und HEAD der Hub-Sitemap HTTP 200. Die XML-Sitemap
+enthält zehn öffentliche DE/EN-URLs. Der Google-Verifizierungstag steht im
+HTML-Head beider Startseiten. Konto- und Identitätsseiten liefern `noindex`
+und `no-store`. Die Search-Console-Inhaberschaft wurde bestätigt. Der letzte
+einsehbare Bericht vom 09.12. zeigte die deutsche Startseite als indexiert
+und für die Sitemap einen Abruffehler. Google bestätigte am selben Tag die
+erneute Einreichung nach der HEAD-Korrektur. Der erneute Dashboardabruf am
+11.12. endete an einer Anmeldeseite. Der aktuelle Google-Bericht bleibt offen.
+[Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
+[Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
-Native POST-Formulare unter Referrer-Policy no-referrer senden laut MDN Origin:null; strenge Origin-Prüfung lehnt diese ab. Für die Konto-Einstiegsseiten gilt deshalb same-origin (weiterhin kein Cross-Origin-Referrer); Reset-/Identity-/Callbackseiten bleiben no-referrer. Loginstart erfolgt zusätzlich per gleichursprünglichem JSON-POST und normaler Top-Level-Navigation zum unveränderten OIDC-Ziel. Keine Aufweichung der Origin-/CSRF-Prüfung. Quelle: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy , gelesen 2026-11-04. Regression: JSON-Start, browsergebundener Cookie, Code-/PKCE-Abschluss und Header-Trennung geprüft.
+## Kosten und verbleibende Abnahme
 
-## Erfolgreicher echter Hub-OIDC-Abschluss
+Der belegte Neon-Tarif ist Free. Die Ablesung vom 09.12. lag bei allen fünf
+Projekten innerhalb des freien Rechenkontingents. Die dokumentierten
+Cloudflare- und GitHub-Abrechnungswerte stammen aus November. Mailzustellung,
+Rechenzeit und private CI-Läufe bleiben an die jeweiligen Freikontingente
+gebunden. [Kosten, Messdaten und Tarifquellen](COSTS.md)
 
-Safari wurde nach persönlicher Freigabe des Nutzers auf `/konto` mit „Hallo, Manuel.“ und gültiger eigener Hub-Sitzung beobachtet. Damit sind der echte Code-/PKCE-/Token-/EdDSA-/Userinfo-/Sessionablauf und die bestätigte E-Mail im Hub belegt. Das ist noch keine Cross-App-Abnahme der vier Welten. Der zuvor manuelle Weiter-Schritt wird automatisch fortgesetzt; die überarbeitete kompakte Oberfläche ist lokal bei Desktop und 390 Pixeln einschließlich Formularwechsel ohne horizontalen Überlauf geprüft.
-
-## Lokaler atomarer Postgres-Mapping-Store
-
-Echtes Postgres/WASM über PGlite 0.5.15 ausschließlich im Speicher für Tests. Parametrisierter Store prüft Owner-Constraints und Audit-Rollback in einer atomaren Anweisung. Zielgerichtete Tests bestanden einschließlich nicht existierendem Legacy-Konto und unveränderten historischen IDs/Rollen; reale Neon-Multi-Connection-/RLS-Abnahme bleibt offen. Kein bestehendes App-Schema verändert.
+Die zwei offenen Sprachwelten-Übernahmen können im produktiven Dialog
+abgeschlossen werden, sobald ihre Inhaber den Besitz nachweisen. Der
+aktuelle Sitemapstatus hängt von Googles Abruf und dem Zugriff auf die
+Search Console ab. Die echte öffentliche Slop-Videogenerierung bleibt
+gesperrt. Die Browserabnahme verwendete das Archivspiel mit persönlicher
+HF-Verbindung.
