@@ -8,8 +8,8 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 
 | Anwendung | Commit und Cloudflare-Worker-Version | Nachweis |
 | --- | --- | --- |
-| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `a9d9f4f` · `a2e9a901-ec12-4476-a83a-b9faf76a5e3e` | 99 Tests, Typprüfung, Lint, Audit, Build und Live-Prüfung bestanden. XML- und Text-Sitemap liefern dieselben zehn URLs und sind in `robots.txt` verlinkt. Die Übernahmehilfe in DE/EN wurde mit Chromium bei 1440 px und WebKit bei 320 px geprüft. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958844436) · [Frühere Browserprüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48755471331) |
-| [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `7ab87dc` · `6c14886c-23d5-4d2f-a2a5-0d5aafbb8d22` | 65 Tests, 474 isolierte Integrationsprüfungen, Worlds-Anmeldung mit Profilkontinuität und Live-Prüfung. Das verknüpfte Gastprofil nutzt seine bestehende Profil-ID. Navigation zum Hub in DE/EN einschließlich mobiler Fußzeile. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48753896511) |
+| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `07e1fee` · `deed6f64-949b-4195-b5f1-bc466f70ed47` | 101 Tests, Typprüfung, Lint, Audit, Build und Live-Prüfung bestanden. Der private Sprachdienst ist veröffentlicht. XML- und Text-Sitemap liefern dieselben zehn URLs und sind in `robots.txt` verlinkt. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48960609598) |
+| [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `5a941f7` · `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` | 27 Tests, isolierte Integrationsprüfung, Audit, Build und Live-Prüfung der Veröffentlichung. Ein Browser-Test mit lokalen Testdaten prüfte die zentrale Sprachpräferenz bei widersprechenden lokalen Einstellungen in Chromium und WebKit. Frühere Produktionsabnahme bestätigte die bestehende Profil-ID. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228) |
 | [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6db0023` · `abb81556-40b5-4980-8bb1-fb1e4ea786ae` | 241 Tests, 204 Browserfälle und isolierte Auth- und HTTP-Integration. Die bestätigte Zuordnung erhält die ursprüngliche Profil-ID und Rollen. Der Inhaber sah seine bisherigen Beiträge nach der Worlds-Anmeldung. [Prüfungen](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662030040) · [Integration](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662029981) |
 | [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `72f6f77` · `634a8044-9181-4a6a-b6fc-b0e70fcef7d9` | 142 Tests bestanden, 11 optionale übersprungen. Typprüfung, Build, 528 öffentliche Sitemap-Seiten und private Zugriffsgrenzen geprüft. Der Inhaber bestätigte alle drei bisherigen Lernfortschritte nach der Umstellung. [Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/47216156783) |
 | [Slop Urself](https://slopurself.maki26.workers.dev/) | `604f35f` · `010325c5-87b5-45dc-9ad7-bfde681c6f00` | 18 Prüfungen am produktiven Worker. Die erneute Anmeldung öffnete das bisherige Spielprofil mit Lobby, Statistik und Archiv. Die persönliche Hugging-Face-Verknüpfung blieb am Profil, die Sperre für öffentliche Videogenerierung blieb aktiv. [Produktionsprüfung](https://github.com/manuelk2607/Slop_Urself/actions/runs/47131826175) |
@@ -60,9 +60,10 @@ Erhalt der übrigen Lern-, Spiel- und Videodaten.
 Die Hub-Startseite zeigt alle vier Projektkacheln. Sprachwahl, Dark Mode,
 Kontoseiten, Projektlinks und Übernahmehilfe sind auf Deutsch und Englisch
 verfügbar. Die erste Wahl folgt der Browsersprache mit Deutsch als Rückfall.
-Die Präferenz kann im zentralen Profil gespeichert werden. Die Übernahme
-durch Schwesteranwendungen ist über einen gemeinsamen Sprachvertrag
-vorbereitet. Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
+Die Präferenz kann im zentralen Profil gespeichert werden. Music-Worlds übernimmt die zentrale Sprache beim Worlds-Rücksprung.
+Die Integration der drei weiteren Projekte ist implementiert und lokal
+geprüft. Ihr Upload und die angemeldete Produktionsabnahme stehen aus.
+Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
 
 Anonyme Produktionsabrufe bestätigten die gegenseitige Verlinkung am 11.12.
 Beide Hub-Startseiten verlinken alle vier Welten. Die öffentlichen

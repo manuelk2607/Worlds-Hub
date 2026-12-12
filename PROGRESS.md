@@ -2,14 +2,21 @@
 
 Stand: 2026-12-12 (UTC)
 
-Die automatische Sprachübernahme wird projektweise angeschlossen. Der Hub
-liest das bestehende D1-Sprachprofil über einen privaten Cloudflare-Dienst.
-Der OIDC-Rücksprung übergibt ausschließlich bestätigten Aussteller und
-Kontokennung. Tests prüften DE und EN, unbekannte Konten, eine fremde
-Ausstellerkennung und das Fehlen eines öffentlichen Abrufpfads in workerd.
-Eine fehlende Präferenz oder ein Dienstausfall lässt den Login fortfahren.
-Keine Datenbankmigration. Die Bestätigung an den produktiven Projektseiten
-steht aus. [Sprachvertrag](docs/I18N.md)
+Der Hub (`07e1fee`, Worker `deed6f64-949b-4195-b5f1-bc466f70ed47`)
+und Music-Worlds (`5a941f7`, Worker `9edbf632-3fda-4c1e-838a-ff4e56ba7e37`)
+enthalten produktiv die automatische Sprachübernahme. Hub: 101 Tests, Lint,
+Typprüfung, Build und Live-Prüfung. Music: 27 Tests, Audit, isolierte
+Integration, Build und Live-Prüfung. Chromium und WebKit bestätigten DE
+und EN mit lokalen Browserdaten. Der echte Sprachwechsel mit einem
+produktiven Konto steht noch zur Browserabnahme an.
+[Hub-Deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48960609598) ·
+[Music-Worlds-Deployment](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228)
+
+IT-Worlds `3c71f6c`, Sprachwelten `6130be1` und Slop Urself `93241ed`
+sind geprüft und auf den jeweiligen Release-Zweigen verfügbar. Der
+Cloudflare-Upload für diese drei steht aus. Die vorhandenen produktiven
+Tabellen und IT-Worlds-Rollenrechte wurden lesend geprüft. Kein
+Datenbankschema wird geändert. [Sprachvertrag](docs/I18N.md)
 
 Die [Produktionsabnahme](docs/VERIFICATION.md) bündelt die belegten Releases,
 Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
