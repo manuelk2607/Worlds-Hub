@@ -2,6 +2,12 @@
 
 Stand: 2026-12-12 (UTC)
 
+IT-Worlds (`2600c05`) und Music-Worlds (`1c74cb3`) zeigen produktiv
+den Profilknopf mit Personensymbol und einen direkten Link zur
+Kontoverwaltung im Hub nach dem Vorbild von Sprachwelten. Anonyme
+Live-Browserprüfungen in DE/EN und Prüfungen mit lokalen Testsitzungen
+bestanden. Die projektbezogenen Profilfunktionen bleiben erreichbar.
+
 Die automatische Sprachübernahme beim Worlds-Login ist in allen vier
 Projekten produktiv. Die Auswahl wird im Hub-Profil gespeichert. Nach der
 Anmeldung übernimmt jedes Projekt DE oder EN über den privaten Hub-Dienst
