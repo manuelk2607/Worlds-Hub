@@ -84,7 +84,7 @@ export default {
   if(path==='/favicon.svg'&&request.method==='GET')return finish(text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f7f7f2"/><rect x="8" y="8" width="10" height="10" rx="3" fill="#ac95d2"/><rect x="22" y="8" width="10" height="10" rx="3" fill="#dba677"/><rect x="8" y="22" width="10" height="10" rx="3" fill="#8faec3"/><rect x="22" y="22" width="10" height="10" rx="3" fill="#9fb681"/></svg>','image/svg+xml'));
   const head=request.method==='HEAD';
   if(path==='/robots.txt'&&(request.method==='GET'||head)){
-   const rules=env.PUBLIC_INDEXING==='true'?`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n';
+   const rules=env.PUBLIC_INDEXING==='true'?`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/sitemap.txt\n`:'User-agent: *\nDisallow: /\n';
    return finish(text(head?null:rules,'text/plain'));
   }
   if(path==='/sitemap.txt'&&(request.method==='GET'||head)){

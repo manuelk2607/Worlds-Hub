@@ -16,6 +16,11 @@ Audit und die Live-Prüfung einschließlich Kontolöschroute bestanden.
 Die separate Einreichung und Googles Verarbeitung der Text-Sitemap sind
 offen. [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958575590)
 
+`robots.txt` listet zusätzlich die Text-Sitemap, damit Suchmaschinen sie
+direkt entdecken können. 99 Tests, Typprüfung, Lint, Build und
+Artefaktprüfung bestanden lokal. In Vorabumgebungen werden weiterhin
+keine Sitemap-Adressen angegeben.
+
 Die Search Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
 keine Hostprobleme, und Google bewertet `robots.txt` als gültig. Der dort
 ausgewiesene HTTP 404 betrifft `/favicon.ico`.

@@ -6,6 +6,7 @@ if(!raw.startsWith('https://')&&!['localhost','127.0.0.1'].includes(new URL(raw)
 const publicPaths=['/','/welten/music-worlds','/welten/sprachwelten','/welten/it-worlds','/welten/slop-urself','/en/','/en/worlds/music-worlds','/en/worlds/sprachwelten','/en/worlds/it-worlds','/en/worlds/slop-urself'];
 const paths=[...publicPaths,'/konto','/en/account','/robots.txt','/sitemap.xml','/sitemap.txt','/styles.css','/client.js'];
 const verification=process.env.GOOGLE_SITE_VERIFICATION;
+const sitemapRules=[`Sitemap: ${origin}/sitemap.xml`,`Sitemap: ${origin}/sitemap.txt`];
 for(const path of paths){
   const read=()=>fetch(origin+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
   const expectedTag=verification&&(path==='/'||path==='/en/')?`<meta name="google-site-verification" content="${verification}">`:undefined;
@@ -16,7 +17,7 @@ for(const path of paths){
   // The previous Worker may still serve these public responses just after an upload.
   const verificationInHead=()=>!expectedTag||body.match(/<head>[\s\S]*?<\/head>/)?.[0].includes(expectedTag);
   const couldBePreviousVersion=()=>(path==='/sitemap.txt'&&response.status===404)||(response.ok&&
-    (!verificationInHead()||(path==='/robots.txt'&&body.includes('Disallow: /konto\n'))||(isAccount&&!body.includes(transferHelpMarker))));
+    (!verificationInHead()||(path==='/robots.txt'&&!sitemapRules.every(rule=>body.includes(rule+'\n')))||(isAccount&&!body.includes(transferHelpMarker))));
   for(let attempt=0;attempt<4&&couldBePreviousVersion();attempt++){
     await delay(3000);
     response=await read();
@@ -57,7 +58,7 @@ for(const path of paths){
   if(path==='/robots.txt'){
     assert.match(body,/Allow: \//);
     assert.deepEqual(body.split('\n').filter(line=>line.startsWith('Disallow:')),['Disallow: /auth/','Disallow: /api/']);
-    assert.ok(body.includes(origin+'/sitemap.xml'));
+    assert.deepEqual(body.split('\n').filter(line=>line.startsWith('Sitemap: ')),sitemapRules);
   }
   if(path==='/sitemap.xml'){assert.equal((body.match(/<loc>/g)??[]).length,10);assert.equal((body.match(/hreflang="en"/g)??[]).length,10);assert.doesNotMatch(body,/\/(konto|account|auth|admin|rooms)(\/|<)/);assert.ok(body.includes(origin));}
   if(path==='/sitemap.txt'){

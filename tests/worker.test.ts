@@ -100,6 +100,7 @@ test('unconfigured SSO fails closed with no account creation or session and show
 test('public crawlers can read noindex on unlisted Hub pages while private preview remains closed',async()=>{
  const preview=await (await request('/robots.txt')).text();
  assert.match(preview,/Disallow: \//);
+ assert.doesNotMatch(preview,/^Sitemap:/m);
  assert.doesNotMatch(await (await request('/sitemap.xml')).text(),/<loc>/);
  assert.equal(await (await request('/sitemap.txt')).text(),'');
  assert.match((await request('/')).headers.get('x-robots-tag')!,/noindex/);
@@ -115,8 +116,13 @@ test('public crawlers can read noindex on unlisted Hub pages while private previ
  assert.deepEqual((await plain.text()).trimEnd().split('\n'),Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g),match=>match[1]));
 
  const robots=await (await request('/robots.txt',env)).text();
- const blocked=robots.split('\n').filter(line=>line.startsWith('Disallow: ')).map(line=>line.slice(10));
+ const rules=robots.split('\n');
+ const blocked=rules.filter(line=>line.startsWith('Disallow: ')).map(line=>line.slice(10));
  assert.deepEqual(blocked,['/auth/','/api/']);
+ assert.deepEqual(rules.filter(line=>line.startsWith('Sitemap: ')),[
+  `Sitemap: ${origin}/sitemap.xml`,
+  `Sitemap: ${origin}/sitemap.txt`,
+ ]);
  for(const locale of ['de','en'] as const){
   const home=await (await request(route('home',locale),env)).text();
   assert.match(home,/<meta name="robots" content="index,follow">/);
