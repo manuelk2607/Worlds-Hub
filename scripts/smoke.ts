@@ -4,7 +4,7 @@ const raw=process.argv[2]??'https://worlds-hub.maki26.workers.dev';
 const origin=new URL(raw).origin;
 if(!raw.startsWith('https://')&&!['localhost','127.0.0.1'].includes(new URL(raw).hostname))throw new Error('HTTPS required');
 const publicPaths=['/','/welten/music-worlds','/welten/sprachwelten','/welten/it-worlds','/welten/slop-urself','/en/','/en/worlds/music-worlds','/en/worlds/sprachwelten','/en/worlds/it-worlds','/en/worlds/slop-urself'];
-const paths=[...publicPaths,'/konto','/en/account','/robots.txt','/sitemap.xml','/styles.css','/client.js'];
+const paths=[...publicPaths,'/konto','/en/account','/robots.txt','/sitemap.xml','/sitemap.txt','/styles.css','/client.js'];
 const verification=process.env.GOOGLE_SITE_VERIFICATION;
 for(const path of paths){
   const read=()=>fetch(origin+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
@@ -15,9 +15,9 @@ for(const path of paths){
   let body=await response.text();
   // The previous Worker may still serve these public responses just after an upload.
   const verificationInHead=()=>!expectedTag||body.match(/<head>[\s\S]*?<\/head>/)?.[0].includes(expectedTag);
-  const couldBePreviousVersion=()=>!verificationInHead()||(path==='/robots.txt'&&body.includes('Disallow: /konto\n'))||
-    (isAccount&&!body.includes(transferHelpMarker));
-  for(let attempt=0;attempt<4&&response.ok&&couldBePreviousVersion();attempt++){
+  const couldBePreviousVersion=()=>(path==='/sitemap.txt'&&response.status===404)||(response.ok&&
+    (!verificationInHead()||(path==='/robots.txt'&&body.includes('Disallow: /konto\n'))||(isAccount&&!body.includes(transferHelpMarker))));
+  for(let attempt=0;attempt<4&&couldBePreviousVersion();attempt++){
     await delay(3000);
     response=await read();
     body=await response.text();
@@ -60,6 +60,11 @@ for(const path of paths){
     assert.ok(body.includes(origin+'/sitemap.xml'));
   }
   if(path==='/sitemap.xml'){assert.equal((body.match(/<loc>/g)??[]).length,10);assert.equal((body.match(/hreflang="en"/g)??[]).length,10);assert.doesNotMatch(body,/\/(konto|account|auth|admin|rooms)(\/|<)/);assert.ok(body.includes(origin));}
+  if(path==='/sitemap.txt'){
+    assert.equal(response.headers.get('content-type'),'text/plain; charset=utf-8');
+    assert.equal(response.headers.get('x-robots-tag'),null);
+    assert.deepEqual(body.trimEnd().split('\n').sort(),publicPaths.map(page=>origin+page).sort());
+  }
   console.log('PASS '+path);
 }
 const sitemapHead=()=>fetch(origin+'/sitemap.xml',{method:'HEAD',redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});

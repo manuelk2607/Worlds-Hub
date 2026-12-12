@@ -7,8 +7,12 @@ Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
 liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 `noindex` an privaten Oberflächen und APIs der vier Welten. Am 11.12.
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
-erneut an. Der Bericht weist noch kein neues Lesedatum aus. Die Search
-Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
+erneut an. Die Detailansicht zeigt inzwischen den 11.12. als neues
+Lesedatum, aber weiterhin einen Abruffehler und null erkannte Seiten.
+`/sitemap.txt` bietet dieselben zehn öffentlichen URLs als unterstütztes
+Textformat für den Vergleich in der Search Console an. Lokal bestanden
+99 Tests, Typprüfung, Lint, Build und Artefaktprüfung. Die Search Console
+meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
 keine Hostprobleme, und Google bewertet `robots.txt` als gültig. Der dort
 ausgewiesene HTTP 404 betrifft `/favicon.ico`.
 

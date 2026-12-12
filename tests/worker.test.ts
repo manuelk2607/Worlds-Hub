@@ -101,12 +101,18 @@ test('public crawlers can read noindex on unlisted Hub pages while private previ
  const preview=await (await request('/robots.txt')).text();
  assert.match(preview,/Disallow: \//);
  assert.doesNotMatch(await (await request('/sitemap.xml')).text(),/<loc>/);
+ assert.equal(await (await request('/sitemap.txt')).text(),'');
  assert.match((await request('/')).headers.get('x-robots-tag')!,/noindex/);
 
  const env={PUBLIC_INDEXING:'true',GOOGLE_SITE_VERIFICATION:'test-ownership-value'};
  const xml=await (await request('/sitemap.xml',env)).text();
  assert.equal((xml.match(/<loc>/g)??[]).length,10);
  assert.equal((xml.match(/hreflang="en"/g)??[]).length,10);
+ const plain=await request('/sitemap.txt',env);
+ assert.equal(plain.status,200);
+ assert.equal(plain.headers.get('content-type'),'text/plain; charset=utf-8');
+ assert.equal(plain.headers.get('x-robots-tag'),null);
+ assert.deepEqual((await plain.text()).trimEnd().split('\n'),Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g),match=>match[1]));
 
  const robots=await (await request('/robots.txt',env)).text();
  const blocked=robots.split('\n').filter(line=>line.startsWith('Disallow: ')).map(line=>line.slice(10));
@@ -133,7 +139,7 @@ test('public crawlers can read noindex on unlisted Hub pages while private previ
 });
 test('crawler resources return the same metadata on HEAD as GET, with no body',async()=>{
  for(const env of [{},{PUBLIC_INDEXING:'true'}]){
-  for(const path of ['/sitemap.xml','/robots.txt']){
+  for(const path of ['/sitemap.xml','/sitemap.txt','/robots.txt']){
    const get=await request(path,env);
    const head=await request(path,env,{method:'HEAD',headers:{'accept-language':'en-US'}});
    assert.equal(head.status,200,path);

@@ -74,7 +74,7 @@ export default {
   const url=new URL(request.url),path=url.pathname,origin=env.SITE_ORIGIN??DEFAULT_ORIGIN,matched=matchRoute(path),locale=pageLocale(request,matched);
   const nonce=crypto.randomUUID().replaceAll('-','');
   const publicPaths=new Set<string>(publicRouteIds.flatMap(id=>locales.map(language=>route(id,language))));
-  const isPrivate=!publicPaths.has(path)&&!['/styles.css','/client.js','/favicon.svg','/robots.txt','/sitemap.xml'].includes(path);
+  const isPrivate=!publicPaths.has(path)&&!['/styles.css','/client.js','/favicon.svg','/robots.txt','/sitemap.xml','/sitemap.txt'].includes(path);
   const finish=(response:Response)=>{const secured=secure(response,isPrivate,nonce,!!matched||path.startsWith('/identity/'));
    const routeId=matched?.id;if(routeId&&['account','signIn','signUp'].includes(routeId))secured.headers.set('Referrer-Policy','same-origin');return secured;};
   if(url.protocol==='http:'&&!['localhost','127.0.0.1'].includes(url.hostname))return finish(new Response(null,{status:308,headers:{location:'https://'+url.host+url.pathname+url.search}}));
@@ -86,6 +86,12 @@ export default {
   if(path==='/robots.txt'&&(request.method==='GET'||head)){
    const rules=env.PUBLIC_INDEXING==='true'?`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\n`:'User-agent: *\nDisallow: /\n';
    return finish(text(head?null:rules,'text/plain'));
+  }
+  if(path==='/sitemap.txt'&&(request.method==='GET'||head)){
+   const urls=!head&&env.PUBLIC_INDEXING==='true'
+    ?publicRouteIds.flatMap(id=>locales.map(language=>origin+route(id,language)+'\n')).join('')
+    :null;
+   return finish(text(urls,'text/plain'));
   }
   if(path==='/sitemap.xml'&&(request.method==='GET'||head)){
    if(head)return finish(text(null,'application/xml'));

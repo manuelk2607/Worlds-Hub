@@ -82,10 +82,11 @@ einsehbare Bericht vom 09.12. zeigte die deutsche Startseite als indexiert
 und für die Sitemap einen Abruffehler. Am 11.12. zeigte die Search Console
 weiterhin den Fehler zum Abruf vom 09.12. Der Live-Test derselben Sitemap
 meldete am 11.12. „Crawling erlaubt: Ja“ und „Seitenabruf: Erfolgreich“.
-Google bestätigte die erneute Einreichung. Auch nach dem Neuladen zeigte
-der Sitemap-Bericht für die Einreichung vom 11.12. weiterhin einen Abruffehler,
-null erkannte Seiten und kein neues Lesedatum. Die Search Console meldet
-keine manuellen Maßnahmen.
+Google bestätigte die erneute Einreichung. Die Detailansicht nennt den
+11.12. als neues Lesedatum und meldet weiterhin einen Abruffehler mit null
+erkannten Seiten. Die Text-Sitemap wurde lokal gegen dieselben zehn URLs
+geprüft, um das XML-Format als mögliche Ursache einzugrenzen. Die Search
+Console meldet keine manuellen Maßnahmen.
 [Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
