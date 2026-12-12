@@ -8,6 +8,7 @@ import {migrationConfig, readMigrationStatus, receiveMigrationReceipt, type Migr
 import {pruneHubRevocations} from './hub-session-revocation.ts';
 import {processAccountDeletion,pruneCompletedAccountDeletions,warnAccountDeletionRetry} from './identity-deletion.ts';
 import {deliverProjectRevocations,pruneProjectRevocationDeliveries} from './project-session-events.ts';
+import {readLocalePreference} from './locale-preferences.ts';
 import {D1AuthStore} from '../packages/auth/store.ts';
 import {backchannelLogout,boundedBody,callback,logout,OidcProviderUnavailable,sameOrigin,session,startLogin,type AuthConfig} from '../packages/auth/oidc.ts';
 import {browserLocale,cookieLocale,languageCookie,locales,matchRoute,publicRouteIds,requestLocale,route,t,type Locale,type MessageKey,type Values} from './i18n/core.ts';
@@ -64,8 +65,7 @@ async function localePreference(request:Request,config:AuthConfig|null,db:D1Data
     .bind(config.issuer,subject,body.locale,Date.now()).run();
    if(!body.initial)return json({locale:body.locale});
   }
-  const row=await db.prepare('SELECT locale FROM user_preferences WHERE issuer = ? AND subject = ?').bind(config.issuer,subject).first<{locale:Locale}>();
-  return json({locale:row?.locale??null});
+  return json({locale:await readLocalePreference(db,config.issuer,subject)});
  }catch{return json({error:'PREFERENCE_UNAVAILABLE'},503);}
 }
 

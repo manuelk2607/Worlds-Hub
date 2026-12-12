@@ -2,6 +2,15 @@
 
 Stand: 2026-12-12 (UTC)
 
+Die automatische Sprachübernahme wird projektweise angeschlossen. Der Hub
+liest das bestehende D1-Sprachprofil über einen privaten Cloudflare-Dienst.
+Der OIDC-Rücksprung übergibt ausschließlich bestätigten Aussteller und
+Kontokennung. Tests prüften DE und EN, unbekannte Konten, eine fremde
+Ausstellerkennung und das Fehlen eines öffentlichen Abrufpfads in workerd.
+Eine fehlende Präferenz oder ein Dienstausfall lässt den Login fortfahren.
+Keine Datenbankmigration. Die Bestätigung an den produktiven Projektseiten
+steht aus. [Sprachvertrag](docs/I18N.md)
+
 Die [Produktionsabnahme](docs/VERIFICATION.md) bündelt die belegten Releases,
 Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
 liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
