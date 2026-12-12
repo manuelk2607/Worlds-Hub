@@ -9,17 +9,14 @@ liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
 erneut an. Die Detailansicht zeigt inzwischen den 11.12. als neues
 Lesedatum, aber weiterhin einen Abruffehler und null erkannte Seiten.
-`7e9b55c` läuft als Worker `779b9f54-cb72-463d-9b12-ee07f19e64d4`.
+`a9d9f4f` läuft als Worker `a2e9a901-ec12-4476-a83a-b9faf76a5e3e`.
 `/sitemap.txt` liefert produktiv dieselben zehn öffentlichen URLs wie das
-XML. GET und HEAD liefern HTTP 200. 99 Tests, Typprüfung, Lint, Build,
-Audit und die Live-Prüfung einschließlich Kontolöschroute bestanden.
-Die separate Einreichung und Googles Verarbeitung der Text-Sitemap sind
-offen. [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958575590)
-
-`robots.txt` listet zusätzlich die Text-Sitemap, damit Suchmaschinen sie
-direkt entdecken können. 99 Tests, Typprüfung, Lint, Build und
-Artefaktprüfung bestanden lokal. In Vorabumgebungen werden weiterhin
-keine Sitemap-Adressen angegeben.
+XML. GET und HEAD liefern HTTP 200. Die produktive `robots.txt` verweist
+auf beide Formate. Vorabumgebungen veröffentlichen keine Sitemap-Adressen.
+99 Tests, Typprüfung, Lint, Build, Audit und die Live-Prüfung einschließlich
+Kontolöschroute bestanden. Für den separaten Search-Console-Bericht der
+Text-Sitemap steht die Einreichung über die angemeldete Property noch aus.
+[GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958844436)
 
 Die Search Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
 keine Hostprobleme, und Google bewertet `robots.txt` als gültig. Der dort
