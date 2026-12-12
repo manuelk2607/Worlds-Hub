@@ -20,10 +20,9 @@ Tests, Builds und produktive öffentliche Prüfungen bestanden. Workerd prüfte
 beide gültigen Sprachwerte, fehlende Präferenz, fremden Aussteller und den
 privaten Abruf. Chromium und WebKit bestätigten die Übernahme mit Testdaten
 bei widersprechender lokaler Sprache. In Slop betrifft DE/EN die bereits
-übersetzten Worlds-Texte. Ein angemeldeter Nutzer bestätigte produktiv
-die automatische Übernahme von Englisch in IT-Worlds und Sprachwelten.
-Eine entsprechende Bestätigung für Music-Worlds und Slop Urself steht
-noch aus. Sprachwelten und Slop wurden nach Erkennung
+übersetzten Worlds-Texte. Der Kontoinhaber bestätigte produktiv die
+automatische Übernahme von Englisch nach der Anmeldung in allen vier
+Projekten. Sprachwelten und Slop wurden nach Erkennung
 lokaler Synchronisierungskopien mit bereinigten Paketen erneut ausgerollt.
 [Produktionsabnahme](docs/VERIFICATION.md) · [Sprachvertrag](docs/I18N.md)
 
