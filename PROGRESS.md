@@ -14,8 +14,11 @@ Lesedatum, aber weiterhin einen Abruffehler und null erkannte Seiten.
 XML. GET und HEAD liefern HTTP 200. Die produktive `robots.txt` verweist
 auf beide Formate. Vorabumgebungen veröffentlichen keine Sitemap-Adressen.
 99 Tests, Typprüfung, Lint, Build, Audit und die Live-Prüfung einschließlich
-Kontolöschroute bestanden. Für den separaten Search-Console-Bericht der
-Text-Sitemap steht die Einreichung über die angemeldete Property noch aus.
+Kontolöschroute bestanden. Der Kontoinhaber reichte die Text-Sitemap am
+12.12. ein. Unmittelbar danach meldete Search Console „Konnte nicht
+abgerufen werden“. Google versucht fehlgeschlagene Abrufe einige Tage
+erneut. Nächster Abgleich am 15.12. anhand des Status und der Fehlerdetails
+dieses Eintrags. [Google-Hilfe](https://support.google.com/webmasters/answer/7451001?hl=de)
 [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958844436)
 
 Die Search Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet

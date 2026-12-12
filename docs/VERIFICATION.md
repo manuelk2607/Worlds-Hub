@@ -87,9 +87,11 @@ Google bestätigte die erneute Einreichung. Die Detailansicht nennt den
 erkannten Seiten. Seit dem 12.12. liefert der Hub zusätzlich eine Text-Sitemap
 mit denselben zehn URLs. Direkte Produktionsabrufe bestätigten HTTP 200 für
 GET und HEAD sowie die Verweise auf beide Formate in `robots.txt`.
-Suchmaschinen können beide Formate dort entdecken. Für einen Eintrag im
-separaten Sitemap-Bericht verlangt Google die Einreichung über die Search
-Console oder deren API. Die Search Console meldet keine manuellen Maßnahmen.
+Suchmaschinen können beide Formate dort entdecken. Der Kontoinhaber reichte
+`sitemap.txt` am 12.12. in Search Console ein und meldete unmittelbar danach
+den Status „Konnte nicht abgerufen werden“. Dieser Befund stammt aus seinem
+Bericht. Die Ergebnisse von Googles automatischen Wiederholungsversuchen
+stehen aus. Die letzte geprüfte Anzeige meldete keine manuellen Maßnahmen.
 [XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
 [Google-Hilfe zum Sitemap-Bericht](https://support.google.com/webmasters/answer/7451001) ·
@@ -122,6 +124,9 @@ bestätigte für Cloudflare und GitHub jeweils 0,00 EUR bis zum 11.12.2026.
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
 produktiven Dialog. Google meldet beim erneuten XML-Abruf weiterhin einen
-Fehler. Für die Text-Sitemap stehen Einreichung und ein Search-Console-Bericht
-aus. Die öffentliche Slop-Videogenerierung bleibt gesperrt. Die Browserabnahme
-verwendete das Archivspiel mit persönlicher HF-Verbindung.
+Fehler. Für die am 12.12. eingereichte Text-Sitemap bleibt der erfolgreiche
+Abruf offen. Der nächste Abgleich ist für den 15.12. vorgesehen. Falls Google
+den Abruf weiterhin als fehlgeschlagen meldet, sind die Fehlerdetails für
+diesen Eintrag der nächste Anhaltspunkt. Die öffentliche Slop-Videogenerierung
+bleibt gesperrt. Die Browserabnahme verwendete das Archivspiel mit
+persönlicher HF-Verbindung.
