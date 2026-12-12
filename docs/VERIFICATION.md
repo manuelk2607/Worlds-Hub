@@ -1,6 +1,6 @@
 # Worlds Hub – Produktionsabnahme
 
-Stand: 11.12.2026 UTC. Die Tabelle nennt die für die Worlds-Integration
+Stand: 12.12.2026 UTC. Die Tabelle nennt die für die Worlds-Integration
 zuletzt belegten Releases. Frühere Piloten, Rücknahmen und Sicherungen stehen
 in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INVENTORY.md).
 
@@ -8,7 +8,7 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 
 | Anwendung | Commit und Cloudflare-Worker-Version | Nachweis |
 | --- | --- | --- |
-| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `e6e9652` · `6034de20-ddcb-491c-98ec-75a8fdc9f0ef` | 99 Tests, Typprüfung, Lint, Audit und Build. Übernahmehilfe in DE/EN lokal mit Chromium bei 1440 px und WebKit bei 320 px geprüft. Der Upload bestand. Der erste Live-Test zählte `href` und Sprachwechselattribut doppelt, die korrigierte Prüfung bestand am veröffentlichten Worker. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48755471331) · [Prüfkorrektur](https://github.com/manuelk2607/Worlds-Hub/commit/f58647a) |
+| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `7e9b55c` · `779b9f54-cb72-463d-9b12-ee07f19e64d4` | 99 Tests, Typprüfung, Lint, Audit, Build und Live-Prüfung bestanden. XML- und Text-Sitemap liefern dieselben zehn URLs. Die Übernahmehilfe in DE/EN wurde mit Chromium bei 1440 px und WebKit bei 320 px geprüft. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958575590) · [Frühere Browserprüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48755471331) |
 | [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `7ab87dc` · `6c14886c-23d5-4d2f-a2a5-0d5aafbb8d22` | 65 Tests, 474 isolierte Integrationsprüfungen, Worlds-Anmeldung mit Profilkontinuität und Live-Prüfung. Das verknüpfte Gastprofil nutzt seine bestehende Profil-ID. Navigation zum Hub in DE/EN einschließlich mobiler Fußzeile. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48753896511) |
 | [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6db0023` · `abb81556-40b5-4980-8bb1-fb1e4ea786ae` | 241 Tests, 204 Browserfälle und isolierte Auth- und HTTP-Integration. Die bestätigte Zuordnung erhält die ursprüngliche Profil-ID und Rollen. Der Inhaber sah seine bisherigen Beiträge nach der Worlds-Anmeldung. [Prüfungen](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662030040) · [Integration](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662029981) |
 | [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `72f6f77` · `634a8044-9181-4a6a-b6fc-b0e70fcef7d9` | 142 Tests bestanden, 11 optionale übersprungen. Typprüfung, Build, 528 öffentliche Sitemap-Seiten und private Zugriffsgrenzen geprüft. Der Inhaber bestätigte alle drei bisherigen Lernfortschritte nach der Umstellung. [Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/47216156783) |
@@ -84,10 +84,13 @@ weiterhin den Fehler zum Abruf vom 09.12. Der Live-Test derselben Sitemap
 meldete am 11.12. „Crawling erlaubt: Ja“ und „Seitenabruf: Erfolgreich“.
 Google bestätigte die erneute Einreichung. Die Detailansicht nennt den
 11.12. als neues Lesedatum und meldet weiterhin einen Abruffehler mit null
-erkannten Seiten. Die Text-Sitemap wurde lokal gegen dieselben zehn URLs
-geprüft, um das XML-Format als mögliche Ursache einzugrenzen. Die Search
-Console meldet keine manuellen Maßnahmen.
-[Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
+erkannten Seiten. Seit dem 12.12. liefert der Hub zusätzlich eine Text-Sitemap
+mit denselben zehn URLs. Direkte Produktionsabrufe bestätigten HTTP 200 für
+GET und HEAD. Googles separater Bericht für das Textformat soll zeigen, ob
+der Fehler auch bei diesem Abruf auftritt. Die Search Console meldet keine
+manuellen Maßnahmen.
+[XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
+[Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
 Der Crawling-Bericht meldete am 11.12. keine Hostprobleme, und Google
@@ -116,7 +119,7 @@ bestätigte für Cloudflare und GitHub jeweils 0,00 EUR bis zum 11.12.2026.
 
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
-produktiven Dialog. Die Verarbeitung der am 11.12. erneut eingereichten
-Sitemap steht bei Google noch aus. Die echte öffentliche Slop-Videogenerierung bleibt
-gesperrt. Die Browserabnahme verwendete das Archivspiel mit persönlicher
-HF-Verbindung.
+produktiven Dialog. Google meldet beim erneuten XML-Abruf weiterhin einen
+Fehler. Für die Text-Sitemap stehen Einreichung und ein Search-Console-Bericht
+aus. Die öffentliche Slop-Videogenerierung bleibt gesperrt. Die Browserabnahme
+verwendete das Archivspiel mit persönlicher HF-Verbindung.

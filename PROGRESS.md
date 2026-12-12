@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-11 (UTC)
+Stand: 2026-12-12 (UTC)
 
 Die [Produktionsabnahme](docs/VERIFICATION.md) bündelt die belegten Releases,
 Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
@@ -9,10 +9,14 @@ liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
 erneut an. Die Detailansicht zeigt inzwischen den 11.12. als neues
 Lesedatum, aber weiterhin einen Abruffehler und null erkannte Seiten.
-`/sitemap.txt` bietet dieselben zehn öffentlichen URLs als unterstütztes
-Textformat für den Vergleich in der Search Console an. Lokal bestanden
-99 Tests, Typprüfung, Lint, Build und Artefaktprüfung. Die Search Console
-meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
+`7e9b55c` läuft als Worker `779b9f54-cb72-463d-9b12-ee07f19e64d4`.
+`/sitemap.txt` liefert produktiv dieselben zehn öffentlichen URLs wie das
+XML. GET und HEAD liefern HTTP 200. 99 Tests, Typprüfung, Lint, Build,
+Audit und die Live-Prüfung einschließlich Kontolöschroute bestanden.
+Die separate Einreichung und Googles Verarbeitung der Text-Sitemap sind
+offen. [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958575590)
+
+Die Search Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
 keine Hostprobleme, und Google bewertet `robots.txt` als gültig. Der dort
 ausgewiesene HTTP 404 betrifft `/favicon.ico`.
 
