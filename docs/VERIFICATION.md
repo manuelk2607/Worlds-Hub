@@ -63,8 +63,11 @@ verfügbar. Die erste Wahl folgt der Browsersprache mit Deutsch als Rückfall.
 Die Präferenz kann im zentralen Profil gespeichert werden. Alle vier Projekte übernehmen die zentrale Sprache beim nächsten
 Worlds-Rücksprung. Privat gebundene Worker-Verbindungen übernehmen nur die
 Sprache. Slop Urself wendet sie auf die vorhandenen zweisprachigen
-Worlds-Oberflächen an. Der durchgängige Live-Test mit einem angemeldeten
-Worlds-Konto ist noch offen. Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
+Worlds-Oberflächen an. Ein angemeldeter Nutzer bestätigte produktiv, dass
+IT-Worlds und Sprachwelten nach der Anmeldung direkt auf Englisch
+wechselten, nachdem er Englisch im Hub gewählt hatte. Eine entsprechende
+Bestätigung für Music-Worlds und Slop Urself steht noch aus. Benutzertexte
+bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
 
 Anonyme Produktionsabrufe bestätigten die gegenseitige Verlinkung am 11.12.
 Beide Hub-Startseiten verlinken alle vier Welten. Die öffentlichen
