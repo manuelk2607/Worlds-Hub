@@ -10,9 +10,9 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 | --- | --- | --- |
 | [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `07e1fee` · `deed6f64-949b-4195-b5f1-bc466f70ed47` | 101 Tests, Typprüfung, Lint, Audit, Build und Live-Prüfung bestanden. Der private Sprachdienst ist veröffentlicht. XML- und Text-Sitemap liefern dieselben zehn URLs und sind in `robots.txt` verlinkt. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48960609598) |
 | [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `5a941f7` · `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` | 27 Tests, isolierte Integrationsprüfung, Audit, Build und Live-Prüfung der Veröffentlichung. Ein Browser-Test mit lokalen Testdaten prüfte die zentrale Sprachpräferenz bei widersprechenden lokalen Einstellungen in Chromium und WebKit. Frühere Produktionsabnahme bestätigte die bestehende Profil-ID. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228) |
-| [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6db0023` · `abb81556-40b5-4980-8bb1-fb1e4ea786ae` | 241 Tests, 204 Browserfälle und isolierte Auth- und HTTP-Integration. Die bestätigte Zuordnung erhält die ursprüngliche Profil-ID und Rollen. Der Inhaber sah seine bisherigen Beiträge nach der Worlds-Anmeldung. [Prüfungen](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662030040) · [Integration](https://github.com/manuelk2607/Sprachwelten/actions/runs/48662029981) |
-| [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `72f6f77` · `634a8044-9181-4a6a-b6fc-b0e70fcef7d9` | 142 Tests bestanden, 11 optionale übersprungen. Typprüfung, Build, 528 öffentliche Sitemap-Seiten und private Zugriffsgrenzen geprüft. Der Inhaber bestätigte alle drei bisherigen Lernfortschritte nach der Umstellung. [Prüfung](https://github.com/manuelk2607/IT-Worlds/actions/runs/47216156783) |
-| [Slop Urself](https://slopurself.maki26.workers.dev/) | `604f35f` · `010325c5-87b5-45dc-9ad7-bfde681c6f00` | 18 Prüfungen am produktiven Worker. Die erneute Anmeldung öffnete das bisherige Spielprofil mit Lobby, Statistik und Archiv. Die persönliche Hugging-Face-Verknüpfung blieb am Profil, die Sperre für öffentliche Videogenerierung blieb aktiv. [Produktionsprüfung](https://github.com/manuelk2607/Slop_Urself/actions/runs/47131826175) |
+| [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6130be1` · `5c601753-9912-4e2a-a3a5-8188fa9d336c` | CI, Browserprüfungen, DE/EN-Routen, Worlds-Anmeldung und Abmeldeempfänger bestanden. Die bereinigte Version enthält 41 öffentliche Dateien. Die frühere Kontoabnahme bestätigte die bestehenden Beiträge und Rollen. [CI](https://github.com/manuelk2607/Sprachwelten/actions/runs/48960914076) |
+| [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `3c71f6c` · `e367da79-f4ee-4098-a2e7-11a50fa1baf2` | Lokale Tests, Typprüfung, Build und 528 öffentliche Sitemap-Seiten. Deutsche und englische Kontoroute, ausschließliche Worlds-Anmeldung und Abmeldeempfänger bestanden live. Die frühere Kontoabnahme bestätigte alle drei Lernfortschritte. |
+| [Slop Urself](https://slopurself.maki26.workers.dev/) | `767e79d` · `e26e8536-465b-48da-b319-1df0502b1b26` | CI, lokale Browserprüfungen und beide produktiven Kontosprachen bestanden. Die öffentliche Generierung bleibt gesperrt. Die frühere Kontoabnahme bestätigte Lobby, Statistik, Archiv und persönliche Hugging-Face-Verknüpfung. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/48960913878) |
 
 ## Anmeldung, Sitzungen und Daten
 
@@ -60,10 +60,11 @@ Erhalt der übrigen Lern-, Spiel- und Videodaten.
 Die Hub-Startseite zeigt alle vier Projektkacheln. Sprachwahl, Dark Mode,
 Kontoseiten, Projektlinks und Übernahmehilfe sind auf Deutsch und Englisch
 verfügbar. Die erste Wahl folgt der Browsersprache mit Deutsch als Rückfall.
-Die Präferenz kann im zentralen Profil gespeichert werden. Music-Worlds übernimmt die zentrale Sprache beim Worlds-Rücksprung.
-Die Integration der drei weiteren Projekte ist implementiert und lokal
-geprüft. Ihr Upload und die angemeldete Produktionsabnahme stehen aus.
-Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
+Die Präferenz kann im zentralen Profil gespeichert werden. Alle vier Projekte übernehmen die zentrale Sprache beim nächsten
+Worlds-Rücksprung. Privat gebundene Worker-Verbindungen übernehmen nur die
+Sprache. Slop Urself wendet sie auf die vorhandenen zweisprachigen
+Worlds-Oberflächen an. Der durchgängige Live-Test mit einem angemeldeten
+Worlds-Konto ist noch offen. Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
 
 Anonyme Produktionsabrufe bestätigten die gegenseitige Verlinkung am 11.12.
 Beide Hub-Startseiten verlinken alle vier Welten. Die öffentlichen

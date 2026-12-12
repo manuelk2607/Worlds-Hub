@@ -2,21 +2,28 @@
 
 Stand: 2026-12-12 (UTC)
 
-Der Hub (`07e1fee`, Worker `deed6f64-949b-4195-b5f1-bc466f70ed47`)
-und Music-Worlds (`5a941f7`, Worker `9edbf632-3fda-4c1e-838a-ff4e56ba7e37`)
-enthalten produktiv die automatische Sprachübernahme. Hub: 101 Tests, Lint,
-Typprüfung, Build und Live-Prüfung. Music: 27 Tests, Audit, isolierte
-Integration, Build und Live-Prüfung. Chromium und WebKit bestätigten DE
-und EN mit lokalen Browserdaten. Der echte Sprachwechsel mit einem
-produktiven Konto steht noch zur Browserabnahme an.
-[Hub-Deployment](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48960609598) ·
-[Music-Worlds-Deployment](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228)
+Die automatische Sprachübernahme beim Worlds-Login ist in allen vier
+Projekten produktiv. Die Auswahl wird im Hub-Profil gespeichert. Nach der
+Anmeldung übernimmt jedes Projekt DE oder EN über den privaten Hub-Dienst
+und behält das angeforderte Ziel. Datenbanktabellen, Rollen und Zuordnungen
+wurden nur lesend geprüft. Keine Datenbankmigration.
 
-IT-Worlds `3c71f6c`, Sprachwelten `6130be1` und Slop Urself `93241ed`
-sind geprüft und auf den jeweiligen Release-Zweigen verfügbar. Der
-Cloudflare-Upload für diese drei steht aus. Die vorhandenen produktiven
-Tabellen und IT-Worlds-Rollenrechte wurden lesend geprüft. Kein
-Datenbankschema wird geändert. [Sprachvertrag](docs/I18N.md)
+| Worker | Quellcommit | Produktive Version |
+| --- | --- | --- |
+| Worlds Hub | `07e1fee` | `deed6f64-949b-4195-b5f1-bc466f70ed47` |
+| Music-Worlds | `5a941f7` | `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` |
+| IT-Worlds | `3c71f6c` | `e367da79-f4ee-4098-a2e7-11a50fa1baf2` |
+| Sprachwelten | `6130be1` | `5c601753-9912-4e2a-a3a5-8188fa9d336c` |
+| Slop Urself | `767e79d` | `e26e8536-465b-48da-b319-1df0502b1b26` |
+
+Tests, Builds und produktive öffentliche Prüfungen bestanden. Workerd prüfte
+beide gültigen Sprachwerte, fehlende Präferenz, fremden Aussteller und den
+privaten Abruf. Chromium und WebKit bestätigten die Übernahme mit Testdaten
+bei widersprechender lokaler Sprache. In Slop betrifft DE/EN die bereits
+übersetzten Worlds-Texte. Durchgängige Live-Abnahme mit einem angemeldeten
+Worlds-Konto ist noch offen. Sprachwelten und Slop wurden nach Erkennung
+lokaler Synchronisierungskopien mit bereinigten Paketen erneut ausgerollt.
+[Produktionsabnahme](docs/VERIFICATION.md) · [Sprachvertrag](docs/I18N.md)
 
 Die [Produktionsabnahme](docs/VERIFICATION.md) bündelt die belegten Releases,
 Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
