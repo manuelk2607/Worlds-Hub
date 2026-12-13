@@ -61,8 +61,9 @@ und IT-Worlds. Die Detailansicht des Hubs nennt den 12.12. als Lesedatum und
 weiterhin null erkannte Seiten. Alle drei XML-Dateien liefern HTTP 200 und
 sind gültiges XML. Alle zehn Hub-Ziele liefern HTTP 200 und ihre eigene
 Canonical-Adresse. Die Text-Sitemap erschien beim Vergleich zunächst nicht
-in der Einreichungsliste. Ihre Einreichung wurde am 13.12. erneut ausgelöst.
-Die abschließende Rückmeldung der Search Console steht aus.
+in der Einreichungsliste. Die Search Console bestätigte die erneute
+Einreichung am 13.12. mit „Sitemap wurde eingereicht“. Der Abrufstatus
+steht noch aus.
 
 Der HTTP 404 für `/favicon.ico` aus dem Crawling-Bericht ist produktiv
 behoben. Beide Startseiten verlinken das bestehende Symbol als 64×64-ICO.

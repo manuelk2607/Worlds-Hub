@@ -76,7 +76,10 @@ und mit einem simulierten angemeldeten Worlds-Profil. Der Live-Release
 bestätigte die aktive zentrale Anmeldung und die Generierungssperre.
 GitHub Actions bestand unter Chromium. Der WebKit-Gesamtlauf bestand
 die Sprachprüfungen und meldete im Zehn-Spieler-Test am lokalen
-Cloudflare-Modell ein Zeitlimit. Derselbe Test bestand isoliert in WebKit.
+Cloudflare-Modell ein Zeitlimit. Die nachgeschärfte Prüfung wartet auf die
+Bestätigung jeder einzelnen Stimme. Danach bestanden die vollständigen
+GitHub-Läufe in Chromium und WebKit, einschließlich aller 81 Stimmen der
+Zehn-Spieler-Partie. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49101522392)
 
 Anonyme Produktionsabrufe bestätigten die gegenseitige Verlinkung am 11.12.
 Beide Hub-Startseiten verlinken alle vier Welten. Die öffentlichen
@@ -112,8 +115,9 @@ als Lesedatum, null erkannte Seiten und keinen spezifischen Fehlercode.
 Alle drei öffentlichen XML-Sitemaps antworteten auf GET und HEAD mit HTTP 200.
 Die zehn Hub-Zielseiten waren direkt mit HTTP 200, eigener Canonical-Adresse
 und `index,follow` abrufbar. Die Search Console zeigte zunächst nur `/sitemap.xml`
-in der Hub-Liste. Die Einreichung von `sitemap.txt` wurde am 13.12. erneut
-ausgelöst. Die abschließende Rückmeldung steht aus.
+in der Hub-Liste. Am 13.12. bestätigte die Search Console die erneute
+Einreichung von `sitemap.txt` mit „Sitemap wurde eingereicht“. Die
+Bestätigung des Abrufs und die Zahl erkannter Seiten stehen aus.
 [XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
 [Google-Hilfe zum Sitemap-Bericht](https://support.google.com/webmasters/answer/7451001) ·
@@ -150,8 +154,9 @@ bestätigte für Cloudflare und GitHub jeweils 0,00 EUR bis zum 11.12.2026.
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
 produktiven Dialog. Google meldet beim erneuten XML-Abruf weiterhin einen
-Fehler. Für die am 12.12. eingereichte Text-Sitemap bleibt der erfolgreiche
-Abruf offen. Der nächste Abgleich ist für den 15.12. vorgesehen. Falls Google
+Fehler. Der erfolgreiche Abruf der zuletzt am 13.12. eingereichten
+Text-Sitemap bleibt offen. Der nächste Abgleich ist für den 15.12.
+vorgesehen. Falls Google
 den Abruf weiterhin als fehlgeschlagen meldet, sind die Fehlerdetails für
 diesen Eintrag der nächste Anhaltspunkt. Die öffentliche Slop-Videogenerierung
 bleibt gesperrt. Die Browserabnahme verwendete das Archivspiel mit
