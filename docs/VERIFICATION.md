@@ -74,6 +74,9 @@ bestätigten die Sprachwahl und Speicherung bei Desktop- und Mobilbreite.
 Lokale Browserprüfungen bestätigten den Wechsel in einem aktiven Raum
 und mit einem simulierten angemeldeten Worlds-Profil. Der Live-Release
 bestätigte die aktive zentrale Anmeldung und die Generierungssperre.
+GitHub Actions bestand unter Chromium. Der WebKit-Gesamtlauf bestand
+die Sprachprüfungen und meldete im Zehn-Spieler-Test am lokalen
+Cloudflare-Modell ein Zeitlimit. Derselbe Test bestand isoliert in WebKit.
 
 Anonyme Produktionsabrufe bestätigten die gegenseitige Verlinkung am 11.12.
 Beide Hub-Startseiten verlinken alle vier Welten. Die öffentlichen
