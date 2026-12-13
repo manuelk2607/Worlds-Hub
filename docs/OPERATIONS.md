@@ -35,6 +35,10 @@ Runtime-Secrets nicht in Git, Build-Logs, `hosting.json` oder Client-JavaScript 
 
 ## Ablauf der ursprünglichen Produktionsaktivierung
 
+Diese Schritte dokumentieren den damaligen Pilot. Die Anbindung aller vier
+Anwendungen und die produktive Hub-D1-Bindung sind inzwischen abgenommen.
+[Produktionsabnahme](VERIFICATION.md)
+
 1. Kostenloser Tarif ist bestätigt und die dedizierte Pilotinstanz ist bereitgestellt (siehe `IDENTITY-PILOT.md`). Reauth-Einschränkung klären, ohne Produktionsinstanzen zu ersetzen. Keine kostenpflichtige Erweiterung ohne Freigabe. Eigene vertrauenswürdige Login-/Consent-/Registrierungs-/Verifizierungs-/Passwortreset-/Kontoverwaltungsseiten mit offiziellem Neon-SDK sind vorbereitet; erlaubte Origins minimal registrieren. Produktive E-Mail-Zustellung und Recovery wirklich testen.
 2. OAuth-Provider aktivieren: OIDC Discovery, JWKS, S256, Code Flow, genau benötigte Scopes; keine unkontrollierte dynamische Clientregistrierung. Zentraler Login muss eine echte IdP-Session herstellen und zum ursprünglichen Authorization Request zurückkehren.
 3. Hub und isolierten IT-Pilot als getrennte Clients registrieren. Hub-Redirect exakt `https://worlds-hub.maki26.workers.dev/auth/callback`. Pilot erhält seine eigene HTTPS-Adresse. Optionaler Backchannel `/auth/backchannel-logout`. Logout-Fähigkeiten real prüfen, keine provider-eigenen Endpunkte raten.
@@ -62,6 +66,11 @@ jeweilige Projekt-ID aus der Liste entfernen.
 
 ## SEO und Search Console
 
+Die Property des Hubs ist verifiziert. Google hat `/sitemap.txt` am 13.12.
+erfolgreich gelesen. `/sitemap.xml` bietet zusätzlich die Sprachverweise und
+listet dieselben Seiten. Der separate XML-Eintrag hat weiterhin einen
+Abruffehler. [Produktionsabnahme](VERIFICATION.md)
+
 Die öffentliche Sitemap enthält die Startseite und vier Projektseiten in
 DE und EN mit wechselseitigen `hreflang`-Verweisen und Canonicals. Konto-,
 Anmelde-, Registrierungs-, Abmelde- und Datenschutzseiten liefern
@@ -83,8 +92,8 @@ Private Vorschauen bleiben mit einer leeren Sitemap und `Disallow: /` gesperrt.
    Deployment ist die Eingabe leer und der gesetzte Wert bleibt erhalten.
 3. Der Produktionscheck prüft den Wert im anonym abrufbaren HTML-Head
    beider Startseiten. Danach in Search Console auf **Bestätigen** klicken.
-   Nach Bestätigung den Wert gesetzt lassen und
-   [sitemap.xml](https://worlds-hub.maki26.workers.dev/sitemap.xml) einreichen.
+   Nach Bestätigung den Wert gesetzt lassen und die öffentliche
+   [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) einreichen.
    Ergebnisse zur Indexierung sind erst mit Zugriff auf die Property belegbar.
    [Google-Anleitung zur HTML-Verifizierung](https://support.google.com/webmasters/answer/9008080)
 4. Die separaten Search-Console-Properties, Verifizierungstags, Sitemaps
@@ -94,4 +103,6 @@ Private Vorschauen bleiben mit einer leeren Sitemap und `Disallow: /` gesperrt.
 
 ## Deployment und Quellcode
 
-Sites-Workflow commit/pusht geprüfte Quellen und packt den Worker. Anschließend native Save/Deploy-Operation verwenden und nur bei `succeeded` Erfolg berichten. Neue GitHub-Repository-Kopie bleibt privat, solange keine öffentliche Quellcodefreigabe verlangt wurde. Keine Secrets oder Bestands-Repositories in das neue Repository kopieren.
+Der bestehende GitHub-Workflow baut die geprüften Quellen und veröffentlicht
+den Worker mit aktiver Kontolöschung. Ein separater Produktionscheck kann die
+laufende Version ohne Upload prüfen. [Cloudflare-Betrieb](CLOUDFLARE.md)

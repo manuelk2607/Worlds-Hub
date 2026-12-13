@@ -17,8 +17,8 @@ wurden nur lesend geprüft. Keine Datenbankmigration.
 | Worker | Quellcommit | Produktive Version |
 | --- | --- | --- |
 | Worlds Hub | `e201af4` | `1e183e46-c596-4284-88dc-3013eb0b0b31` |
-| Music-Worlds | `5a941f7` | `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` |
-| IT-Worlds | `3c71f6c` | `e367da79-f4ee-4098-a2e7-11a50fa1baf2` |
+| Music-Worlds | `1c74cb3` | `c9425b6c-b573-499c-89f1-9ca762c7bfa9` |
+| IT-Worlds | `2600c05` | `bc0ef8e2-4985-40a2-98be-77be7ad1767b` |
 | Sprachwelten | `6130be1` | `5c601753-9912-4e2a-a3a5-8188fa9d336c` |
 | Slop Urself | `6040b67` | `bd882a82-283e-466a-80d4-0d38497fc9f1` |
 
@@ -50,10 +50,7 @@ XML. GET und HEAD liefern HTTP 200. Die produktive `robots.txt` verweist
 auf beide Formate. Vorabumgebungen veröffentlichen keine Sitemap-Adressen.
 99 Tests, Typprüfung, Lint, Build, Audit und die Live-Prüfung einschließlich
 Kontolöschroute bestanden. Der Kontoinhaber reichte die Text-Sitemap am
-12.12. ein. Unmittelbar danach meldete Search Console „Konnte nicht
-abgerufen werden“. Google versucht fehlgeschlagene Abrufe einige Tage
-erneut. Nächster Abgleich am 15.12. anhand des Status und der Fehlerdetails
-dieses Eintrags. [Google-Hilfe](https://support.google.com/webmasters/answer/7451001?hl=de)
+12.12. ein und meldete zunächst einen Abruffehler.
 [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958844436)
 
 Der Vergleich vom 13.12. bestätigt erfolgreiche XML-Einträge für Sprachwelten
@@ -61,9 +58,11 @@ und IT-Worlds. Die Detailansicht des Hubs nennt den 12.12. als Lesedatum und
 weiterhin null erkannte Seiten. Alle drei XML-Dateien liefern HTTP 200 und
 sind gültiges XML. Alle zehn Hub-Ziele liefern HTTP 200 und ihre eigene
 Canonical-Adresse. Die Text-Sitemap erschien beim Vergleich zunächst nicht
-in der Einreichungsliste. Die Search Console bestätigte die erneute
-Einreichung am 13.12. mit „Sitemap wurde eingereicht“. Der Abrufstatus
-steht noch aus.
+in der Einreichungsliste. Nach der erneuten Einreichung am 13.12. bestätigte
+die Search Console den Abruf von `/sitemap.txt` mit „Erfolgreich“.
+Der XML-Eintrag meldet weiterhin „Konnte nicht abgerufen werden“. Beide
+Dateien enthalten dieselben zehn öffentlichen Seiten.
+[Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
 Der HTTP 404 für `/favicon.ico` aus dem Crawling-Bericht ist produktiv
 behoben. Beide Startseiten verlinken das bestehende Symbol als 64×64-ICO.

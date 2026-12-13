@@ -9,9 +9,9 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 | Anwendung | Commit und Cloudflare-Worker-Version | Nachweis |
 | --- | --- | --- |
 | [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `e201af4` · `1e183e46-c596-4284-88dc-3013eb0b0b31` | 102 Tests, Typprüfung, Lint, Audit, Build und separate Live-Prüfung bestanden. Der private Sprachdienst ist veröffentlicht. Beide Sitemap-Formate liefern dieselben zehn URLs. Das ICO-Favicon antwortet mit HTTP 200. [Upload](https://github.com/manuelk2607/Worlds-Hub/actions/runs/49138423333) · [Live-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/49138650788) |
-| [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `5a941f7` · `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` | 27 Tests, isolierte Integrationsprüfung, Audit, Build und Live-Prüfung der Veröffentlichung. Ein Browser-Test mit lokalen Testdaten prüfte die zentrale Sprachpräferenz bei widersprechenden lokalen Einstellungen in Chromium und WebKit. Frühere Produktionsabnahme bestätigte die bestehende Profil-ID. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228) |
+| [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `1c74cb3` · `c9425b6c-b573-499c-89f1-9ca762c7bfa9` | Profil-Einstieg nach Sprachwelten-Vorbild. Produktionslauf mit Tests, Integration, Build, Upload und Live-Prüfung bestanden. Chromium und WebKit bestätigten die Übernahme der zentralen Sprache mit lokalen Testdaten. Die frühere Kontoabnahme bestätigte die bestehende Profil-ID. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/49034575462) · [Sprachübernahme](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228) |
 | [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6130be1` · `5c601753-9912-4e2a-a3a5-8188fa9d336c` | CI, Browserprüfungen, DE/EN-Routen, Worlds-Anmeldung und Abmeldeempfänger bestanden. Die bereinigte Version enthält 41 öffentliche Dateien. Die frühere Kontoabnahme bestätigte die bestehenden Beiträge und Rollen. [CI](https://github.com/manuelk2607/Sprachwelten/actions/runs/48960914076) |
-| [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `3c71f6c` · `e367da79-f4ee-4098-a2e7-11a50fa1baf2` | Lokale Tests, Typprüfung, Build und 528 öffentliche Sitemap-Seiten. Deutsche und englische Kontoroute, ausschließliche Worlds-Anmeldung und Abmeldeempfänger bestanden live. Die frühere Kontoabnahme bestätigte alle drei Lernfortschritte. |
+| [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `2600c05` · `bc0ef8e2-4985-40a2-98be-77be7ad1767b` | Profil-Einstieg am Desktop und mobil. Lokale Tests, GitHub-Qualitätsprüfung und Build bestanden. Deutsche und englische Kontoroute, Worlds-Anmeldung und Abmeldeempfänger bestanden live. Die frühere Kontoabnahme bestätigte alle drei Lernfortschritte. [Prüflauf](https://github.com/manuelk2607/IT-Worlds/actions/runs/49034560968) |
 | [Slop Urself](https://slopurself.maki26.workers.dev/) | `6040b67` · `bd882a82-283e-466a-80d4-0d38497fc9f1` | Chromium- und WebKit-CI mit Zehn-Spieler-Archivpartie bestanden. Die öffentliche Generierung ist gesperrt. Die frühere Kontoabnahme bestätigte Lobby, Statistik, Archiv und persönliche Hugging-Face-Verknüpfung. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49101522392) |
 
 ## Anmeldung, Sitzungen und Daten
@@ -107,17 +107,17 @@ GET und HEAD sowie die Verweise auf beide Formate in `robots.txt`.
 Suchmaschinen können beide Formate dort entdecken. Der Kontoinhaber reichte
 `sitemap.txt` am 12.12. in Search Console ein und meldete unmittelbar danach
 den Status „Konnte nicht abgerufen werden“. Dieser Befund stammt aus seinem
-Bericht. Die Ergebnisse von Googles automatischen Wiederholungsversuchen
-stehen aus. Die letzte geprüfte Anzeige meldete keine manuellen Maßnahmen.
+Bericht. Die letzte geprüfte Anzeige meldete keine manuellen Maßnahmen.
 Der direkte Vergleich vom 13.12. zeigte „Erfolgreich“ für IT-Worlds und
 Sprachwelten. Im Hub zeigte die Detailansicht für `/sitemap.xml` den 12.12.
 als Lesedatum, null erkannte Seiten und keinen spezifischen Fehlercode.
 Alle drei öffentlichen XML-Sitemaps antworteten auf GET und HEAD mit HTTP 200.
 Die zehn Hub-Zielseiten waren direkt mit HTTP 200, eigener Canonical-Adresse
 und `index,follow` abrufbar. Die Search Console zeigte zunächst nur `/sitemap.xml`
-in der Hub-Liste. Am 13.12. bestätigte die Search Console die erneute
-Einreichung von `sitemap.txt` mit „Sitemap wurde eingereicht“. Die
-Bestätigung des Abrufs und die Zahl erkannter Seiten stehen aus.
+in der Hub-Liste. Nach erneuter Einreichung am 13.12. zeigte sie für
+`/sitemap.txt` „Erfolgreich“ und für `/sitemap.xml` weiterhin „Konnte nicht
+abgerufen werden“. Beide Dateien enthalten dieselben zehn URLs.
+Die Zahl der von Google indexierten Hub-Seiten wurde nicht erneut erhoben.
 [XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
 [Google-Hilfe zum Sitemap-Bericht](https://support.google.com/webmasters/answer/7451001) ·
@@ -153,11 +153,7 @@ bestätigte für Cloudflare und GitHub jeweils 0,00 EUR bis zum 11.12.2026.
 
 Die Begleitung der zwei verbleibenden Sprachwelten-Übernahmen ist an den
 Auftraggeber übergeben. Die Inhaber bestätigen beide Anmeldungen im
-produktiven Dialog. Google meldet beim erneuten XML-Abruf weiterhin einen
-Fehler. Der erfolgreiche Abruf der zuletzt am 13.12. eingereichten
-Text-Sitemap bleibt offen. Der nächste Abgleich ist für den 15.12.
-vorgesehen. Falls Google
-den Abruf weiterhin als fehlgeschlagen meldet, sind die Fehlerdetails für
-diesen Eintrag der nächste Anhaltspunkt. Die öffentliche Slop-Videogenerierung
-bleibt gesperrt. Die Browserabnahme verwendete das Archivspiel mit
-persönlicher HF-Verbindung.
+produktiven Dialog. Die Search Console verarbeitet die Text-Sitemap. Ihr
+separater XML-Eintrag meldet weiterhin einen Abruffehler. Die öffentliche
+Slop-Videogenerierung bleibt gesperrt. Die Browserabnahme verwendete das
+Archivspiel mit persönlicher HF-Verbindung.
