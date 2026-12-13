@@ -59,7 +59,8 @@ weiterhin null erkannte Seiten. Alle drei XML-Dateien liefern HTTP 200 und
 sind gültiges XML. Alle zehn Hub-Ziele liefern HTTP 200 und ihre eigene
 Canonical-Adresse. Die Text-Sitemap erschien beim Vergleich zunächst nicht
 in der Einreichungsliste. Nach der erneuten Einreichung am 13.12. bestätigte
-die Search Console den Abruf von `/sitemap.txt` mit „Erfolgreich“.
+die Search Console den Abruf von `/sitemap.txt` mit „Erfolgreich“ und zehn
+erkannten Seiten.
 Der XML-Eintrag meldet weiterhin „Konnte nicht abgerufen werden“. Beide
 Dateien enthalten dieselben zehn öffentlichen Seiten.
 [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)

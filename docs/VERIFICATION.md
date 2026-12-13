@@ -115,8 +115,9 @@ Alle drei öffentlichen XML-Sitemaps antworteten auf GET und HEAD mit HTTP 200.
 Die zehn Hub-Zielseiten waren direkt mit HTTP 200, eigener Canonical-Adresse
 und `index,follow` abrufbar. Die Search Console zeigte zunächst nur `/sitemap.xml`
 in der Hub-Liste. Nach erneuter Einreichung am 13.12. zeigte sie für
-`/sitemap.txt` „Erfolgreich“ und für `/sitemap.xml` weiterhin „Konnte nicht
-abgerufen werden“. Beide Dateien enthalten dieselben zehn URLs.
+`/sitemap.txt` „Erfolgreich“, den 13.12. als Lesedatum und zehn erkannte
+Seiten. Für `/sitemap.xml` meldete sie weiterhin „Konnte nicht abgerufen
+werden“. Beide Dateien enthalten dieselben zehn URLs.
 Die Zahl der von Google indexierten Hub-Seiten wurde nicht erneut erhoben.
 [XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
