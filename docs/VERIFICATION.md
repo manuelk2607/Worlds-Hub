@@ -12,7 +12,7 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 | [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `5a941f7` · `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` | 27 Tests, isolierte Integrationsprüfung, Audit, Build und Live-Prüfung der Veröffentlichung. Ein Browser-Test mit lokalen Testdaten prüfte die zentrale Sprachpräferenz bei widersprechenden lokalen Einstellungen in Chromium und WebKit. Frühere Produktionsabnahme bestätigte die bestehende Profil-ID. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228) |
 | [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6130be1` · `5c601753-9912-4e2a-a3a5-8188fa9d336c` | CI, Browserprüfungen, DE/EN-Routen, Worlds-Anmeldung und Abmeldeempfänger bestanden. Die bereinigte Version enthält 41 öffentliche Dateien. Die frühere Kontoabnahme bestätigte die bestehenden Beiträge und Rollen. [CI](https://github.com/manuelk2607/Sprachwelten/actions/runs/48960914076) |
 | [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `3c71f6c` · `e367da79-f4ee-4098-a2e7-11a50fa1baf2` | Lokale Tests, Typprüfung, Build und 528 öffentliche Sitemap-Seiten. Deutsche und englische Kontoroute, ausschließliche Worlds-Anmeldung und Abmeldeempfänger bestanden live. Die frühere Kontoabnahme bestätigte alle drei Lernfortschritte. |
-| [Slop Urself](https://slopurself.maki26.workers.dev/) | `767e79d` · `e26e8536-465b-48da-b319-1df0502b1b26` | CI, lokale Browserprüfungen und beide produktiven Kontosprachen bestanden. Die öffentliche Generierung bleibt gesperrt. Die frühere Kontoabnahme bestätigte Lobby, Statistik, Archiv und persönliche Hugging-Face-Verknüpfung. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/48960913878) |
+| [Slop Urself](https://slopurself.maki26.workers.dev/) | `6040b67` · `bd882a82-283e-466a-80d4-0d38497fc9f1` | Lokale Browserprüfungen und produktiver Sprachwechsel bestanden. Die öffentliche Generierung ist gesperrt. Die frühere Kontoabnahme bestätigte Lobby, Statistik, Archiv und persönliche Hugging-Face-Verknüpfung. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49100323270) |
 
 ## Anmeldung, Sitzungen und Daten
 
@@ -62,11 +62,18 @@ Kontoseiten, Projektlinks und Übernahmehilfe sind auf Deutsch und Englisch
 verfügbar. Die erste Wahl folgt der Browsersprache mit Deutsch als Rückfall.
 Die Präferenz kann im zentralen Profil gespeichert werden. Alle vier Projekte übernehmen die zentrale Sprache beim nächsten
 Worlds-Rücksprung. Privat gebundene Worker-Verbindungen übernehmen nur die
-Sprache. Slop Urself wendet sie auf die vorhandenen zweisprachigen
-Worlds-Oberflächen an. Der Kontoinhaber wählte Englisch im Hub und
+Sprache. Slop Urself wendet sie auf die Worlds-Oberfläche und das Spiel an.
+Der Kontoinhaber wählte Englisch im Hub und
 bestätigte den automatischen Wechsel nach der Anmeldung in IT-Worlds,
 Sprachwelten, Music-Worlds und Slop Urself im Produktivbetrieb.
 Benutzertexte bleiben in ihrer Originalsprache. [Sprachvertrag](I18N.md)
+
+Der DE/EN-Schalter im Spiel ist seit Slop-Worker
+`bd882a82-283e-466a-80d4-0d38497fc9f1` produktiv. Chromium und WebKit
+bestätigten die Sprachwahl und Speicherung bei Desktop- und Mobilbreite.
+Lokale Browserprüfungen bestätigten den Wechsel in einem aktiven Raum
+und mit einem simulierten angemeldeten Worlds-Profil. Der Live-Release
+bestätigte die aktive zentrale Anmeldung und die Generierungssperre.
 
 Anonyme Produktionsabrufe bestätigten die gegenseitige Verlinkung am 11.12.
 Beide Hub-Startseiten verlinken alle vier Welten. Die öffentlichen

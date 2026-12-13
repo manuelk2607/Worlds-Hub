@@ -20,17 +20,23 @@ wurden nur lesend geprüft. Keine Datenbankmigration.
 | Music-Worlds | `5a941f7` | `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` |
 | IT-Worlds | `3c71f6c` | `e367da79-f4ee-4098-a2e7-11a50fa1baf2` |
 | Sprachwelten | `6130be1` | `5c601753-9912-4e2a-a3a5-8188fa9d336c` |
-| Slop Urself | `767e79d` | `e26e8536-465b-48da-b319-1df0502b1b26` |
+| Slop Urself | `6040b67` | `bd882a82-283e-466a-80d4-0d38497fc9f1` |
 
 Tests, Builds und produktive öffentliche Prüfungen bestanden. Workerd prüfte
 beide gültigen Sprachwerte, fehlende Präferenz, fremden Aussteller und den
 privaten Abruf. Chromium und WebKit bestätigten die Übernahme mit Testdaten
-bei widersprechender lokaler Sprache. In Slop betrifft DE/EN die bereits
-übersetzten Worlds-Texte. Der Kontoinhaber bestätigte produktiv die
+bei widersprechender lokaler Sprache. Slop Urself nutzt die Präferenz für
+die Worlds-Oberfläche und das Spiel. Der Kontoinhaber bestätigte produktiv die
 automatische Übernahme von Englisch nach der Anmeldung in allen vier
 Projekten. Sprachwelten und Slop wurden nach Erkennung
 lokaler Synchronisierungskopien mit bereinigten Paketen erneut ausgerollt.
 [Produktionsabnahme](docs/VERIFICATION.md) · [Sprachvertrag](docs/I18N.md)
+
+Slop Urself hat jetzt einen DE/EN-Schalter im Spiel. Die Wahl bleibt beim
+Neuladen gespeichert. Ein Wechsel erhält Anmeldung, Raum und Eingaben.
+Produktiv geprüft in Chromium (1280 Pixel) und WebKit (320 Pixel).
+Spieloberfläche bis `6040b67`, Worker `bd882a82-283e-466a-80d4-0d38497fc9f1`.
+Die Übernahme der zentral gespeicherten Sprache beim SSO bleibt aktiv.
 
 Die [Produktionsabnahme](docs/VERIFICATION.md) bündelt die belegten Releases,
 Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
