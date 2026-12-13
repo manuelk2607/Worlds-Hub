@@ -16,7 +16,7 @@ wurden nur lesend geprüft. Keine Datenbankmigration.
 
 | Worker | Quellcommit | Produktive Version |
 | --- | --- | --- |
-| Worlds Hub | `07e1fee` | `deed6f64-949b-4195-b5f1-bc466f70ed47` |
+| Worlds Hub | `e201af4` | `1e183e46-c596-4284-88dc-3013eb0b0b31` |
 | Music-Worlds | `5a941f7` | `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` |
 | IT-Worlds | `3c71f6c` | `e367da79-f4ee-4098-a2e7-11a50fa1baf2` |
 | Sprachwelten | `6130be1` | `5c601753-9912-4e2a-a3a5-8188fa9d336c` |
@@ -43,9 +43,8 @@ Prüfungen, übernommenen Profile und offenen Nachweise. Sitemap-GET und -HEAD
 liefern weiterhin HTTP 200. Direkte Produktionsabrufe bestätigten
 `noindex` an privaten Oberflächen und APIs der vier Welten. Am 11.12.
 bestätigte Googles Live-Test den Sitemap-Abruf. Google nahm die Sitemap
-erneut an. Die Detailansicht zeigt inzwischen den 11.12. als neues
-Lesedatum, aber weiterhin einen Abruffehler und null erkannte Seiten.
-`a9d9f4f` läuft als Worker `a2e9a901-ec12-4476-a83a-b9faf76a5e3e`.
+erneut an. Die Detailansicht zeigte am 11.12. einen Abruffehler und null
+erkannte Seiten. `a9d9f4f` veröffentlichte die Text-Sitemap.
 `/sitemap.txt` liefert produktiv dieselben zehn öffentlichen URLs wie das
 XML. GET und HEAD liefern HTTP 200. Die produktive `robots.txt` verweist
 auf beide Formate. Vorabumgebungen veröffentlichen keine Sitemap-Adressen.
@@ -61,11 +60,16 @@ Der Vergleich vom 13.12. bestätigt erfolgreiche XML-Einträge für Sprachwelten
 und IT-Worlds. Die Detailansicht des Hubs nennt den 12.12. als Lesedatum und
 weiterhin null erkannte Seiten. Alle drei XML-Dateien liefern HTTP 200 und
 sind gültiges XML. Alle zehn Hub-Ziele liefern HTTP 200 und ihre eigene
-Canonical-Adresse. Der Abrufstatus der Text-Sitemap bleibt offen.
+Canonical-Adresse. Die Text-Sitemap erschien beim Vergleich zunächst nicht
+in der Einreichungsliste. Ihre Einreichung wurde am 13.12. erneut ausgelöst.
+Die abschließende Rückmeldung der Search Console steht aus.
 
-Der Crawling-Bericht meldet keine Hostprobleme. Der dort ausgewiesene HTTP
-404 für `/favicon.ico` ist lokal behoben. Beide Startseiten verlinken das
-bestehende Symbol als 64×64-ICO. Typprüfung, Lint, Build und 102 Tests bestanden.
+Der HTTP 404 für `/favicon.ico` aus dem Crawling-Bericht ist produktiv
+behoben. Beide Startseiten verlinken das bestehende Symbol als 64×64-ICO.
+Typprüfung, Lint, Build, Audit und 102 Tests bestanden. Die erste Prüfung
+direkt nach dem Upload erhielt noch eine Seite ohne den neuen Link. Die
+[separate Live-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/49138650788)
+bestand ohne weiteren Upload, einschließlich Abmeldung und Kontolöschroute.
 Die [Slop-Urself-CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49101522392)
 bestätigt den Zehn-Spieler-Test in Chromium und WebKit.
 

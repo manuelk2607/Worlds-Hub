@@ -1,6 +1,6 @@
 # Worlds Hub – Produktionsabnahme
 
-Stand: 12.12.2026 UTC. Die Tabelle nennt die für die Worlds-Integration
+Stand: 13.12.2026 UTC. Die Tabelle nennt die für die Worlds-Integration
 zuletzt belegten Releases. Frühere Piloten, Rücknahmen und Sicherungen stehen
 in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INVENTORY.md).
 
@@ -8,11 +8,11 @@ in [PROGRESS.md](../PROGRESS.md) und in der [Migrationsübersicht](MIGRATION-INV
 
 | Anwendung | Commit und Cloudflare-Worker-Version | Nachweis |
 | --- | --- | --- |
-| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `07e1fee` · `deed6f64-949b-4195-b5f1-bc466f70ed47` | 101 Tests, Typprüfung, Lint, Audit, Build und Live-Prüfung bestanden. Der private Sprachdienst ist veröffentlicht. XML- und Text-Sitemap liefern dieselben zehn URLs und sind in `robots.txt` verlinkt. [Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48960609598) |
+| [Worlds Hub](https://worlds-hub.maki26.workers.dev/) | `e201af4` · `1e183e46-c596-4284-88dc-3013eb0b0b31` | 102 Tests, Typprüfung, Lint, Audit, Build und separate Live-Prüfung bestanden. Der private Sprachdienst ist veröffentlicht. Beide Sitemap-Formate liefern dieselben zehn URLs. Das ICO-Favicon antwortet mit HTTP 200. [Upload](https://github.com/manuelk2607/Worlds-Hub/actions/runs/49138423333) · [Live-Prüfung](https://github.com/manuelk2607/Worlds-Hub/actions/runs/49138650788) |
 | [Music-Worlds](https://music-worlds.maki26.workers.dev/) | `5a941f7` · `9edbf632-3fda-4c1e-838a-ff4e56ba7e37` | 27 Tests, isolierte Integrationsprüfung, Audit, Build und Live-Prüfung der Veröffentlichung. Ein Browser-Test mit lokalen Testdaten prüfte die zentrale Sprachpräferenz bei widersprechenden lokalen Einstellungen in Chromium und WebKit. Frühere Produktionsabnahme bestätigte die bestehende Profil-ID. [Release](https://github.com/manuelk2607/Music-Worlds/actions/runs/48961109228) |
 | [Sprachwelten](https://sprachwelten.maki26.workers.dev/) | `6130be1` · `5c601753-9912-4e2a-a3a5-8188fa9d336c` | CI, Browserprüfungen, DE/EN-Routen, Worlds-Anmeldung und Abmeldeempfänger bestanden. Die bereinigte Version enthält 41 öffentliche Dateien. Die frühere Kontoabnahme bestätigte die bestehenden Beiträge und Rollen. [CI](https://github.com/manuelk2607/Sprachwelten/actions/runs/48960914076) |
 | [IT-Worlds](https://it-worlds.maki26.workers.dev/) | `3c71f6c` · `e367da79-f4ee-4098-a2e7-11a50fa1baf2` | Lokale Tests, Typprüfung, Build und 528 öffentliche Sitemap-Seiten. Deutsche und englische Kontoroute, ausschließliche Worlds-Anmeldung und Abmeldeempfänger bestanden live. Die frühere Kontoabnahme bestätigte alle drei Lernfortschritte. |
-| [Slop Urself](https://slopurself.maki26.workers.dev/) | `6040b67` · `bd882a82-283e-466a-80d4-0d38497fc9f1` | Lokale Browserprüfungen und produktiver Sprachwechsel bestanden. Die öffentliche Generierung ist gesperrt. Die frühere Kontoabnahme bestätigte Lobby, Statistik, Archiv und persönliche Hugging-Face-Verknüpfung. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49100323270) |
+| [Slop Urself](https://slopurself.maki26.workers.dev/) | `6040b67` · `bd882a82-283e-466a-80d4-0d38497fc9f1` | Chromium- und WebKit-CI mit Zehn-Spieler-Archivpartie bestanden. Die öffentliche Generierung ist gesperrt. Die frühere Kontoabnahme bestätigte Lobby, Statistik, Archiv und persönliche Hugging-Face-Verknüpfung. [CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49101522392) |
 
 ## Anmeldung, Sitzungen und Daten
 
@@ -111,7 +111,9 @@ Sprachwelten. Im Hub zeigte die Detailansicht für `/sitemap.xml` den 12.12.
 als Lesedatum, null erkannte Seiten und keinen spezifischen Fehlercode.
 Alle drei öffentlichen XML-Sitemaps antworteten auf GET und HEAD mit HTTP 200.
 Die zehn Hub-Zielseiten waren direkt mit HTTP 200, eigener Canonical-Adresse
-und `index,follow` abrufbar.
+und `index,follow` abrufbar. Die Search Console zeigte zunächst nur `/sitemap.xml`
+in der Hub-Liste. Die Einreichung von `sitemap.txt` wurde am 13.12. erneut
+ausgelöst. Die abschließende Rückmeldung steht aus.
 [XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
 [Google-Hilfe zum Sitemap-Bericht](https://support.google.com/webmasters/answer/7451001) ·
@@ -123,6 +125,10 @@ bewertet `robots.txt` als gültig. Von vier ausgewiesenen Anfragen vom
 HTTP 200. Der einzige ausgewiesene HTTP 404 betraf `/favicon.ico`.
 Der Bericht enthält keinen Beispielabruf für `/sitemap.xml` und erklärt
 die Meldung des separaten Sitemap-Berichts daher nicht.
+Am 13.12. veröffentlichte der Hub das bestehende Symbol als 64×64-ICO und
+verlinkte es in beiden Sprachfassungen. Die Live-Prüfung bestätigte HTTP 200
+für GET und HEAD, den richtigen Inhaltstyp und die exakten veröffentlichten
+Dateibytes. Google hat den neuen Favicon-Abruf noch nicht bestätigt.
 [Crawling-Bericht](https://search.google.com/search-console/settings/crawl-stats?resource_id=https%3A%2F%2Fworlds-hub.maki26.workers.dev%2F)
 
 Direkte, anonyme Produktionsabrufe am 11.12. bestätigten `noindex` für
