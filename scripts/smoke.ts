@@ -7,9 +7,11 @@ const publicPaths=['/','/welten/music-worlds','/welten/sprachwelten','/welten/it
 const paths=[...publicPaths,'/konto','/en/account','/robots.txt','/sitemap.xml','/sitemap.txt','/styles.css','/client.js'];
 const verification=process.env.GOOGLE_SITE_VERIFICATION;
 const sitemapRules=[`Sitemap: ${origin}/sitemap.xml`,`Sitemap: ${origin}/sitemap.txt`];
+const faviconTag='<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="64x64">';
 for(const path of paths){
   const read=()=>fetch(origin+path,{redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
-  const expectedTag=verification&&(path==='/'||path==='/en/')?`<meta name="google-site-verification" content="${verification}">`:undefined;
+  const isHome=path==='/'||path==='/en/';
+  const expectedTag=verification&&isHome?`<meta name="google-site-verification" content="${verification}">`:undefined;
   const isAccount=path==='/konto'||path==='/en/account';
   const transferHelpMarker='data-i18n="account.transferHelp"';
   let response=await read();
@@ -17,7 +19,7 @@ for(const path of paths){
   // The previous Worker may still serve these public responses just after an upload.
   const verificationInHead=()=>!expectedTag||body.match(/<head>[\s\S]*?<\/head>/)?.[0].includes(expectedTag);
   const couldBePreviousVersion=()=>(path==='/sitemap.txt'&&response.status===404)||(response.ok&&
-    (!verificationInHead()||(path==='/robots.txt'&&!sitemapRules.every(rule=>body.includes(rule+'\n')))||(isAccount&&!body.includes(transferHelpMarker))));
+    (!verificationInHead()||(isHome&&!body.includes(faviconTag))||(path==='/robots.txt'&&!sitemapRules.every(rule=>body.includes(rule+'\n')))||(isAccount&&!body.includes(transferHelpMarker))));
   for(let attempt=0;attempt<4&&couldBePreviousVersion();attempt++){
     await delay(3000);
     response=await read();
@@ -25,6 +27,7 @@ for(const path of paths){
   }
   assert.equal(response.status,200,`${path}: HTTP ${response.status}`);
   assert.ok(verificationInHead(),`${path}: Google verification tag missing from the HTML head`);
+  if(isHome)assert.ok(body.includes(faviconTag),`${path}: favicon link`);
   if(publicPaths.includes(path)){
     assert.ok(body.includes(`rel="canonical" href="${origin+path}"`),`${path}: canonical`);
     assert.match(body,/<title[^>]*>[^<]+<\/title>/);assert.match(body,/<meta name="description" content="[^"]+"/);
@@ -68,16 +71,18 @@ for(const path of paths){
   }
   console.log('PASS '+path);
 }
-const sitemapHead=()=>fetch(origin+'/sitemap.xml',{method:'HEAD',redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
-let sitemapMetadata=await sitemapHead();
-for(let attempt=0;attempt<4&&sitemapMetadata.status===404;attempt++){
-  await delay(3000);
-  sitemapMetadata=await sitemapHead();
+for(const [path,type] of [['/sitemap.xml',/^application\/xml\b/],['/favicon.ico',/^image\/x-icon$/]] as const){
+  const read=()=>fetch(origin+path,{method:'HEAD',redirect:'manual',cache:'no-store',signal:AbortSignal.timeout(15000)});
+  let response=await read();
+  for(let attempt=0;attempt<4&&response.status===404;attempt++){
+    await delay(3000);
+    response=await read();
+  }
+  assert.equal(response.status,200,`HEAD ${path}`);
+  assert.match(response.headers.get('content-type')??'',type);
+  assert.equal(response.body,null);
+  console.log(`PASS HEAD ${path}`);
 }
-assert.equal(sitemapMetadata.status,200,'HEAD /sitemap.xml');
-assert.match(sitemapMetadata.headers.get('content-type')??'',/^application\/xml\b/);
-assert.equal(sitemapMetadata.body,null);
-console.log('PASS HEAD /sitemap.xml');
 const missing=await fetch(origin+'/definitely-not-a-page',{redirect:'manual'});assert.equal(missing.status,404);
 const auth=await fetch(origin+'/auth/login?next=%2Fen%2Faccount&ui_locales=en',{method:'POST',headers:{origin},redirect:'manual'});assert.equal(auth.status,303);assert.match(auth.headers.get('x-robots-tag')!,/noindex/);const target=new URL(auth.headers.get('location')!);assert.equal(target.origin,'https://ep-bold-boat-batl101c.neonauth.c-8.eu-central-1.aws.neon.tech');assert.equal(target.searchParams.get('code_challenge_method'),'S256');assert.equal(target.searchParams.get('redirect_uri'),origin+'/auth/callback');assert.equal(target.searchParams.get('ui_locales'),'en');assert.match(auth.headers.get('set-cookie')!,/HttpOnly/);const invalidCallback=await fetch(origin+'/auth/callback?code=not-issued&state=not-issued');assert.equal(invalidCallback.status,400);
 for(const path of ['/identity/login?ui_locales=en','/api/identity/get-session']){const response=await fetch(origin+path,{redirect:'manual'});assert.equal(response.status,200);assert.match(response.headers.get('x-robots-tag')!,/noindex/);assert.equal(response.headers.get('cache-control'),'no-store');const body=await response.text();if(path.endsWith('get-session'))assert.deepEqual(JSON.parse(body),{user:null,session:null});else{assert.match(body,/worlds-identity-csrf/);assert.match(body,/<html lang="en"/);}}

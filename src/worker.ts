@@ -14,6 +14,7 @@ import {backchannelLogout,boundedBody,callback,logout,OidcProviderUnavailable,sa
 import {browserLocale,cookieLocale,languageCookie,locales,matchRoute,publicRouteIds,requestLocale,route,t,type Locale,type MessageKey,type Values} from './i18n/core.ts';
 // Build injects the compiled browser script as a string; no runtime filesystem access.
 import clientScript from './client.ts?raw';
+import favicon from './assets/favicon.ico';
 
 export interface Env extends IdentityEnv,MigrationEnv {SITE_ORIGIN?:string;PUBLIC_INDEXING?:string;PROJECTS_UNAVAILABLE?:string;GOOGLE_SITE_VERIFICATION?:string;AUTH_ENABLED?:string;OIDC_ISSUER?:string;OIDC_CLIENT_ID?:string;OIDC_CLIENT_SECRET?:string;OIDC_RESOURCE?:string;OIDC_REAUTH_ENABLED?:string;OIDC_TOKEN_AUTH_METHOD?:'client_secret_basic'|'client_secret_post';OIDC_ID_TOKEN_ALG?:string;OIDC_ACCOUNT_URL?:string;AUTH_DB?:D1Database;IT_WORLDS_MIGRATION_TASK?:{deliver():Promise<{acknowledged:number;conflict:number}>}}
 export const DEFAULT_ORIGIN='https://worlds-hub.maki26.workers.dev';
@@ -74,7 +75,7 @@ export default {
   const url=new URL(request.url),path=url.pathname,origin=env.SITE_ORIGIN??DEFAULT_ORIGIN,matched=matchRoute(path),locale=pageLocale(request,matched);
   const nonce=crypto.randomUUID().replaceAll('-','');
   const publicPaths=new Set<string>(publicRouteIds.flatMap(id=>locales.map(language=>route(id,language))));
-  const isPrivate=!publicPaths.has(path)&&!['/styles.css','/client.js','/favicon.svg','/robots.txt','/sitemap.xml','/sitemap.txt'].includes(path);
+  const isPrivate=!publicPaths.has(path)&&!['/styles.css','/client.js','/favicon.svg','/favicon.ico','/robots.txt','/sitemap.xml','/sitemap.txt'].includes(path);
   const finish=(response:Response)=>{const secured=secure(response,isPrivate,nonce,!!matched||path.startsWith('/identity/'));
    const routeId=matched?.id;if(routeId&&['account','signIn','signUp'].includes(routeId))secured.headers.set('Referrer-Policy','same-origin');return secured;};
   if(url.protocol==='http:'&&!['localhost','127.0.0.1'].includes(url.hostname))return finish(new Response(null,{status:308,headers:{location:'https://'+url.host+url.pathname+url.search}}));
@@ -83,6 +84,9 @@ export default {
   if(path==='/client.js'&&request.method==='GET')return finish(text(clientScript,'text/javascript'));
   if(path==='/favicon.svg'&&request.method==='GET')return finish(text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="10" fill="#f7f7f2"/><rect x="8" y="8" width="10" height="10" rx="3" fill="#ac95d2"/><rect x="22" y="8" width="10" height="10" rx="3" fill="#dba677"/><rect x="8" y="22" width="10" height="10" rx="3" fill="#8faec3"/><rect x="22" y="22" width="10" height="10" rx="3" fill="#9fb681"/></svg>','image/svg+xml'));
   const head=request.method==='HEAD';
+  if(path==='/favicon.ico'&&(request.method==='GET'||head)){
+   return finish(new Response(head?null:favicon,{headers:{'Content-Type':'image/x-icon'}}));
+  }
   if(path==='/robots.txt'&&(request.method==='GET'||head)){
    const rules=env.PUBLIC_INDEXING==='true'?`User-agent: *\nAllow: /\nDisallow: /auth/\nDisallow: /api/\nSitemap: ${origin}/sitemap.xml\nSitemap: ${origin}/sitemap.txt\n`:'User-agent: *\nDisallow: /\n';
    return finish(text(head?null:rules,'text/plain'));

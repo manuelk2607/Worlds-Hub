@@ -106,6 +106,12 @@ Suchmaschinen können beide Formate dort entdecken. Der Kontoinhaber reichte
 den Status „Konnte nicht abgerufen werden“. Dieser Befund stammt aus seinem
 Bericht. Die Ergebnisse von Googles automatischen Wiederholungsversuchen
 stehen aus. Die letzte geprüfte Anzeige meldete keine manuellen Maßnahmen.
+Der direkte Vergleich vom 13.12. zeigte „Erfolgreich“ für IT-Worlds und
+Sprachwelten. Im Hub zeigte die Detailansicht für `/sitemap.xml` den 12.12.
+als Lesedatum, null erkannte Seiten und keinen spezifischen Fehlercode.
+Alle drei öffentlichen XML-Sitemaps antworteten auf GET und HEAD mit HTTP 200.
+Die zehn Hub-Zielseiten waren direkt mit HTTP 200, eigener Canonical-Adresse
+und `index,follow` abrufbar.
 [XML-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.xml) ·
 [Text-Sitemap](https://worlds-hub.maki26.workers.dev/sitemap.txt) ·
 [Google-Hilfe zum Sitemap-Bericht](https://support.google.com/webmasters/answer/7451001) ·

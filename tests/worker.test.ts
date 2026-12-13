@@ -156,6 +156,26 @@ test('crawler resources return the same metadata on HEAD as GET, with no body',a
   }
  }
 });
+test('both home pages link to the public 64-pixel ICO favicon',async()=>{
+ for(const path of ['/','/en/']){
+  const html=await (await request(path)).text();
+  assert.ok(html.includes('<link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="64x64">'));
+ }
+ const get=await request('/favicon.ico');
+ const head=await request('/favicon.ico',{},{method:'HEAD'});
+ for(const response of [get,head]){
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('content-type'),'image/x-icon');
+  assert.equal(response.headers.get('x-robots-tag'),null);
+ }
+ assert.equal(head.body,null);
+ const ico=new DataView(await get.arrayBuffer());
+ assert.equal(ico.getUint16(0,true),0);
+ assert.equal(ico.getUint16(2,true),1);
+ assert.equal(ico.getUint16(4,true),1);
+ assert.equal(ico.getUint8(6),64);
+ assert.equal(ico.getUint8(7),64);
+});
 test('security headers and same-origin assets with no inline executable JS',async()=>{const r=await request('/');assert.equal(r.headers.get('x-frame-options'),'DENY');assert.match(r.headers.get('content-security-policy')!,/frame-ancestors 'none'/);assert.doesNotMatch(r.headers.get('content-security-policy')!,/script-src[^;]*unsafe-inline/);assert.equal(r.headers.get('referrer-policy'),'no-referrer');assert.equal((await request('/konto')).headers.get('referrer-policy'),'same-origin');assert.equal((await request('/identity/reset')).headers.get('referrer-policy'),'no-referrer');const html=await r.text();assert.doesNotMatch(html,/<script(?![^>]*src=|[^>]*type="application\/ld\+json")/);assert.match(await (await request('/styles.css')).text(),/prefers-reduced-motion/);assert.match(await (await request('/client.js')).text(),/aria-pressed/);});
 test('missing routes return 404; no catch-all redirects or unexpected mutations',async()=>{assert.equal((await request('/missing')).status,404);assert.equal((await request('/?utm_source=test')).status,200);assert.equal((await request('/',{},{method:'POST'})).status,405);const r=await worker.fetch(new Request('http://example.test/old-url?x=1'),{});assert.equal(r.status,308);assert.equal(r.headers.get('location'),'https://example.test/old-url?x=1');assert.equal((await request('/auth/login',{AUTH_ENABLED:'true',SITE_ORIGIN:origin})).status,503);});
 

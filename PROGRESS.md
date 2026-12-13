@@ -1,6 +1,6 @@
 # Worlds Hub — Fortschritt
 
-Stand: 2026-12-12 (UTC)
+Stand: 2026-12-13 (UTC)
 
 IT-Worlds (`2600c05`) und Music-Worlds (`1c74cb3`) zeigen produktiv
 den Profilknopf mit Personensymbol und einen direkten Link zur
@@ -57,9 +57,17 @@ erneut. Nächster Abgleich am 15.12. anhand des Status und der Fehlerdetails
 dieses Eintrags. [Google-Hilfe](https://support.google.com/webmasters/answer/7451001?hl=de)
 [GitHub-Release](https://github.com/manuelk2607/Worlds-Hub/actions/runs/48958844436)
 
-Die Search Console meldet keine manuellen Maßnahmen. Der Crawling-Bericht meldet
-keine Hostprobleme, und Google bewertet `robots.txt` als gültig. Der dort
-ausgewiesene HTTP 404 betrifft `/favicon.ico`.
+Der Vergleich vom 13.12. bestätigt erfolgreiche XML-Einträge für Sprachwelten
+und IT-Worlds. Die Detailansicht des Hubs nennt den 12.12. als Lesedatum und
+weiterhin null erkannte Seiten. Alle drei XML-Dateien liefern HTTP 200 und
+sind gültiges XML. Alle zehn Hub-Ziele liefern HTTP 200 und ihre eigene
+Canonical-Adresse. Der Abrufstatus der Text-Sitemap bleibt offen.
+
+Der Crawling-Bericht meldet keine Hostprobleme. Der dort ausgewiesene HTTP
+404 für `/favicon.ico` ist lokal behoben. Beide Startseiten verlinken das
+bestehende Symbol als 64×64-ICO. Typprüfung, Lint, Build und 102 Tests bestanden.
+Die [Slop-Urself-CI](https://github.com/manuelk2607/Slop_Urself/actions/runs/49101522392)
+bestätigt den Zehn-Spieler-Test in Chromium und WebKit.
 
 Der produktive Passwortwechsel eines bestätigten Testkontos beendete in
 Safari die vorher aktiven Sitzungen im Hub und in allen vier Welten.
