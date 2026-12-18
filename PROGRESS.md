@@ -1,5 +1,22 @@
 # Worlds Hub — Fortschritt
 
+## Abschlussstand 18.12.2026
+
+Worlds Hub ist funktional abgeschlossen. Der lokale Branch und `origin/main`
+wurden mit GitHub abgeglichen; der veröffentlichte Hub entspricht dem
+Quellstand `e201af4`, spätere Änderungen betreffen ausschließlich Dokumentation.
+Die Sprachübernahme in allen vier Welten wurde vom Kontoinhaber bestätigt.
+Die Hub-Text-Sitemap war in der Search Console erfolgreich (zehn Seiten).
+
+Slop Urself: Die nicht vorhandene Text-Sitemap wurde aus der Search Console
+entfernt, `sitemap.xml` am 18.12. erneut eingereicht. Der direkte Abruf, auch
+mit Googlebot-Kennung, liefert ohne Weiterleitung HTTP 200 und `application/xml`;
+das XML ist wohlgeformt und die robots.txt erlaubt den Abruf. Google meldete
+unmittelbar danach weiterhin „Konnte nicht abgerufen werden“. Die tatsächliche
+Verarbeitung durch Google bleibt abzuwarten; bei anhaltendem Fehler den
+Sitemap-Bericht in der Search Console erneut prüfen. Eine Googlebot-Kennung
+beweist nicht den Abruf von Googles tatsächlichen Servern.
+
 Stand: 2026-12-13 (UTC)
 
 IT-Worlds (`2600c05`) und Music-Worlds (`1c74cb3`) zeigen produktiv
