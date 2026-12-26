@@ -4,7 +4,7 @@
 
 Für einen neuen Worker zuerst einen eigenen lokalen Sitzungsablauf mit dem bestehenden SDK aufsetzen. Die Identität kommt aus Worlds Hub. Die Anwendung verwaltet ihre eigene Sitzung und bestimmt selbst, ob und wie sie ein lokales Profil anlegt. Die produktive OIDC-Registrierung und das Freischalten der Empfänger erfolgen erst zur Abnahme der jeweiligen Anwendung.
 
-1. Den freigegebenen Paketstand `@worlds-hub/auth` mit einem vollständigen Paket-Commit pinnen. Der veröffentlichte Stand 0.1.8 liegt unter `7c9158da0d46ef0ac0bdff49b6c7318a4cec2d3c` und stellt bereits alle unten genannten TypeScript-Schnittstellen bereit. Die SQL-Vorlage gehört zum lokalen Paketstand 0.1.9. Im neuen Projekt die geprüfte Fassung als eigene nummerierte Migration übernehmen und mit dessen Migrationswerkzeug prüfen.
+1. Den freigegebenen Paketstand `@worlds-hub/auth` mit einem vollständigen Paket-Commit pinnen. Version 0.1.9 mit der SQL-Vorlage ist im privaten Repository `manuelk2607/Worlds-Hub` auf `auth-package` unter `2489a4bc6f93a9c72f0b7e22fe1a5ec47059cf38` verfügbar. Im neuen Projekt die geprüfte Fassung als eigene nummerierte Migration übernehmen und mit dessen Migrationswerkzeug prüfen.
 2. In einem leeren **Anwendungs-PostgreSQL** die [Sitzungstabellen](../packages/auth/postgres-session-schema.sql) als Migrationsrolle anlegen. Die Vorlagen verwenden die vom `PostgresAuthStore` erwarteten Tabellen in `public` und benötigen keinen Zugang zur zentralen Identity-Datenbank. Der Laufzeitrolle ausschließlich die dokumentierten Rechte geben. Beispiel für eine bereits vorhandene, getrennte Rolle `worlds_app`:
 
    ```sql
