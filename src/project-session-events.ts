@@ -5,6 +5,8 @@ import {
 } from '../packages/auth/session-revocation.ts';
 import type { IdentityClient } from './identity.ts';
 
+const maxDeliveriesPerRun = 20;
+
 export const pilotSessionServices = [
   { binding:'SPRACHWELTEN_SESSION_EVENTS', service:'sprachwelten-worlds-pilot' },
   { binding:'SLOP_URSELF_SESSION_EVENTS', service:'slopurself-worlds-pilot' },
@@ -93,7 +95,7 @@ export function projectSessionEventConfig(
     const { d, ...publicFields } = JSON.parse(env.WORLDS_SESSION_EVENT_PRIVATE_JWK);
     const publicKey = sessionEventPublicKey(JSON.stringify(publicFields));
     if (!publicKey || typeof d !== 'string' || !/^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$/.test(d) ||
-        !Array.isArray(ids) || !ids.length || ids.length > 4 || new Set(ids).size !== ids.length) return;
+        !Array.isArray(ids) || !ids.length || ids.length > maxDeliveriesPerRun || new Set(ids).size !== ids.length) return;
     const audiences: string[] = [];
     for (const id of ids) {
       const client = clients.find(candidate => candidate.clientId === id);
@@ -132,7 +134,7 @@ export async function deliverProjectRevocations(
     UPDATE project_session_revocation_delivery SET next_attempt=? WHERE event_id IN (
       SELECT event_id FROM project_session_revocation_delivery
       WHERE ${scope} AND next_attempt<=?
-      ORDER BY next_attempt,expires_at LIMIT 20
+      ORDER BY next_attempt,expires_at LIMIT ${maxDeliveriesPerRun}
     ) RETURNING audience,identity_issuer,subject,event_id,revoked_through
   `).bind(now+60_000, ...scopedValues, now).all<Delivery>();
   if (subject===undefined && results.length===0) return true;

@@ -1,5 +1,25 @@
 # Worlds Hub — Fortschritt
 
+## Gemeinsame Infrastruktur · 27.12.2026
+
+- Abgleich mit GitHub: Hub `e09b0b0`, IT-Worlds `8ef5312`, Sprachwelten `3ee9f1b`, Music-Worlds `0d838a3`, Slop Urself `e853b55`. OIDC, Sprache und Sitzungswiderruf sind bereits vorhanden. Die aktuelle Infrastruktur-Etappe ergänzt die Wiederverwendung für neue Worlds.
+- `@worlds-hub/auth` 0.1.9 lokal vorbereitet. Die PostgreSQL-Vorlage bündelt Tabellen für Transaktionen, Sitzungen, Replay-Schutz und Widerrufe. Der [Integrationsvertrag](docs/INTEGRATION.md) beschreibt Routing, minimale Rollenrechte, die Sprachbindung und die getrennte Freigabe neuer Empfänger.
+- Der Hub kann mehr als vier registrierte Empfänger verarbeiten. Fünf Empfänger, Wiederholung einer ausstehenden Zustellung und die vier bestehenden Produktionsbindungen sind lokal getestet. Produktion ist weiter mit den bisherigen vier Empfängern konfiguriert.
+- `npm run check` mit 104 bestandenen Tests, Paketprüfung und Wrangler-Dry-Run bestanden. Der neue PGlite-Test nutzt die Paketvorlage und die dokumentierten Rechte bis zur Anmeldung, Sprachübernahme und Abmeldung. Öffentliche Startseiten von Hub und allen vier Worlds lieferten HTTP 200.
+- Ein separates lokales Testprojekt hat das gepackte SDK über die öffentlichen Paketimporte eingebunden. Der Login mit Sprachübernahme, der Sitzungswiderruf und die Rechteprüfung mit PGlite bestanden. Wrangler konnte alle sieben Paketimporte für einen eigenständigen Worker bündeln.
+- Als lokaler Git-Release-Kandidat vorbereitet. Der Paket-Commit `2489a4b` enthält das SDK an der Git-Wurzel und setzt auf `origin/auth-package` auf. Die Installation mit festem Git-Commit, der Auth-Test gegen PGlite und der Wrangler-Dry-Run bestanden.
+- Keine produktive Migration, SDK-Veröffentlichung oder Worker-Bereitstellung. Beim ersten neuen World-Worker folgt die Abnahme mit dessen eigenem OIDC-Client und eigener Datenbank. Knowledge, Trivia und fachliche Shared Packages bleiben zurückgestellt.
+
+## Erweiterung um Knowledge und Trivia · 27.12.2026
+
+- Planungsentwurf mit Codeabgleich aller fünf GitHub-Repositories und Prüfung der Quellenlizenzen erstellt. [Architektur](docs/ARCHITECTURE.md) · [Umsetzungsplan](docs/IMPLEMENTATION_PLAN.md) · [Abnahme](docs/ACCEPTANCE.md).
+- Entschieden: Classic Pub Quiz erscheint zuerst. Das private Live Pub Quiz folgt als eigene Freigabe.
+- Entschieden: Der Host benötigt ein Worlds-Konto. Gäste nehmen am privaten Live Pub Quiz per befristetem Raumcode teil.
+- Entschieden: IT-Worlds und Sprachwelten stellen die beiden Startpakete für Knowledge bereit. Geo Worlds folgt später.
+- Planung freigegeben: Knowledge und Trivia teilen einen Spiele-Worker mit eigenem Release außerhalb des Hub-Workers. Inhalte, Regeln und Statistiken bleiben getrennt.
+- Nächster Schritt nach separatem Umsetzungsauftrag: Paket P0 für Verträge und redaktionelle Testbestände.
+- Verifiziert: Quellpfade, GitHub-Stände, öffentliche Anbieterbedingungen und Dokumentverweise. Funktions-, Last- und Abnahmetests gehören zur späteren Umsetzung. Keine Migration oder Bereitstellung.
+
 ## Abschlussstand 18.12.2026
 
 Worlds Hub ist funktional abgeschlossen. Der lokale Branch und `origin/main`

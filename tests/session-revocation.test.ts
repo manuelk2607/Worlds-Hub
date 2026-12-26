@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
 import { exportJWK, generateKeyPair, SignJWT } from 'jose';
@@ -60,10 +61,7 @@ test('accepts only fresh security events for the pinned Hub, project and subject
 test('Postgres acknowledgement is repeatable and fences older sessions without affecting later or unrelated logins', async () => {
   const db = new PGlite();
   try {
-    await db.exec(`
-      CREATE TABLE worlds_auth_sessions(id text PRIMARY KEY,issuer text NOT NULL,subject text NOT NULL,sid text,payload jsonb NOT NULL,expires bigint NOT NULL);
-      CREATE TABLE worlds_session_revocations(issuer text NOT NULL,subject text NOT NULL,revoked_through bigint NOT NULL,PRIMARY KEY(issuer,subject));
-    `);
+    await db.exec(await readFile('packages/auth/postgres-session-schema.sql', 'utf8'));
     const query = async (sql:string, params:unknown[]) => (await db.query<Record<string,unknown>>(sql, params)).rows;
     const store = new PostgresAuthStore(query, true);
     const session = { issuer:identityIssuer, sub:event.subject, csrf:'synthetic-csrf', expires:Date.now() + 60_000 };

@@ -8,7 +8,7 @@ import {
   receiveSessionRevocation, sessionEventPublicKey, sessionEventMaxDelay, type SessionRevocation,
 } from '../packages/auth/session-revocation.ts';
 import {
-  deliverProjectRevocations, productionSessionServices, projectSessionEventConfig, pruneProjectRevocationDeliveries,
+  deliverProjectRevocations, productionSessionServices, projectSessionEventConfig, pruneProjectRevocationDeliveries, queueProjectRevocation,
 } from '../src/project-session-events.ts';
 import {identityConfig, type IdentityEnv} from '../src/identity.ts';
 import { revokeHubSessions } from '../src/hub-session-revocation.ts';
@@ -29,10 +29,7 @@ test('queued delivery verifies end to end and retries only unacknowledged projec
   try {
     for(const file of ['0005_hub_session_revocations.sql','0006_project_session_revocation_delivery.sql'])
       db.exec(await readFile('migrations/'+file,'utf8'));
-    await projectDb.exec(`
-      CREATE TABLE worlds_auth_sessions(id text PRIMARY KEY,issuer text NOT NULL,subject text NOT NULL,sid text,payload jsonb NOT NULL,expires bigint NOT NULL);
-      CREATE TABLE worlds_session_revocations(issuer text NOT NULL,subject text NOT NULL,revoked_through bigint NOT NULL,PRIMARY KEY(issuer,subject));
-    `);
+    await projectDb.exec(await readFile('packages/auth/postgres-session-schema.sql', 'utf8'));
     const projectStore=new PostgresAuthStore(async (sql, values)=>(await projectDb.query<Record<string,unknown>>(sql,values)).rows,true);
     const hubStore=new D1AuthStore(binding);
     const old={issuer,sub:subject,expires:Date.now()+60_000,csrf:'fixture',authenticatedAt:now-1000};
@@ -157,6 +154,53 @@ test('global sign-out opens only with all four exact production receivers and de
     assert.equal(peak,4);
     assert.equal(outgoing.mock.callCount(),0);
     assert.deepEqual(db.prepare('SELECT 1 FROM project_session_revocation_delivery').all(),[]);
+  } finally {
+    db.close();
+  }
+});
+
+test('a fifth registered World fits in one sign-out and partial delivery remains pending', async t => {
+  const { db, binding } = await sqliteD1();
+  try {
+    db.exec(await readFile('migrations/0006_project_session_revocation_delivery.sql', 'utf8'));
+    const registered = ['music', 'languages', 'it', 'slop', 'geo'].map(name => ({
+      clientId: name,
+      name,
+      redirects: [`https://${name}.example/auth/callback`],
+      resource: `https://${name}.example/api`,
+    }));
+    const pair = await generateKeyPair('EdDSA', { extractable: true });
+    const settings = {
+      WORLDS_SESSION_EVENT_CLIENT_IDS: JSON.stringify(registered.map(client => client.clientId)),
+      WORLDS_SESSION_EVENT_PRIVATE_JWK: JSON.stringify({ kid: 'five-worlds', ...await exportJWK(pair.privateKey) }),
+    };
+    const config = projectSessionEventConfig(settings, origin, issuer, registered, binding);
+    assert.ok(config);
+    assert.equal(config.audiences.length, 5);
+    assert.equal(projectSessionEventConfig(settings, origin, issuer, registered.slice(0, -1), binding), undefined);
+
+    const sent: string[] = [];
+    let geoReady = false;
+    config.recipients = new Map(config.audiences.map(audience => [audience, {
+      async fetch() {
+        sent.push(audience);
+        return new Response(null, { status: audience.startsWith('https://geo.example/') && !geoReady ? 503 : 202 });
+      },
+    }]));
+    const fallback = t.mock.method(globalThis, 'fetch', async () => new Response(null, { status: 500 }));
+    await binding.batch(queueProjectRevocation(config, subject, now));
+    assert.equal(await deliverProjectRevocations(config, subject, now), false);
+    assert.deepEqual(sent.toSorted(), config.audiences.toSorted());
+    const pending = db.prepare('SELECT audience,revoked_through FROM project_session_revocation_delivery').all();
+    assert.equal(pending.length, 1);
+    assert.equal(pending[0].audience, 'https://geo.example/auth/events/session-revoked');
+    assert.equal(pending[0].revoked_through, now);
+
+    geoReady = true;
+    sent.length = 0;
+    assert.equal(await deliverProjectRevocations(config, subject, now + 60_000), true);
+    assert.deepEqual(sent, ['https://geo.example/auth/events/session-revoked']);
+    assert.equal(fallback.mock.callCount(), 0);
   } finally {
     db.close();
   }

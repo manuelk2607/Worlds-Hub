@@ -2,8 +2,81 @@
 
 Aktueller Migrationsbestand und nachgewiesene Übernahmen: [MIGRATION-INVENTORY.md](MIGRATION-INVENTORY.md).
 
-Der folgende Architekturstand vom 04.11.2026 ist historisch. Zentrale Identität,
-Hub und Slop-QA sind inzwischen aktiv; weitere produktive Cutover bleiben offen.
+## Knowledge und Trivia · Freigegebene Architekturplanung vom 27.12.2026
+
+Worlds Hub erhält zwei eigenständige Spieleinstiege mit gemeinsamem Worlds-Konto. Knowledge verbindet freigegebene Fachinhalte und fördert Lernen. Trivia pflegt eigenes Allgemeinwissen und unterstützt Quizabende. Der freigegebene Geo-Worlds-Plan bleibt Grundlage für die erste neue World: DE/EN-Soloquiz, optional synchronisierter Lernstand und ausdrücklich angebotene Übernahme des Gastfortschritts.
+
+Freigegeben ist die Planung für einen gemeinsamen Spiele-Worker, getrennt vom Hub. Meilensteine, Aufwand und Aufgaben vor Veröffentlichung stehen im [Umsetzungsplan](IMPLEMENTATION_PLAN.md), prüfbare Anforderungen in der [Abnahme](ACCEPTANCE.md).
+
+### Wiederverwendung und Grenzen
+
+| GitHub-`main` | Vorhanden und für die Planung verwertbar | Grenze der Übernahme |
+|---|---|---|
+| [Worlds Hub · `e09b0b0`](https://github.com/manuelk2607/Worlds-Hub/tree/e09b0b0) | Cloudflare Worker, D1 für Auth-Zustand, zentrale Neon Managed Better Auth, `packages/auth` 0.1.8, DE/EN und Adapter für Sitzung, Sprache und Lebenszyklus. | Keine Spielengine oder Lobby im Hub. D1 bleibt bei Hub- und Auth-Daten. |
+| [IT-Worlds · `8ef5312`](https://github.com/manuelk2607/IT-Worlds/tree/8ef5312) | `src/lib/quiz-round.ts` für reproduzierbare Auswahl, `src/components/KnowledgeMap.astro` und Lernreview als fachliche UX-Vorlagen. Ein kuratierter Teil der Lernfragen eignet sich als erster Export. | Lokale Lernskalen, Fachschema und Astro-Komponenten bleiben projektspezifisch. Der bestehende Solo-Ablauf liefert keinen Raumvertrag. |
+| [Sprachwelten · `3ee9f1b`](https://github.com/manuelk2607/Sprachwelten/tree/3ee9f1b) | `lib/meaning-quiz.ts` für sprachgebundene Distraktoren, `lib/room-polling.ts`, `lib/room-etag.ts` und `db/room-presence.ts` für Pause, bedingte Abfrage und Anwesenheit. Die Community-Review liefert ein Vorbild. | Wortbedeutungen brauchen explizite Frage- und Zielsprache. Export auf moderierte öffentliche Inhalte mit passender Freigabe begrenzen. Private Beiträge und Audio bleiben in Sprachwelten. |
+| [Music-Worlds · `0d838a3`](https://github.com/manuelk2607/Music-Worlds/tree/0d838a3) | `src/core/playlist-challenge.ts` und bestehende Räume liefern Beispiele für Spielphasen und Ergebnisfestschreibung. `src/core/ported-quiz.ts` bedient Alträume. | Kein Port des Kompatibilitätsquiz. Nur eigenständig freigegebene Musikfragen exportieren. Katalog-, Playlist- und Audiorechte separat behandeln. |
+| [Slop Urself · `e853b55`](https://github.com/manuelk2607/Slop_Urself/tree/e853b55) | `src/server/cloudflare/room.ts` liefert ein Praxisbeispiel für SQLite Durable Objects, WebSockets und Raum-Wiederaufnahme. | Spielphasen, Archive, HF-Verbindungen und Moderation bleiben in Slop. Fachfragen wären ein eigener kuratierter Bestand, etwa zu Medienkompetenz. |
+
+Die Welt-Adapter bleiben optional und ändern weder die bestehenden Spielflüsse noch deren Win-, Ranking- oder Lernregeln. Ticketprüfung, Raumphasen und Wiederverbindung erhalten gemeinsame Vertragstests. Ein Paket wird aus belegter Wiederverwendung abgeleitet. Unterschiedliche Frameworks teilen UI-Vorgaben und Gestaltungstokens auf Vertragsniveau.
+
+### K1 · Getrennte Fachmodule und gemeinsamer Betrieb
+
+- **Hub** besitzt Navigation, Profil, zentrale Sprache und Identitätslebenszyklus. Die Startseiten für Knowledge und Trivia verweisen auf eine separate Spielanwendung mit eigenem Worker-Release. Vor Veröffentlichung wird die Rückkehr zum Hub geprüft.
+- **Spielanwendung** besitzt die Pfade `/knowledge` und `/trivia`. Beide sind getrennte Module mit eigenen Autorisierungsregeln, Inhalten und Statistiken. Sie teilen einen separat vom Hub deploybaren Worker und eine Anwendungsdatenbank mit getrennten Rollen. Module kommunizieren über typisierte Schnittstellen.
+- **Shared Quiz** besitzt das versionierte Typmodell sowie serverseitige Auswahl, Projektion, Antwortvalidierung und deterministische Bewertung. Spielmodi konfigurieren Regeln. Räume und Sitzungen sind Adapter darüber. Das bestehende `@worlds-hub/auth` übernimmt SSO mitsamt hostgebundenen Cookies, Sprache, Widerruf und Löschung. Eine unveränderliche Paketversion wird festgelegt.
+- **Daten** bleiben in ihrer Zuständigkeit. Worlds besitzen ihre Inhalte und individuellen Lernstände. Die Spielanwendung verwendet eine logisch isolierte Neon-PostgreSQL-Anwendungsdatenbank mit getrennten Schemas und Rollen für gemeinsame Daten, Knowledge und Trivia. Die zentrale Identitätsdatenbank erhält keine Spieltabellen. Eine gemeinsam genutzte Neon-Compute-Instanz kommt nur bei nachweislich getrennter Berechtigung und tragfähigem Ausfallradius infrage.
+
+### K2 · Frage- und Inhaltsvertrag
+
+Ein per CI validiertes, versioniertes Manifest enthält `worldId`, `schemaVersion`, `packVersion`, Sprachen, Fachgebiete und Lernziele, stabile Paket-URLs und Integritätswerte. Freigabe erfolgt je World und Paket. IT-Worlds liefert zum Start kuratierte IT-Lernfragen. Sprachwelten liefert moderierte Textfragen mit expliziter Frage- und Zielsprache. Ein neuer Anbieter wird per Eintrag im vertrauenswürdigen Verzeichnis der Spielanwendung aufgenommen. Import und Anzeige folgen dem Vertrag, einschließlich künftiger Geo, History, Science, Math und Film Worlds. Kein Hub-Code-Release pro Anbieter. Ein begrenzter CI- oder bedarfsgesteuerter Abruf prüft neue Revisionen und aktiviert sie nach erfolgreicher Validierung. Der Import akzeptiert nur registrierte HTTPS-Ursprünge und feste Pfade, mit Größen-, Redirect- und Zeitgrenzen.
+
+Eine Frage hat eine namespaced ID und Revision, Typ, Text und Optionen je Sprache, Schwierigkeit, Themen- und Lernziel-IDs, Erklärung, Quellenbelege, Lizenz, Autorennachweis, Prüfdatum, optionalen Gültigkeitszeitraum und Medienreferenzen. Ein serverseitiges Lösungsobjekt definiert Varianten und Bewertung. Im MVP genügen Text und Multiple Choice. Freitext, Schätzung, Reihenfolge und Zuordnung ergänzen später definierte Rubriken und Toleranzen. Bild und Audio sind Medien am Fragetyp mit eigenen Rechten und zugänglicher Alternative. Pro unterstützter Hauptversion gibt es ein Schema und Test-Pakete.
+
+Knowledge hält Referenzen und schlanke, maschinell erzeugte Paketstände für Validierung, schnelle Auswahl und Wiederholbarkeit. Eine Runde bindet sich an ID und Revision. Der letzte gültige Stand überbrückt Quellausfälle. Zurückgezogene Fragen sind sofort für neue Runden gesperrt. Bei Rechte- oder Sicherheitswiderruf wird die betroffene aktive Frage übersprungen und aus dem Zwischenspeicher entfernt. Bei normalen Korrekturen können laufende Runden ihren freigegebenen Stand abschließen. Bearbeitung und Freigabe bleiben bei der Quell-World. Knowledge-eigene Querverbindungsaufgaben referenzieren mindestens zwei Lernziele und deren Quellen. Trivia verwaltet eigene Fragepakete mit demselben Format.
+
+### K3 · Datenmodell und Spielautorität
+
+| Zuständigkeit | Geplante Daten und Regeln |
+|---|---|
+| Gemeinsam | Lokale Profilreferenz zu `(issuer, sub)`, Spielsitzung, Modus und Regelrevision, Frage- und Paketreferenz, gewerteter Versuch, einmaliges Ergebnisereignis. Protokolle enthalten keine Antworten mit Personenbezug. Personenbezogene Spielversuche folgen der zentralen Löschung. |
+| Knowledge | `provider`, `pack_revision`, `topic`, `attempt`, `mastery_summary`. Read Model pro Fach und DE/EN-Oberfläche, mit Mindestbeleg, Stand und separatem Status für ungeübte Themen. Die Map und Wiederholung verwenden zunächst nur die in Knowledge erspielten Ergebnisse. Weitere Worlds können später ausdrücklich freigegebene aggregierte Lernsignale liefern. |
+| Trivia | `question_revision`, `quiz_template`, `event`, `event_round`, `team`, `match_result` und separat aufbewahrte Moderationsdaten. Ein gespeichertes Event-Template referenziert Frage-Revisionen, Regeln und Kategorien. Teilen gibt nur den ausdrücklich freigegebenen Zustand frei. |
+| Live-Raum | Eine autoritative Zustandsmaschine je Raum mit Ablauf, Phasen- und Zustandsversion, Mitgliedschaft, Host-Rolle, Teamzuordnung, Frist, festgeschriebenen Antworten und Ergebnis. Ein finalisiertes Resultat wird mit eindeutiger ID höchstens einmal langfristig verbucht. Störungen beim Export dürfen keine erneute Wertung auslösen. |
+
+Der Server prüft jede Aktion gegen Sitzung, Rolle, Raum, Phase und Frist. Er gibt Lösungen und Auflösung erst für die erlaubte Ansicht und Phase frei. Wiederholte Befehle mit derselben ID liefern dasselbe Ergebnis. Clients zeigen einen abgeleiteten Countdown und synchronisieren über letzte Versionsnummer und autorisierten Snapshot. Verbindungsabbruch und Hibernation ändern eine bereits akzeptierte Antwort nicht. Bei überfälliger Runde entscheidet die persistierte Frist. Host, Handy und Präsentationsansicht erhalten unterschiedliche Zustandsprojektionen. Zuschauer erhalten lediglich Lesezugriff. Gastgeberwechsel oder Ablauf müssen einen unterbrechbaren Ablauf und eine verständliche Anzeige bieten.
+
+Im ersten privaten Live Pub Quiz meldet sich der Host mit seinem Worlds-Konto an. Gäste treten per befristetem Raumcode bei und erhalten eine serverseitig widerrufbare Mitgliedschaft für diesen Raum. Gastname, Teilnahme und Antworten sind raumgebunden und laufen ab. Gastpunkte erscheinen im Raum und erzeugen keine dauerhafte Profilstatistik oder Ranglistenplatzierung. Reconnect nutzt dieselbe Mitgliedschaft. Rate-Limits, Größenlimits, Berechtigungsprüfung am Upgrade **und** bei Aktionen sowie Sitzungswiderruf gelten auch im laufenden Spiel. Medien- und Quellenlinks erhalten keine Nutzer- oder Sitzungsdaten. Vorgeschlagene Fristen für Rohversuche und Raumdaten werden vor Live-Freigabe im Löschkonzept festgelegt.
+
+### K4 · UI und Betrieb
+
+- **Knowledge** führt von World Mix über Erklärung und Quellenlink zur Knowledge Map. Die Map hat zusätzlich eine zugängliche Liste. Die Wiederholung priorisiert belegbar unsichere Themen. Empfehlungen erläutern den Grund und lassen sich ausblenden. Eine neue World erscheint nach erfolgreicher Paketfreigabe.
+- **Trivia** führt von Classic Pub Quiz oder privatem Beitritt in die Runde. Die Live-Ansicht unterscheidet Host-Aktionen (öffnen, schließen, auflösen, fortsetzen), Handy-Eingaben und optionale Präsentation (Frage, verfügbare Zeit, freigegebener Zwischenstand). UI-Sprache bleibt pro Gerät wählbar. Live-Fragensprache, Regelversion und Zeitbasis werden für die Runde fixiert.
+- **Zugänglichkeit** umfasst Tastatur, sichtbaren Fokus, Textstatus, Screenreader-taugliche Rückmeldungen, Telefon- und Beameransicht, reduzierte Bewegung und faire Zeitoptionen. Medienfragen brauchen eine gleichwertige Aufgabe oder zugängliche Alternative, die die Lösung nicht vorwegnimmt. [WCAG 2.2](https://www.w3.org/TR/WCAG22/).
+- **Transport** bleibt im Solo- und asynchronen Spiel bei HTTP. Für moderierte Räume wird sparsames ETag-Polling gegen SQLite Durable Objects mit hibernierenden WebSockets anhand derselben Last verglichen. Ein Objekt pro Raum kommt infrage, wenn die Messung einen Vorteil belegt. Zwölf Clients mit einem Abruf alle zwei Sekunden kommen in einer Stunde bereits auf 21.600 Abrufe, vor Host und Spielaktionen. Ereignisgetriebene Snapshots, begrenzte Raumgrößen und keine PostgreSQL-Abfrage pro Tick schützen das Tagesbudget. Der Tagesmodus kann mit Datum und versioniertem Paket ohne Cron gebildet werden. R2 erst für freigegebene Medien, wenn statische Assets nicht ausreichen. Tarif- und Accountgrenzen vor Release messen. [Workers-Limits](https://developers.cloudflare.com/workers/platform/limits/), [Durable-Objects-Preise](https://developers.cloudflare.com/durable-objects/platform/pricing/), [WebSocket-Hibernation](https://developers.cloudflare.com/durable-objects/best-practices/websockets/), [R2-Preise](https://developers.cloudflare.com/r2/pricing/), [Neon-Tarife](https://neon.com/pricing).
+- **Ausfälle** werden je Modul begrenzt. Kuratierte statische Spielpakete können anonymes Solo bei Ausfall der Langzeitspeicherung ermöglichen. Laufende Runden bleiben konsistent, neue Live-Räume lassen sich bei Kontingentknappheit abschalten. Der Hub kann Spieleinstiege separat deaktivieren. Preisplanwechsel und zusätzliche Dienste bedürfen einer eigenen Freigabe.
+
+### K5 · Quellen, Redaktion und Community
+
+| Quelle | Lizenz laut Anbieter | Geplante Verwendung |
+|---|---|---|
+| [Wikidata](https://www.wikidata.org/wiki/Wikidata:Licensing) | Strukturierte Daten CC0. Verlinkte Werke und Medien haben eigene Rechte. | Bevorzugte Faktenquelle neben offiziellen Fachquellen. Fragen selbst DE/EN formulieren und strittige oder zeitabhängige Fakten gegen Primärquellen prüfen. Die [Datenschnittstellen](https://www.wikidata.org/wiki/Wikidata:Data_access) dienen der Redaktion. |
+| [Qulture](https://www.qulture-app.com/en/open-data/) | CC BY 4.0 für den veröffentlichten Datensatz, Drittmaterial getrennt. | Kleine Stichprobe mit versioniertem JSON, Quellen und Prüfdaten. Attribution und Übersetzungsänderung sichtbar halten. |
+| [Open Trivia DB](https://opentdb.com/api_config.php) und [OpenTriviaQA](https://github.com/uberspot/OpenTriviaQA) | CC BY-SA 4.0. Open Trivia DB dokumentiert maximal 50 Fragen je Abruf und pro IP einen Aufruf je fünf Sekunden. | Nur als separat attribuiertes, geprüftes Importpaket mit passender Weitergabelizenz. Bei Übersetzungen die [ShareAlike-Bedingungen](https://creativecommons.org/licenses/by-sa/4.0/) einhalten. Kein Abruf im Spielbetrieb. |
+| [The Trivia API](https://the-trivia-api.com/docs/reference/) | CC BY-NC 4.0, kommerzielle Nutzung laut Anbieter gegen Lizenz. | Technischer Vergleich. Kein Startbestand, solange die Nutzungsgrenze nicht zur Produktstrategie passt. |
+| [TriviaQA](https://github.com/mandarjoshi90/triviaqa) | Apache 2.0 laut Projekt für Code und Daten. Belegtexte und Herkunft der Originalfragen separat prüfen. | Forschungsdatensatz für Stichproben zu Antwortvarianten. Wegen Formulierungsrechten und fehlender redaktioneller Produktaufbereitung kein Startimport. |
+| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reusing_content_outside_Wikimedia) | Lizenz pro Datei. Rechte an Abgebildeten, Marken und Musik separat prüfen. | Spätere Bild- und Audioquelle mit Dateilink, Urheber, Lizenz, Änderungen und gegebenenfalls Namensnennung in der Auflösung. |
+
+**Veröffentlichung:** Entwurf → automatisierte Validierung → redaktionelle Prüfung → freigegebene Paketrevision. Prüfpunkte sind belegte Antwort, eindeutige Alternativen, inhaltlich gleichwertige Übersetzungen, Schwierigkeitsgrad, Alter und Rechte. Exakte normalisierte Duplikate werden abgewiesen. Ähnliche Fragen und sprachliche Varianten werden für Menschen markiert. Zeitkritische Fragen erhalten Stichtag, Ablauf und Wiedervorlage vor Freigabe. Fehler lassen sich melden und zurückziehen. Community-Vorschläge laufen als private Entwürfe mit Rechtebestätigung, Review und geregelter Löschmöglichkeit. KI darf Entwürfe liefern. Jede Aussage, Lösung und Alternative wird anhand belegbarer Quellen geprüft und vor Veröffentlichung durch Menschen freigegeben. Quizabende nutzen nur bereits freigegebene Pakete oder eindeutig privat gespeicherte Host-Entwürfe gemäß späterem Freigabekonzept.
+
+Globale Achievements, Leaderboards, Freundeslisten und Community-Funktionen sind spätere gemeinsame Projektionen mit getrennten Lern- und Unterhaltungskennzahlen. Nur finalisierte, zulässige Ereignisse fließen ein. Sichtbarkeit, Einladungen, Blockieren, Melden und Löschung werden vor öffentlichem Matchmaking geprüft.
+
+## Historische SSO-Entscheidung vom 04.11.2026
+
+Der folgende Abschnitt dokumentiert die ursprünglichen Annahmen und Pilotgrenzen.
+Den heutigen Stand für die fünf aktiven Anwendungen belegen die
+[Produktionsabnahme](VERIFICATION.md) und der
+[Kontolebenszyklus](IDENTITY-LIFECYCLE.md).
 
 ## Bestand — read-only verifiziert
 

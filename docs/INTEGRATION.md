@@ -1,4 +1,27 @@
-# Änderungen an den vier unabhängigen Projekten
+# Integration unabhängiger Worlds
+
+## Neue Worlds an das gemeinsame Auth-SDK anbinden
+
+Für einen neuen Worker zuerst einen eigenen lokalen Sitzungsablauf mit dem bestehenden SDK aufsetzen. Die Identität kommt aus Worlds Hub. Die Anwendung verwaltet ihre eigene Sitzung und bestimmt selbst, ob und wie sie ein lokales Profil anlegt. Die produktive OIDC-Registrierung und das Freischalten der Empfänger erfolgen erst zur Abnahme der jeweiligen Anwendung.
+
+1. Den freigegebenen Paketstand `@worlds-hub/auth` mit einem vollständigen Paket-Commit pinnen. Der veröffentlichte Stand 0.1.8 liegt unter `7c9158da0d46ef0ac0bdff49b6c7318a4cec2d3c` und stellt bereits alle unten genannten TypeScript-Schnittstellen bereit. Die SQL-Vorlage gehört zum lokalen Paketstand 0.1.9. Im neuen Projekt die geprüfte Fassung als eigene nummerierte Migration übernehmen und mit dessen Migrationswerkzeug prüfen.
+2. In einem leeren **Anwendungs-PostgreSQL** die [Sitzungstabellen](../packages/auth/postgres-session-schema.sql) als Migrationsrolle anlegen. Die Vorlagen verwenden die vom `PostgresAuthStore` erwarteten Tabellen in `public` und benötigen keinen Zugang zur zentralen Identity-Datenbank. Der Laufzeitrolle ausschließlich die dokumentierten Rechte geben. Beispiel für eine bereits vorhandene, getrennte Rolle `worlds_app`:
+
+   ```sql
+   GRANT USAGE ON SCHEMA public TO worlds_app;
+   GRANT SELECT, INSERT, DELETE ON public.worlds_auth_transactions, public.worlds_auth_sessions TO worlds_app;
+   GRANT SELECT, INSERT ON public.worlds_auth_replays TO worlds_app;
+   GRANT SELECT, INSERT, UPDATE ON public.worlds_session_revocations TO worlds_app;
+   ```
+
+3. Serverseitig mit `PostgresAuthStore(query, true)` und dem eigenen OIDC-Client konfigurieren. Der Link „Mit Worlds anmelden“ bzw. „Sign in with Worlds“ führt zu `GET /auth/start` mit einem erlaubten relativen `next` und `ui_locales=de|en`. `startLoginLink` startet PKCE, `GET /auth/callback` nutzt `callback`, `session` liest die projektspezifische Sitzung und `POST /auth/logout` nutzt `logout` mit Origin- und CSRF-Prüfung. `POST /auth/backchannel-logout` ist der separate OIDC-Empfänger des Identitätsanbieters. Im UI genügen ein beschrifteter Link und die vorhandenen Projektstile.
+4. `POST /auth/events/session-revoked` mit `receiveSessionRevocation` und `store.applySessionRevocation` anbinden. Hub-Signer, exakte HTTPS-Empfängeradresse, Identitätsaussteller und öffentlichen Prüfschlüssel fest konfigurieren. Für die spätere Produktivschaltung den OIDC-Client mit exakt `/auth/callback` und `/api` in IdP und Hub registrieren. Die App in der bestehenden Hub-Projektliste und der Empfängerliste `productionSessionServices` aufnehmen. Der Hub vergleicht bei zentraler Kontolöschung den vollständigen produktiven Empfängersatz mit der Projektliste. Bei der Abnahme Passwortwechsel, Abmeldung und Kontolöschung mit Testidentität prüfen. Der Empfang eines Sitzungsevents beendet App-Sitzungen. Für projektspezifische Daten ist ein eigener, dokumentierter Lösch- oder Aufbewahrungspfad nötig.
+5. Die optionale sprachliche Rückkehr über `AuthConfig.localePreference` und das private `WorldsLocale`-Binding anbinden. Bei Ausfall der Sprachabfrage trifft der reguläre sichere Rücksprung zu. DE/EN, Pfade, Cookie-Geltungsbereich und Datenminimierung folgen dem [Sprachvertrag](I18N.md).
+6. Die App prüft die Migration mit ihrer Laufzeitrolle und verwendet ihre eigenen Wartungsroutinen für abgelaufene Transaktionen, Sitzungen und Replay-Einträge. `expires` und `revoked_through` sind Unix-Millisekunden. Die Laufzeitrolle kann die Widerrufstabelle nicht leeren. Aufbewahrung und Bereinigung der Sperrmarken müssen die Lebenszeit alter Sitzungen und verspätete Events berücksichtigen. Keine Anwendung übernimmt die Tabelle eines anderen Projekts.
+
+Das SDK hält Anmelde- und Widerrufslogik gemeinsam. Projektadapter behalten ihre Routen, UI-Frameworks, Autorisierung, Legacy-Verknüpfungen und Datenbestände. Die Vorlage ist für neue Datenbanken bestimmt. Bereits eingerichtete Worlds verwenden ihre vorhandenen Migrationen und Rollen weiter.
+
+## Historische Integrationsplanung
 
 Der folgende Projektplan enthält historische Zwischenstände. Maßgeblich für
 bereits implementierte und tatsächlich geprüfte Teile ist `PROGRESS.md`.
