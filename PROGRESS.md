@@ -11,9 +11,9 @@
 ## Produktivrollout · 27.12.2026
 
 - Hub-Release `30a61d7` mit Auth-SDK 0.1.9 ist live. [Actions 52119602675](https://github.com/manuelk2607/Worlds-Hub/actions/runs/52119602675) veröffentlichte Cloudflare-Version `bc170dcf-167f-4e87-8882-3bfd714a2c10` um 14:02 UTC. Cloudflare bestätigt 100 Prozent Traffic. Die vorherige Version `1e183e46-c596-4284-88dc-3013eb0b0b31` ist weiterhin als Rollback verfügbar. Ein Rollback war nicht erforderlich.
-- 104 Tests, Build, Dependency-Audit und Live-Smokes bestanden. Hub-Anmeldung und lokale Abmeldung im Browser bestanden. Die vier Worlds lieferten erfolgreiche OIDC-Starts mit den registrierten Rücksprungadressen. Fremde Origins wurden bei Login, Abmeldung und Widerruf abgewiesen. Der Live-Tail der geprüften Hub-Anfragen zeigte keine Warnungen oder Ausnahmen.
+- 104 Tests, Build, Dependency-Audit und Live-Smokes bestanden. Hub-Anmeldung und lokale Abmeldung im Browser bestanden. OIDC-Starts, registrierte Rücksprungadressen und die von Neon angeforderten Hub-Anmeldeseiten wurden für alle vier Worlds bestätigt. Fremde Origins wurden bei Login, Abmeldung und Widerruf abgewiesen. Der Live-Tail der geprüften Hub-Anfragen zeigte keine Warnungen oder Ausnahmen.
 - Cookie-Secret, D1-Bindung, die vier Abmeldeempfänger und der IT-Dienst sind weiterhin vorhanden. Die produktive Kontolöschroute und der Search-Console-Tag blieben aktiv. Keine Datenbankmigration und kein Deployment einer anderen World.
-- Offen für die authentifizierte Abnahme sind die Rücksprünge in die vier Welten und der globale Sitzungswiderruf mit einem bestätigten Testkonto. Die Browser-Sitzung hat die IT-Worlds-Freigabe erreicht.
+- Offen für die authentifizierte Abnahme sind die Rücksprünge in die vier Welten und der globale Sitzungswiderruf mit einem bestätigten Testkonto. Der Browser erreichte die IT-Worlds-Freigabe. Das bereits für Slop genutzte Testkonto wird für die weitere Abnahme ausgespart.
 
 ## Erweiterung um Knowledge und Trivia · 27.12.2026
 
