@@ -28,6 +28,13 @@ gh workflow run cloudflare.yml --repo manuelk2607/Worlds-Hub --ref main -f deplo
 
 Vor jedem weiteren Lauf das vorhandene freie Actions-Kontingent beachten. Beim ersten Lauf: GitHub Free, 0.01 USD von 12.00 USD verwendet, 0 GB von 0.5 GB Storage. Keine zusätzlichen Kosten oder Upgrades veranlasst. Aktuelle Grenzen in `COSTS.md`.
 
+## Freigabe und Rücknahme des SDK-Infrastrukturstands
+
+1. Den geprüften Hub-Stand erst nach Freigabe auf `main` übernehmen. Vor dem Upload die aktuell aktive Version und ihren Anteil mit `wrangler deployments list --name worlds-hub` im richtigen Cloudflare-Konto festhalten. Letzter per Releaseprotokoll belegter Stand ist `e201af4` mit Version `1e183e46-c596-4284-88dc-3013eb0b0b31`. Die Versionsabfrage am Freigabetag bleibt maßgeblich.
+2. Den manuellen Workflow mit `deploy=true` und `account_deletion_production=true` starten. Dadurch bleiben die vier Abmeldeempfänger, der private IT-Worlds-Dienst und die aktive Kontolöschung gebunden. Falls der produktive Search-Console-Tag gesetzt ist, denselben Wert über `google_site_verification` übergeben. Vorhandene Secrets, D1-Bindung und Datenbank beibehalten. Für diesen Stand ist keine Hub- oder Bestandsdatenbankmigration erforderlich.
+3. Deployment-ID sichern und die Workflow-Smokes für öffentliche Seiten, Loginstart, Abmeldung und Kontolöschroute prüfen. Für eine Auth-Abnahme nach dem Upload ein vorhandenes freigegebenes Testkonto verwenden. Falls der Release fehlschlägt, zuerst unterscheiden, ob bereits ein Upload stattgefunden hat. Bei einer produktiven Regression auf die unmittelbar vorher verifizierte Cloudflare-Version zurückrollen und die gleichen Smokes ausführen.
+4. Zum Rückrollen im Hub-Konto `wrangler rollback <vorherige-version> --name worlds-hub` verwenden. Der Versionsrollback erfasst Worker-Code und -Konfiguration. Er setzt keinen Datenbankzustand zurück. [Cloudflare-Rollback](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
+
 ## Credential und Freigaben
 
 Der Nutzer hat Cloudflare-Zugriff nur zusätzlich auf `manuelk2607/Worlds-Hub` bestätigt. Bestehende GitHub-App-Zuordnungen anderer Projekte wurden nicht verändert. Ein wiederverwendeter `it-worlds`-Build-Token und der breite automatische Cloudflare-Token wurden verworfen; die automatische Prüfung hatte Cross-Projekt-Reuse abgelehnt.

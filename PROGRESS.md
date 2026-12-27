@@ -1,14 +1,12 @@
 # Worlds Hub — Fortschritt
 
-## Gemeinsame Infrastruktur · 27.12.2026
+## Gemeinsame Infrastruktur und Auth-Release 0.1.9
 
-- Abgleich mit GitHub: Hub `e09b0b0`, IT-Worlds `8ef5312`, Sprachwelten `3ee9f1b`, Music-Worlds `0d838a3`, Slop Urself `e853b55`. OIDC, Sprache und Sitzungswiderruf sind bereits vorhanden. Die aktuelle Infrastruktur-Etappe ergänzt die Wiederverwendung für neue Worlds.
-- `@worlds-hub/auth` 0.1.9 ist auf dem privaten GitHub-Paketbranch `auth-package` verfügbar. Die PostgreSQL-Vorlage bündelt Tabellen für Transaktionen, Sitzungen, Replay-Schutz und Widerrufe. Der [Integrationsvertrag](docs/INTEGRATION.md) beschreibt Routing, minimale Rollenrechte, die Sprachbindung und die getrennte Freigabe neuer Empfänger.
-- Der Hub kann mehr als vier registrierte Empfänger verarbeiten. Fünf Empfänger, Wiederholung einer ausstehenden Zustellung und die vier bestehenden Produktionsbindungen sind lokal getestet. Produktion ist weiter mit den bisherigen vier Empfängern konfiguriert.
-- `npm run check` mit 104 bestandenen Tests, Paketprüfung und Wrangler-Dry-Run bestanden. Der neue PGlite-Test nutzt die Paketvorlage und die dokumentierten Rechte bis zur Anmeldung, Sprachübernahme und Abmeldung. Öffentliche Startseiten von Hub und allen vier Worlds lieferten HTTP 200.
-- Ein separates lokales Testprojekt hat das gepackte SDK über die öffentlichen Paketimporte eingebunden. Der Login mit Sprachübernahme, der Sitzungswiderruf und die Rechteprüfung mit PGlite bestanden. Wrangler konnte alle sieben Paketimporte für einen eigenständigen Worker bündeln.
-- GitHub bestätigt Paket-Commit `2489a4b` mit SDK, SQL-Vorlage und sieben Exporten an der Git-Wurzel. Die Installation mit festem Git-Commit, der Auth-Test gegen PGlite und der Wrangler-Dry-Run bestanden.
-- Die Hub-Änderungen bleiben auf dem lokalen Release-Branch. Es gab keine produktive Migration oder Worker-Bereitstellung. Beim ersten neuen World-Worker folgt die Abnahme mit dessen eigenem OIDC-Client und eigener Datenbank. Knowledge, Trivia und fachliche Shared Packages bleiben zurückgestellt.
+- SDK 0.1.9 ist auf dem öffentlichen GitHub-Branch `auth-package` unter `2489a4b` abrufbar. Gegenüber 0.1.8 ändern sich die Paketversion und die neue SQL-Vorlage. Laufzeitcode und sieben vorhandene Exporte sind identisch.
+- Hub-Kandidat `1cfb00a` mit Build, Typprüfung und 104 bestandenen Tests geprüft. npm meldet keine Findings bei Produktionsabhängigkeiten. Cloudflare-Dry-Run mit vier Abmeldeempfängern, D1, IT-Dienst und aktiver Kontolöschung sowie die fünf produktiven OIDC-Loginstarts geprüft. Der Kandidat wurde nicht produktiv ausgerollt.
+- Ein isolierter neuer Worker installierte das SDK mit `npm ci` aus dem veröffentlichten Git-Commit. Alle sieben Exporte wurden gebündelt. Anmeldung, Sprachübernahme, Abmeldung und Widerruf liefen mit Test-IdP und der paketierten SQL-Vorlage. Die Installation aus einer tatsächlich privaten Paketquelle samt Zugriff des Build-Runners bleibt offen.
+- Wechsel auf 0.1.9 in isolierten Kopien der bestehenden Worlds geprüft. IT-Worlds `8ef5312` mit 15 bestandenen Tests, einem übersprungenen optionalen PostgreSQL-Test, Astro-Prüfung und Dry-Run. Sprachwelten `3ee9f1b` mit 40 Tests, 48 Browserfällen und Worker-Build. Music-Worlds `0d838a3` mit fünf Tests, Typprüfung und Worker-Build. Slop Urself `e853b55` bleibt auf seinem funktionierenden Adapter (38 Tests, ein optionaler Skip, Dry-Run). Der direkte Austausch scheitert dort am Sitzungsadapter und ändert den erneuten Login.
+- Der lokale SDK-Einstieg für Geo und weitere Worlds steht. Ein neuer produktiver Client benötigt Registrierung bei Neon Auth und einen Hub-Rollout. Die fünfte World braucht zusätzlich ihre private Empfängerbindung. Für den geprüften Hub-Stand sind keine produktiven Datenbankmigrationen nötig. [Integrationsvertrag](docs/INTEGRATION.md) · [Bereitstellung und Rücknahme](docs/CLOUDFLARE.md). Ein neuer produktiver World-Login und die private Paketverteilung sind noch nicht abgenommen.
 
 ## Erweiterung um Knowledge und Trivia · 27.12.2026
 
